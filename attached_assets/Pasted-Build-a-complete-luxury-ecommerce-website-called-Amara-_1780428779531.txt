@@ -1,0 +1,275 @@
+Build a complete luxury ecommerce website called "Amara Beauty".
+
+Brand:
+
+Amara Beauty – Korean Skincare & Makeup
+
+Logo:
+
+Use the uploaded Amara Beauty gold crown logo.
+
+Style:
+
+Luxury, elegant, feminine, premium.
+
+Colors:
+
+- Black #0A0A0A
+
+- Royal Gold #D4AF37
+
+- Ivory #F8F5F0
+
+- Champagne Gold #E8D7A5
+
+Typography:
+
+- Elegant serif headings
+
+- Modern sans-serif body text
+
+Slogan:
+
+"Luxury Beauty for Every Queen."
+
+Target Market:
+
+Somaliland, Somalia, Djibouti, Ethiopia and East Africa.
+
+Pages:
+
+1. Home
+
+2. Shop
+
+3. Product Details
+
+4. Best Sellers
+
+5. New Arrivals
+
+6. Shade Matching
+
+7. About Us
+
+8. Our Salon
+
+9. Contact
+
+10. Cart
+
+11. Checkout
+
+Header:
+
+- Home
+
+- Makeup
+
+- Skincare
+
+- Best Sellers
+
+- New Arrivals
+
+- Shade Matching
+
+- Our Salon
+
+- Contact
+
+Top Icons:
+
+- Search
+
+- Wishlist
+
+- Cart
+
+- WhatsApp +252659994735
+
+Hero Section:
+
+Large luxury beauty banner with dark overlay.
+
+Headline:
+
+"Luxury Beauty. 100% Original."
+
+Subheadline:
+
+"Discover authentic Fenty Beauty, Huda Beauty, COSRX, Beauty of Joseon and more."
+
+Buttons:
+
+- Shop the Original
+
+- Explore Best Sellers
+
+Trust Badges:
+
+- 100% Authentic Products
+
+- Imported Originals
+
+- Fast Delivery
+
+- Secure Payments
+
+- Trusted Across East Africa
+
+Featured Categories:
+
+- Makeup Collection
+
+- Korean Skincare
+
+- Best Sellers
+
+- New Arrivals
+
+Featured Brands:
+
+- Fenty Beauty
+
+- Huda Beauty
+
+- COSRX
+
+- Beauty of Joseon
+
+- Anastasia Beverly Hills
+
+- Charlotte Tilbury
+
+- Dior Beauty
+
+Shop Features:
+
+- Search products
+
+- Filter by category
+
+- Filter by brand
+
+- Filter by price
+
+- Best sellers
+
+- New arrivals
+
+Product Cards:
+
+- Large image
+
+- Product name
+
+- Price
+
+- Rating
+
+- Wishlist
+
+- Add to Cart
+
+Shade Matching Tool:
+
+Allow users to choose skin tone and get foundation recommendations.
+
+Fenty Shades:
+
+300,310,320,330,340,350,360,370,385,400,410,420
+
+Huda Shades:
+
+300N,310G,320G,330N,400G,420G
+
+Customer Reviews:
+
+Luxury testimonial section with photos and ratings.
+
+Our Salon:
+
+Location:
+
+Hargeisa, Somaliland
+
+Mogadishu, Somalia
+
+Include:
+
+- Google Maps
+
+- Business Hours
+
+- WhatsApp Button
+
+Checkout Page:
+
+Fields:
+
+- Full Name
+
+- Phone Number
+
+- Email
+
+- City
+
+- Address Details
+
+Cities:
+
+- Hargeisa
+
+- Mogadishu
+
+Payment Methods:
+
+1. ZAAD
+
+2. eDahab
+
+3. Dahabshiil Mastercard
+
+4. Salaam Bank Mastercard
+
+5. Cash on Delivery
+
+Payment Instructions:
+
+"Fadlan lacagta ku dir ZAAD, eDahab, Dahabshiil Mastercard ama Salaam Bank Mastercard kadibna soo geli sawirka rasiidka si aan u xaqiijino dalabkaaga."
+
+Upload Receipt Feature:
+
+- Screenshot upload
+
+- JPG
+
+- PNG
+
+- PDF
+
+Footer:
+
+- About Us
+
+- Contact.     umalkhayr Mohamed +46736308571
+
+- Shipping Policy
+
+- Return Policy
+
+- Privacy Policy
+
+- WhatsApp
+
+- Instagram
+
+- Facebook
+
+- TikTok
+
+Make the website fully responsive, mobile-first, modern, premium, professional and high-converting.
+
+Use Next.js, Tailwind CSS, TypeScript, modern ecommerce architecture and luxury animations.

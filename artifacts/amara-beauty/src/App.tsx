@@ -1,0 +1,61 @@
+import { Switch, Route, Router as WouterRouter } from "wouter";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { Toaster } from "@/components/ui/toaster";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { CartProvider } from "./contexts/CartContext";
+import { WishlistProvider } from "./contexts/WishlistContext";
+import Layout from "./components/layout/Layout";
+import NotFound from "@/pages/not-found";
+
+// Pages
+import Home from "./pages/Home";
+import Shop from "./pages/Shop";
+import ProductDetail from "./pages/ProductDetail";
+import Cart from "./pages/Cart";
+import Checkout from "./pages/Checkout";
+import ShadeMatching from "./pages/ShadeMatching";
+import About from "./pages/About";
+import Salon from "./pages/Salon";
+import Contact from "./pages/Contact";
+
+const queryClient = new QueryClient();
+
+function Router() {
+  return (
+    <Switch>
+      <Route path="/" component={Home} />
+      <Route path="/shop" component={() => <Shop defaultFilter="all" />} />
+      <Route path="/best-sellers" component={() => <Shop defaultFilter="best-sellers" />} />
+      <Route path="/new-arrivals" component={() => <Shop defaultFilter="new-arrivals" />} />
+      <Route path="/product/:id" component={ProductDetail} />
+      <Route path="/shade-matching" component={ShadeMatching} />
+      <Route path="/about" component={About} />
+      <Route path="/salon" component={Salon} />
+      <Route path="/contact" component={Contact} />
+      <Route path="/cart" component={Cart} />
+      <Route path="/checkout" component={Checkout} /> 
+      <Route component={NotFound} />
+    </Switch>
+  );
+}
+
+function App() {
+  return (
+    <QueryClientProvider client={queryClient}>
+      <CartProvider>
+        <WishlistProvider>
+          <TooltipProvider>
+            <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+              <Layout>
+                <Router />
+              </Layout>
+            </WouterRouter>
+            <Toaster />
+          </TooltipProvider>
+        </WishlistProvider>
+      </CartProvider>
+    </QueryClientProvider>
+  );
+}
+
+export default App;

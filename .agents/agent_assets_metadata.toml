@@ -1,0 +1,62 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "yySPOqEP5u4xTikmAizw3"
+uri = "file://artifacts/amara-beauty/public/images/hero-bg.png"
+type = "image"
+title = "Hero background luxury beauty"
+
+[[generated]]
+id = "IYJYq0LC3hW471Ja-c46P"
+uri = "file://artifacts/amara-beauty/public/images/product-1.png"
+type = "image"
+title = "Foundation bottle dark luxury"
+
+[[generated]]
+id = "282y0imHttGR5YlxA4aXf"
+uri = "file://artifacts/amara-beauty/public/images/product-2.png"
+type = "image"
+title = "Skincare serum dropper bottle"
+
+[[generated]]
+id = "sag8XP4P27rOG19jSrclP"
+uri = "file://artifacts/amara-beauty/public/images/product-3.png"
+type = "image"
+title = "Luxury lipstick gold casing"
+
+[[generated]]
+id = "3Ems09iNqD_L18kAU6Sc8"
+uri = "file://artifacts/amara-beauty/public/images/product-4.png"
+type = "image"
+title = "Eyeshadow palette luxury dark"
+
+[[generated]]
+id = "vYDAMq76jVHQVuTPqcPdo"
+uri = "file://artifacts/amara-beauty/public/images/product-5.png"
+type = "image"
+title = "Setting powder jar luxury"
+
+[[generated]]
+id = "PKBaOq3pSc8vXyAx-bRrR"
+uri = "file://artifacts/amara-beauty/public/images/product-6.png"
+type = "image"
+title = "Korean skincare face cream"
+
+[[generated]]
+id = "vXC0g-PemwvhmurBCnNB-"
+uri = "file://artifacts/amara-beauty/public/images/product-7.png"
+type = "image"
+title = "Makeup brushes set luxury"
+
+[[generated]]
+id = "oGRvHjngT2rblwaLDAItc"
+uri = "file://artifacts/amara-beauty/public/images/product-8.png"
+type = "image"
+title = "Luxury perfume bottle dark"
+
+[[generated]]
+id = "GVVbbY85nYLqPJxmJxR_y"
+uri = "file://artifacts/amara-beauty/public/images/product-9.png"
+type = "image"
+title = "Glow serum luxury skincare"

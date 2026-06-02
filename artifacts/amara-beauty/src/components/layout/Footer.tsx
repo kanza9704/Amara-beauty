@@ -1,0 +1,99 @@
+import { Link } from "wouter";
+import { SiWhatsapp, SiInstagram, SiFacebook, SiTiktok } from "react-icons/si";
+
+export default function Footer() {
+  return (
+    <footer className="bg-card border-t border-border mt-20">
+      <div className="container mx-auto px-4 py-16 md:py-20">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
+          
+          {/* Brand */}
+          <div className="flex flex-col gap-6">
+            <Link href="/" className="flex items-center gap-3">
+              <div className="w-12 h-12 rounded-full overflow-hidden border border-primary/30">
+                <img src="/amara-logo.jpeg" alt="Amara Beauty Logo" className="w-full h-full object-cover" />
+              </div>
+              <span className="font-serif text-2xl tracking-widest text-primary font-bold uppercase">
+                Amara
+              </span>
+            </Link>
+            <p className="text-muted-foreground font-serif italic text-lg">
+              Luxury Beauty for Every Queen.
+            </p>
+            <div className="flex items-center gap-4 mt-2">
+              <a href="https://wa.me/252659994735" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-background border border-border flex items-center justify-center text-foreground hover:text-primary hover:border-primary transition-all">
+                <SiWhatsapp size={18} />
+              </a>
+              <a href="#" className="w-10 h-10 rounded-full bg-background border border-border flex items-center justify-center text-foreground hover:text-primary hover:border-primary transition-all">
+                <SiInstagram size={18} />
+              </a>
+              <a href="#" className="w-10 h-10 rounded-full bg-background border border-border flex items-center justify-center text-foreground hover:text-primary hover:border-primary transition-all">
+                <SiFacebook size={18} />
+              </a>
+              <a href="#" className="w-10 h-10 rounded-full bg-background border border-border flex items-center justify-center text-foreground hover:text-primary hover:border-primary transition-all">
+                <SiTiktok size={18} />
+              </a>
+            </div>
+          </div>
+
+          {/* Quick Links */}
+          <div className="flex flex-col gap-6">
+            <h4 className="font-serif text-xl text-foreground font-semibold tracking-wider">Explore</h4>
+            <nav className="flex flex-col gap-3">
+              <Link href="/shop" className="text-muted-foreground hover:text-primary transition-colors">Shop All</Link>
+              <Link href="/best-sellers" className="text-muted-foreground hover:text-primary transition-colors">Best Sellers</Link>
+              <Link href="/new-arrivals" className="text-muted-foreground hover:text-primary transition-colors">New Arrivals</Link>
+              <Link href="/shade-matching" className="text-muted-foreground hover:text-primary transition-colors">Shade Matching</Link>
+              <Link href="/salon" className="text-muted-foreground hover:text-primary transition-colors">Our Salons</Link>
+            </nav>
+          </div>
+
+          {/* Customer Care */}
+          <div className="flex flex-col gap-6">
+            <h4 className="font-serif text-xl text-foreground font-semibold tracking-wider">Customer Care</h4>
+            <nav className="flex flex-col gap-3">
+              <Link href="/about" className="text-muted-foreground hover:text-primary transition-colors">About Us</Link>
+              <Link href="/contact" className="text-muted-foreground hover:text-primary transition-colors">Contact</Link>
+              <Link href="/shipping" className="text-muted-foreground hover:text-primary transition-colors">Shipping Policy</Link>
+              <Link href="/returns" className="text-muted-foreground hover:text-primary transition-colors">Return Policy</Link>
+              <Link href="/privacy" className="text-muted-foreground hover:text-primary transition-colors">Privacy Policy</Link>
+            </nav>
+          </div>
+
+          {/* Contact */}
+          <div className="flex flex-col gap-6">
+            <h4 className="font-serif text-xl text-foreground font-semibold tracking-wider">Contact Us</h4>
+            <div className="flex flex-col gap-4 text-muted-foreground">
+              <p>
+                <strong className="text-foreground block mb-1">Umalkhayr Mohamed</strong>
+                +46 73 630 85 71<br/>
+                info@amarabeauty.com
+              </p>
+              <p>
+                <strong className="text-foreground block mb-1">WhatsApp Orders</strong>
+                +252 65 999 47 35
+              </p>
+              <p>
+                <strong className="text-foreground block mb-1">Locations</strong>
+                Hargeisa, Somaliland<br/>
+                Mogadishu, Somalia
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+        <div className="mt-16 pt-8 border-t border-border flex flex-col md:flex-row items-center justify-between gap-4">
+          <p className="text-muted-foreground text-sm">
+            &copy; {new Date().getFullYear()} Amara Beauty. All rights reserved.
+          </p>
+          <div className="flex items-center gap-4 text-sm text-muted-foreground">
+            <span>100% Original Products</span>
+            <span className="w-1 h-1 rounded-full bg-primary"></span>
+            <span>Trusted in East Africa</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
