@@ -60,3 +60,45 @@ id = "GVVbbY85nYLqPJxmJxR_y"
 uri = "file://artifacts/amara-beauty/public/images/product-9.png"
 type = "image"
 title = "Glow serum luxury skincare"
+
+[[generated]]
+id = "_L9pD5k1CCm0GdH27XcWl"
+uri = "file://artifacts/amara-beauty/public/images/hero-fenty.png"
+type = "image"
+title = "Hero fenty editorial"
+
+[[generated]]
+id = "1ursWoY4k1Zkq5n3C_JGQ"
+uri = "file://artifacts/amara-beauty/public/images/hero-huda.png"
+type = "image"
+title = "Hero huda editorial"
+
+[[generated]]
+id = "0MfR0f2JfQn4oLfy_8Ngf"
+uri = "file://artifacts/amara-beauty/public/images/hero-korean.png"
+type = "image"
+title = "Hero korean skincare"
+
+[[generated]]
+id = "MzAf04v68KnDKQ7SlCz0F"
+uri = "file://artifacts/amara-beauty/public/images/collection-makeup.png"
+type = "image"
+title = "Makeup flatlay"
+
+[[generated]]
+id = "wM8BCxlX2V7uZvcexMZgV"
+uri = "file://artifacts/amara-beauty/public/images/collection-skincare.png"
+type = "image"
+title = "Skincare flatlay"
+
+[[generated]]
+id = "h7-dnuPwvmxZV5tQM7jpw"
+uri = "file://artifacts/amara-beauty/public/images/collection-fenty.png"
+type = "image"
+title = "Fenty flatlay"
+
+[[generated]]
+id = "rkZJTwQxM7kfwNWu7F6gi"
+uri = "file://artifacts/amara-beauty/public/images/collection-huda.png"
+type = "image"
+title = "Huda flatlay"

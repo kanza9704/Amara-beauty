@@ -17,6 +17,7 @@ import ShadeMatching from "./pages/ShadeMatching";
 import About from "./pages/About";
 import Salon from "./pages/Salon";
 import Contact from "./pages/Contact";
+import BrandCollection from "./pages/BrandCollection";
 
 const queryClient = new QueryClient();
 
@@ -28,6 +29,7 @@ function Router() {
       <Route path="/best-sellers" component={() => <Shop defaultFilter="best-sellers" />} />
       <Route path="/new-arrivals" component={() => <Shop defaultFilter="new-arrivals" />} />
       <Route path="/product/:id" component={ProductDetail} />
+      <Route path="/brand/:brandSlug" component={BrandCollection} />
       <Route path="/shade-matching" component={ShadeMatching} />
       <Route path="/about" component={About} />
       <Route path="/salon" component={Salon} />

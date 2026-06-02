@@ -3,6 +3,7 @@ export interface Product {
   name: string;
   brand: string;
   category: "Makeup" | "Skincare";
+  subcategory: string;
   price: number;
   rating: number;
   reviews: number;
@@ -14,182 +15,65 @@ export interface Product {
 }
 
 export const products: Product[] = [
-  {
-    id: "p1",
-    name: "Pro Filt'r Soft Matte Longwear Foundation",
-    brand: "Fenty Beauty",
-    category: "Makeup",
-    price: 40.0,
-    rating: 4.8,
-    reviews: 1245,
-    image: "/images/product-1.png",
-    isBestSeller: true,
-    shades: ["300", "310", "320", "330", "340", "350", "360", "370", "385", "400", "410", "420"],
-    description: "A soft matte, longwear foundation with buildable, medium-to-full coverage, in a boundary-breaking range of shades."
-  },
-  {
-    id: "p2",
-    name: "Advanced Snail 96 Mucin Power Essence",
-    brand: "COSRX",
-    category: "Skincare",
-    price: 25.0,
-    rating: 4.9,
-    reviews: 3200,
-    image: "/images/product-2.png",
-    isBestSeller: true,
-    description: "Lightweight essence which absorbs into the skin fast and gives skin a natural glow from inside."
-  },
-  {
-    id: "p3",
-    name: "Stunna Lip Paint Longwear Fluid Lip Color",
-    brand: "Fenty Beauty",
-    category: "Makeup",
-    price: 29.0,
-    rating: 4.7,
-    reviews: 890,
-    image: "/images/product-3.png",
-    description: "A weightless, longwear liquid lipstick with a soft matte finish—born in a range of head-turning shades that look incredible on all skin tones."
-  },
-  {
-    id: "p4",
-    name: "Empowered Eyeshadow Palette",
-    brand: "Huda Beauty",
-    category: "Makeup",
-    price: 67.0,
-    rating: 4.9,
-    reviews: 450,
-    image: "/images/product-4.png",
-    isNew: true,
-    description: "An everyday eyeshadow palette that features 18 highly-pigmented shades in matte, shimmer, and metallic finishes."
-  },
-  {
-    id: "p5",
-    name: "Easy Bake Loose Baking & Setting Powder",
-    brand: "Huda Beauty",
-    category: "Makeup",
-    price: 38.0,
-    rating: 4.8,
-    reviews: 1100,
-    image: "/images/product-5.png",
-    isBestSeller: true,
-    description: "An easy-to-use loose powder, perfectly curated for all skin tones to create an airbrushed, long-lasting complexion."
-  },
-  {
-    id: "p6",
-    name: "Dynasty Cream",
-    brand: "Beauty of Joseon",
-    category: "Skincare",
-    price: 24.0,
-    rating: 4.6,
-    reviews: 530,
-    image: "/images/product-6.png",
-    description: "A moisturizer enriched with Korean ginseng and orchid extract to help improve wrinkles and brighten skin."
-  },
-  {
-    id: "p7",
-    name: "Luxe Signature Brush Set",
-    brand: "Amara Beauty",
-    category: "Makeup",
-    price: 85.0,
-    rating: 5.0,
-    reviews: 120,
-    image: "/images/product-7.png",
-    isNew: true,
-    description: "Our signature 10-piece luxury brush set with ultra-soft synthetic bristles and heavy gold-plated handles."
-  },
-  {
-    id: "p8",
-    name: "J'adore Eau de Parfum",
-    brand: "Dior Beauty",
-    category: "Makeup", // Grouping fragrances under beauty/makeup here or maybe a new cat.
-    price: 135.0,
-    rating: 4.9,
-    reviews: 2100,
-    image: "/images/product-8.png",
-    isBestSeller: true,
-    description: "An iconic fragrance that embodies the ultimate expression of femininity and luxury."
-  },
-  {
-    id: "p9",
-    name: "Glow Deep Serum",
-    brand: "Beauty of Joseon",
-    category: "Skincare",
-    price: 19.0,
-    rating: 4.7,
-    reviews: 410,
-    image: "/images/product-9.png",
-    isNew: true,
-    description: "A lightweight, hydrating serum formulated with 68% rice bran water and 2% alpha-arbutin."
-  },
-  {
-    id: "p10",
-    name: "Hollywood Flawless Filter",
-    brand: "Charlotte Tilbury",
-    category: "Makeup",
-    price: 49.0,
-    rating: 4.8,
-    reviews: 1800,
-    image: "/images/product-10.png",
-    isBestSeller: true,
-    description: "A customizable complexion booster for super starlit skin in seconds."
-  },
-  {
-    id: "p11",
-    name: "Brow Freeze Styling Wax",
-    brand: "Anastasia Beverly Hills",
-    category: "Makeup",
-    price: 23.0,
-    rating: 4.6,
-    reviews: 950,
-    image: "/images/product-11.png",
-    description: "An extreme-hold styling wax that lifts and holds brows in place for a feathered effect."
-  },
-  {
-    id: "p12",
-    name: "AHA/BHA Clarifying Treatment Toner",
-    brand: "COSRX",
-    category: "Skincare",
-    price: 20.0,
-    rating: 4.7,
-    reviews: 1540,
-    image: "/images/product-12.png",
-    description: "A daily toner that gently exfoliates, cleanses pores, and controls oil production."
-  },
-  {
-    id: "p13",
-    name: "Gloss Bomb Universal Lip Luminizer",
-    brand: "Fenty Beauty",
-    category: "Makeup",
-    price: 21.0,
-    rating: 4.9,
-    reviews: 4200,
-    image: "/images/product-13.png",
-    isBestSeller: true,
-    description: "An ultimate, gotta-have-it lip gloss with explosive shine that feels as good as it looks."
-  },
-  {
-    id: "p14",
-    name: "#FauxFilter Luminous Matte Concealer",
-    brand: "Huda Beauty",
-    category: "Makeup",
-    price: 31.0,
-    rating: 4.5,
-    reviews: 670,
-    image: "/images/product-14.png",
-    description: "A buildable, crease-proof concealer with a luminous matte finish."
-  },
-  {
-    id: "p15",
-    name: "Relief Sun: Rice + Probiotics SPF50+",
-    brand: "Beauty of Joseon",
-    category: "Skincare",
-    price: 18.0,
-    rating: 4.9,
-    reviews: 5100,
-    image: "/images/product-15.png", // Will use placeholder if missing or a generic one
-    isBestSeller: true,
-    description: "A lightweight, creamy organic sunscreen that’s comfortable on skin."
-  }
+  // FENTY BEAUTY
+  { id: "fenty-1", name: "Pro Filt'r Soft Matte Longwear Foundation", brand: "Fenty Beauty", category: "Makeup", subcategory: "Foundation", price: 40.0, rating: 4.8, reviews: 1245, image: "/images/product-fenty-1.png", isBestSeller: true, shades: ["100","110","120","130","140","150","160","170","180","190","200","210","220","230","240","250","260","270","280","290","300","310","320","330","340","350","360","370","385","390","400","410","420","430","440","450","460","470","480","490"] },
+  { id: "fenty-2", name: "Pro Filt'r Hydrating Longwear Foundation", brand: "Fenty Beauty", category: "Makeup", subcategory: "Foundation", price: 40.0, rating: 4.7, reviews: 980, image: "/images/product-fenty-2.png", shades: ["100","110","120","130","140","150","160","170","180","190","200","210","220","230","240","250","260","270","280","290","300","310","320","330","340","350","360","370","385","390","400","410","420","430","440","450","460","470","480","490"] },
+  { id: "fenty-3", name: "Gloss Bomb Universal Lip Luminizer", brand: "Fenty Beauty", category: "Makeup", subcategory: "Lip Gloss", price: 21.0, rating: 4.9, reviews: 4200, image: "/images/product-fenty-3.png", isBestSeller: true, shades: ["Fenty Glow","Hot Chocolit","Fu$$y","Lemon Lava","Pearl"] },
+  { id: "fenty-4", name: "Stunna Lip Paint Longwear Fluid Lip Color", brand: "Fenty Beauty", category: "Makeup", subcategory: "Lipstick", price: 29.0, rating: 4.7, reviews: 890, image: "/images/product-fenty-4.png", shades: ["Uncensored","Uninvited","Unveil","Unbutton","Unlocked"] },
+  { id: "fenty-5", name: "Snap Shadows Mix & Match Eyeshadow Palette", brand: "Fenty Beauty", category: "Makeup", subcategory: "Eyeshadow", price: 36.0, rating: 4.8, reviews: 760, image: "/images/product-fenty-5.png", isNew: true },
+  { id: "fenty-6", name: "Killawatt Freestyle Highlighter", brand: "Fenty Beauty", category: "Makeup", subcategory: "Highlighter", price: 36.0, rating: 4.9, reviews: 2100, image: "/images/product-fenty-6.png", isBestSeller: true, shades: ["Trophy Wife","Lightning Dust","Moscow Mule"] },
+  { id: "fenty-7", name: "Pro Filt'r Instant Retouch Primer", brand: "Fenty Beauty", category: "Makeup", subcategory: "Primer", price: 32.0, rating: 4.7, reviews: 1050, image: "/images/product-fenty-7.png" },
+  { id: "fenty-8", name: "Match Stix Matte Skinstick", brand: "Fenty Beauty", category: "Makeup", subcategory: "Concealer", price: 28.0, rating: 4.6, reviews: 680, image: "/images/product-fenty-8.png", shades: ["Vanilla","Almond","Truffle","Mahogany"] },
+  { id: "fenty-9", name: "Cheeks Out Freestyle Cream Blush", brand: "Fenty Beauty", category: "Makeup", subcategory: "Blush", price: 26.0, rating: 4.8, reviews: 520, image: "/images/product-fenty-9.png", isNew: true, shades: ["Crushcrush Clementine","Daiquiri Dip","Strawberry Drip"] },
+  { id: "fenty-10", name: "Sun Stalkr Instant Warmth Bronzer", brand: "Fenty Beauty", category: "Makeup", subcategory: "Bronzer", price: 36.0, rating: 4.7, reviews: 430, image: "/images/product-fenty-10.png", shades: ["Bajan Gyal","Hot Bikini","Private Island"] },
+  { id: "fenty-11", name: "Invisimatte Blotting Paper", brand: "Fenty Beauty", category: "Makeup", subcategory: "Powder", price: 16.0, rating: 4.6, reviews: 890, image: "/images/product-fenty-11.png" },
+  { id: "fenty-12", name: "Pro Filt'r Setting Powder", brand: "Fenty Beauty", category: "Makeup", subcategory: "Powder", price: 34.0, rating: 4.8, reviews: 1500, image: "/images/product-fenty-12.png", isBestSeller: true, shades: ["Banana","Hazelnut","Butter","Ebony"] },
+
+  // HUDA BEAUTY
+  { id: "huda-1", name: "#FauxFilter Luminous Matte Foundation", brand: "Huda Beauty", category: "Makeup", subcategory: "Foundation", price: 44.0, rating: 4.6, reviews: 870, image: "/images/product-huda-1.png", isBestSeller: true, shades: ["100N","110G","120B","130G","300N","310G","320G","330N","400G","420G"] },
+  { id: "huda-2", name: "Easy Bake Loose Baking & Setting Powder", brand: "Huda Beauty", category: "Makeup", subcategory: "Powder", price: 38.0, rating: 4.8, reviews: 1100, image: "/images/product-huda-2.png", isBestSeller: true, shades: ["Banana","Vanilla","Cheesecake","Cinnamon Toast"] },
+  { id: "huda-3", name: "Empowered Eyeshadow Palette", brand: "Huda Beauty", category: "Makeup", subcategory: "Eyeshadow", price: 67.0, rating: 4.9, reviews: 450, image: "/images/product-huda-3.png", isNew: true },
+  { id: "huda-4", name: "#FauxFilter Luminous Matte Concealer", brand: "Huda Beauty", category: "Makeup", subcategory: "Concealer", price: 31.0, rating: 4.5, reviews: 670, image: "/images/product-huda-4.png", shades: ["100N","110G","120W","130G","200N","210G","220W","300N","310G","400G"] },
+  { id: "huda-5", name: "GloWish Multidew Skin Tint", brand: "Huda Beauty", category: "Makeup", subcategory: "Foundation", price: 38.0, rating: 4.7, reviews: 530, image: "/images/product-huda-5.png", isNew: true, shades: ["1 Fair","2 Light","3 Medium Light","4 Medium","5 Tan","6 Deep"] },
+  { id: "huda-6", name: "Lip Contour 2.0 Longwear Lip Liner", brand: "Huda Beauty", category: "Makeup", subcategory: "Lip Liner", price: 22.0, rating: 4.8, reviews: 940, image: "/images/product-huda-6.png", shades: ["Trendy","Icon","Famous","Caramel"] },
+  { id: "huda-7", name: "Obsessions Eyeshadow Palette", brand: "Huda Beauty", category: "Makeup", subcategory: "Eyeshadow", price: 27.0, rating: 4.9, reviews: 2200, image: "/images/product-huda-7.png", isBestSeller: true, shades: ["Nude","Bronze","Warm Brown","Mauve"] },
+  { id: "huda-8", name: "Overachiever Mascara", brand: "Huda Beauty", category: "Makeup", subcategory: "Mascara", price: 28.0, rating: 4.6, reviews: 710, image: "/images/product-huda-8.png" },
+  { id: "huda-9", name: "Rose Gold Remastered Palette", brand: "Huda Beauty", category: "Makeup", subcategory: "Eyeshadow", price: 65.0, rating: 4.9, reviews: 3100, image: "/images/product-huda-9.png", isBestSeller: true },
+  { id: "huda-10", name: "Tantour Contour & Bronzer Cream", brand: "Huda Beauty", category: "Makeup", subcategory: "Bronzer", price: 29.0, rating: 4.7, reviews: 1200, image: "/images/product-huda-10.png", shades: ["Fair","Light","Medium","Tan","Rich"] },
+  { id: "huda-11", name: "Silk Balm Plumping Blush", brand: "Huda Beauty", category: "Makeup", subcategory: "Blush", price: 32.0, rating: 4.5, reviews: 380, image: "/images/product-huda-11.png", isNew: true, shades: ["Pinky Brown","Dusty Rose","Peachy"] },
+  { id: "huda-12", name: "Glowish Skin Tint SPF 40", brand: "Huda Beauty", category: "Makeup", subcategory: "Foundation", price: 36.0, rating: 4.7, reviews: 620, image: "/images/product-huda-12.png" },
+
+  // COSRX
+  { id: "cosrx-1", name: "Advanced Snail 96 Mucin Power Essence", brand: "COSRX", category: "Skincare", subcategory: "Essences", price: 25.0, rating: 4.9, reviews: 3200, image: "/images/product-cosrx-1.png", isBestSeller: true },
+  { id: "cosrx-2", name: "AHA/BHA Clarifying Treatment Toner", brand: "COSRX", category: "Skincare", subcategory: "Toners", price: 20.0, rating: 4.7, reviews: 1540, image: "/images/product-cosrx-2.png" },
+  { id: "cosrx-3", name: "Low pH Good Morning Gel Cleanser", brand: "COSRX", category: "Skincare", subcategory: "Cleansers", price: 14.0, rating: 4.9, reviews: 4500, image: "/images/product-cosrx-3.png", isBestSeller: true },
+  { id: "cosrx-4", name: "Advanced Snail 92 All In One Cream", brand: "COSRX", category: "Skincare", subcategory: "Moisturizers", price: 22.0, rating: 4.8, reviews: 2800, image: "/images/product-cosrx-4.png", isBestSeller: true },
+  { id: "cosrx-5", name: "The Niacinamide 15 Serum", brand: "COSRX", category: "Skincare", subcategory: "Serums", price: 24.0, rating: 4.7, reviews: 920, image: "/images/product-cosrx-5.png", isNew: true },
+  { id: "cosrx-6", name: "Full Fit Propolis Synergy Toner", brand: "COSRX", category: "Skincare", subcategory: "Toners", price: 28.0, rating: 4.6, reviews: 760, image: "/images/product-cosrx-6.png" },
+  { id: "cosrx-7", name: "Aloe Soothing Sun Cream SPF50", brand: "COSRX", category: "Skincare", subcategory: "Sunscreens", price: 18.0, rating: 4.7, reviews: 1200, image: "/images/product-cosrx-7.png" },
+  { id: "cosrx-8", name: "Pure Fit Cica Cleanser", brand: "COSRX", category: "Skincare", subcategory: "Cleansers", price: 16.0, rating: 4.8, reviews: 1100, image: "/images/product-cosrx-8.png", isNew: true },
+
+  // BEAUTY OF JOSEON
+  { id: "boj-1", name: "Relief Sun: Rice + Probiotics SPF50+", brand: "Beauty of Joseon", category: "Skincare", subcategory: "Sunscreens", price: 18.0, rating: 4.9, reviews: 5100, image: "/images/product-boj-1.png", isBestSeller: true },
+  { id: "boj-2", name: "Dynasty Cream", brand: "Beauty of Joseon", category: "Skincare", subcategory: "Moisturizers", price: 24.0, rating: 4.6, reviews: 530, image: "/images/product-boj-2.png" },
+  { id: "boj-3", name: "Glow Serum with Propolis & Niacinamide", brand: "Beauty of Joseon", category: "Skincare", subcategory: "Serums", price: 21.0, rating: 4.8, reviews: 1800, image: "/images/product-boj-3.png", isBestSeller: true },
+  { id: "boj-4", name: "Revive Eye Serum: Ginseng & Retinal", brand: "Beauty of Joseon", category: "Skincare", subcategory: "Serums", price: 22.0, rating: 4.7, reviews: 820, image: "/images/product-boj-4.png", isNew: true },
+  { id: "boj-5", name: "Calming Serum: Heartleaf & Panthenol", brand: "Beauty of Joseon", category: "Skincare", subcategory: "Serums", price: 19.0, rating: 4.7, reviews: 940, image: "/images/product-boj-5.png" },
+  { id: "boj-6", name: "Moist & Firm Toner", brand: "Beauty of Joseon", category: "Skincare", subcategory: "Toners", price: 18.0, rating: 4.6, reviews: 430, image: "/images/product-boj-6.png" },
+  { id: "boj-7", name: "Green Plum Refreshing Toner", brand: "Beauty of Joseon", category: "Skincare", subcategory: "Toners", price: 16.0, rating: 4.8, reviews: 1100, image: "/images/product-boj-7.png" },
+  { id: "boj-8", name: "Radiance Cleansing Balm", brand: "Beauty of Joseon", category: "Skincare", subcategory: "Cleansers", price: 20.0, rating: 4.7, reviews: 680, image: "/images/product-boj-8.png", isNew: true },
+
+  // CHARLOTTE TILBURY
+  { id: "ct-1", name: "Hollywood Flawless Filter", brand: "Charlotte Tilbury", category: "Makeup", subcategory: "Primer", price: 49.0, rating: 4.8, reviews: 1800, image: "/images/product-ct-1.png", isBestSeller: true, shades: ["1","2","3","4","5","6"] },
+  { id: "ct-2", name: "Pillow Talk Lipstick", brand: "Charlotte Tilbury", category: "Makeup", subcategory: "Lipstick", price: 38.0, rating: 4.9, reviews: 5200, image: "/images/product-ct-2.png", isBestSeller: true },
+  { id: "ct-3", name: "Airbrush Flawless Foundation", brand: "Charlotte Tilbury", category: "Makeup", subcategory: "Foundation", price: 52.0, rating: 4.7, reviews: 1300, image: "/images/product-ct-3.png" },
+  { id: "ct-4", name: "Magic Cream Moisturiser", brand: "Charlotte Tilbury", category: "Skincare", subcategory: "Moisturizers", price: 105.0, rating: 4.8, reviews: 2100, image: "/images/product-ct-4.png" },
+
+  // ANASTASIA BEVERLY HILLS
+  { id: "abh-1", name: "Brow Freeze Styling Wax", brand: "Anastasia Beverly Hills", category: "Makeup", subcategory: "Brow", price: 23.0, rating: 4.6, reviews: 950, image: "/images/product-abh-1.png" },
+  { id: "abh-2", name: "Dipbrow Pomade", brand: "Anastasia Beverly Hills", category: "Makeup", subcategory: "Brow", price: 23.0, rating: 4.9, reviews: 3400, image: "/images/product-abh-2.png", isBestSeller: true, shades: ["Ebony","Dark Brown","Medium Brown","Blonde"] },
+  { id: "abh-3", name: "Luminous Foundation", brand: "Anastasia Beverly Hills", category: "Makeup", subcategory: "Foundation", price: 42.0, rating: 4.6, reviews: 780, image: "/images/product-abh-3.png" },
+  { id: "abh-4", name: "Norvina Pro Pigment Palette", brand: "Anastasia Beverly Hills", category: "Makeup", subcategory: "Eyeshadow", price: 55.0, rating: 4.9, reviews: 1100, image: "/images/product-abh-4.png", isNew: true },
 ];
 
 export const getBrands = () => {
@@ -206,4 +90,17 @@ export const getBestSellers = () => {
 
 export const getNewArrivals = () => {
   return products.filter(p => p.isNew);
+};
+
+export const getProductsByBrand = (brand: string) => {
+  return products.filter(p => p.brand === brand);
+};
+
+export const getProductsBySubcategory = (subcategory: string) => {
+  return products.filter(p => p.subcategory === subcategory);
+};
+
+export const getFeaturedProducts = () => {
+  // Returns 8 mixed best sellers
+  return products.filter(p => p.isBestSeller).slice(0, 8);
 };
