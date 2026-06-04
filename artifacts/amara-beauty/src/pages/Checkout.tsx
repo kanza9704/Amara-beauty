@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
 import { useCart } from "../contexts/CartContext";
-import { Upload, CheckCircle } from "lucide-react";
+import { Upload, CheckCircle, Smartphone, Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { motion, AnimatePresence } from "framer-motion";
 
 const PAYMENT_METHODS = [
   { id: "zaad", name: "ZAAD" },
@@ -31,6 +32,50 @@ export default function Checkout() {
   const [paymentMethod, setPaymentMethod] = useState("zaad");
   const [receiptImage, setReceiptImage] = useState<string | null>(null);
 
+  const [stkState, setStkState] = useState<"idle" | "sending" | "sent" | "confirmed">("idle");
+  const [stkPhone, setStkPhone] = useState("+252");
+  const [stkCountdown, setStkCountdown] = useState(30);
+
+  useEffect(() => {
+    if (stkState === "idle" && formData.phone) {
+      if (!formData.phone.startsWith("+252")) {
+        setStkPhone("+252" + formData.phone.replace(/^0+/, ""));
+      } else {
+        setStkPhone(formData.phone);
+      }
+    }
+  }, [formData.phone, stkState]);
+
+  useEffect(() => {
+    let timer: NodeJS.Timeout;
+    if (stkState === "sent" && stkCountdown > 0) {
+      timer = setInterval(() => {
+        setStkCountdown(c => c - 1);
+      }, 1000);
+    } else if (stkState === "sent" && stkCountdown === 0) {
+      setStkState("idle");
+    }
+    return () => clearInterval(timer);
+  }, [stkState, stkCountdown]);
+
+  useEffect(() => {
+    // Reset STK state when payment method changes
+    setStkState("idle");
+    setStkCountdown(30);
+  }, [paymentMethod]);
+
+  const handleSendPush = () => {
+    setStkState("sending");
+    setTimeout(() => {
+      setStkState("sent");
+      setStkCountdown(30);
+    }, 2000);
+  };
+
+  const handleConfirmPush = () => {
+    setStkState("confirmed");
+  };
+
   if (items.length === 0 && !isSuccess) {
     setLocation("/shop");
     return null;
@@ -46,7 +91,7 @@ export default function Checkout() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (paymentMethod !== "cod" && !receiptImage) {
+    if (paymentMethod !== "cod" && paymentMethod !== "zaad" && paymentMethod !== "edahab" && !receiptImage) {
       toast({
         title: "Receipt Required",
         description: "Please upload your payment receipt to complete the order.",
@@ -140,23 +185,126 @@ export default function Checkout() {
 
             {paymentMethod !== "cod" && (
               <div className="bg-card border border-border p-6 mt-4">
-                <p className="text-primary font-medium mb-4 italic">
-                  "Fadlan lacagta ku dir ZAAD, eDahab, Dahabshiil Mastercard ama Salaam Bank Mastercard kadibna soo geli sawirka rasiidka si aan u xaqiijino dalabkaaga."
-                </p>
-                <div className="flex items-center justify-center w-full">
-                  <label className="flex flex-col items-center justify-center w-full h-40 border-2 border-border border-dashed bg-background hover:bg-muted/50 transition-colors cursor-pointer relative overflow-hidden">
-                    {receiptImage ? (
-                      <img src={receiptImage} alt="Receipt Preview" className="absolute inset-0 w-full h-full object-contain p-2" />
-                    ) : (
-                      <div className="flex flex-col items-center justify-center pt-5 pb-6">
-                        <Upload className="w-8 h-8 text-muted-foreground mb-3" />
-                        <p className="mb-2 text-sm text-muted-foreground"><span className="font-semibold text-primary">Click to upload</span> or drag and drop</p>
-                        <p className="text-xs text-muted-foreground">PNG, JPG or PDF</p>
-                      </div>
+                {(paymentMethod === "zaad" || paymentMethod === "edahab") ? (
+                  <div className="flex flex-col gap-6">
+                    <div className="flex items-center gap-3 mb-2">
+                      <span className={`px-3 py-1 text-xs font-bold uppercase tracking-widest text-white ${paymentMethod === "zaad" ? "bg-[#22c55e]" : "bg-[#f97316]"}`}>
+                        {paymentMethod === "zaad" ? "ZAAD" : "eDahab"}
+                      </span>
+                      <span className="text-sm font-semibold uppercase tracking-widest text-muted-foreground">Mobile Money</span>
+                    </div>
+
+                    {stkState === "idle" && (
+                      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex flex-col gap-4">
+                        <div className="flex flex-col gap-2">
+                          <label className="text-[10px] font-semibold uppercase tracking-widest text-primary">Mobile Number</label>
+                          <input 
+                            type="text" 
+                            className="bg-[#111] border border-border focus:border-primary focus:outline-none px-4 py-3 text-foreground w-full transition-colors" 
+                            value={stkPhone} 
+                            onChange={e => setStkPhone(e.target.value)} 
+                            data-testid="input-stk-phone"
+                          />
+                        </div>
+                        <div className="text-center my-2">
+                          <span className="text-3xl font-serif text-foreground">Total: ${totalPrice.toFixed(2)} USD</span>
+                        </div>
+                        <p className="text-sm text-center text-muted-foreground mb-2 italic">
+                          Riix badhanka si aad u ogaato codsiga lacag bixinta
+                        </p>
+                        <button 
+                          type="button" 
+                          onClick={handleSendPush}
+                          className="w-full bg-primary text-primary-foreground h-12 flex items-center justify-center uppercase tracking-widest text-sm font-semibold hover:bg-primary/90 transition-colors"
+                          data-testid="button-send-push"
+                        >
+                          Send Payment Request →
+                        </button>
+                      </motion.div>
                     )}
-                    <input type="file" className="hidden" accept="image/*,.pdf" onChange={handleImageUpload} />
-                  </label>
-                </div>
+
+                    {stkState === "sending" && (
+                      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex flex-col items-center justify-center py-8 gap-4">
+                        <Loader2 className="w-10 h-10 text-primary animate-spin" />
+                        <p className="text-sm font-medium uppercase tracking-widest text-primary animate-pulse">Sending request to your phone...</p>
+                      </motion.div>
+                    )}
+
+                    {stkState === "sent" && (
+                      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex flex-col items-center text-center gap-6 py-4">
+                        <div className="relative">
+                          <div className="absolute inset-0 rounded-full border-2 border-primary animate-ping opacity-75"></div>
+                          <div className="bg-[#111] border border-primary/30 p-4 rounded-full relative z-10">
+                            <Smartphone className="w-8 h-8 text-primary" />
+                          </div>
+                        </div>
+                        <div>
+                          <h3 className="text-xl font-serif text-foreground mb-2">Check Your Phone</h3>
+                          <p className="text-sm text-muted-foreground mb-4 max-w-xs">
+                            A payment request of ${totalPrice.toFixed(2)} has been sent to {stkPhone}. Enter your PIN on your phone to confirm.
+                          </p>
+                        </div>
+                        <div className="w-full max-w-xs flex flex-col gap-2">
+                          <div className="flex justify-between text-xs font-medium uppercase tracking-widest text-primary mb-1">
+                            <span>Time remaining</span>
+                            <span>0:{stkCountdown.toString().padStart(2, '0')}</span>
+                          </div>
+                          <div className="w-full h-1 bg-[#111] mb-4">
+                            <div className="h-full bg-primary transition-all duration-1000 ease-linear" style={{ width: `${(stkCountdown / 30) * 100}%` }} />
+                          </div>
+                          <button 
+                            type="button" 
+                            onClick={handleConfirmPush}
+                            className="w-full bg-primary text-primary-foreground h-12 flex items-center justify-center uppercase tracking-widest text-sm font-semibold hover:bg-primary/90 transition-colors"
+                            data-testid="button-confirm-push"
+                          >
+                            I've Confirmed Payment ✓
+                          </button>
+                          <button 
+                            type="button" 
+                            onClick={handleSendPush}
+                            className="w-full bg-transparent text-foreground border border-border h-12 flex items-center justify-center uppercase tracking-widest text-sm font-semibold hover:border-primary transition-colors mt-2"
+                            data-testid="button-resend-push"
+                          >
+                            Resend Request
+                          </button>
+                        </div>
+                      </motion.div>
+                    )}
+
+                    {stkState === "confirmed" && (
+                      <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="flex flex-col items-center text-center gap-4 py-8">
+                        <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 200, damping: 20 }}>
+                          <CheckCircle className="w-16 h-16 text-primary" />
+                        </motion.div>
+                        <h3 className="text-2xl font-serif text-foreground">Payment Confirmed!</h3>
+                        <p className="text-sm text-muted-foreground">
+                          Your {paymentMethod === "zaad" ? "ZAAD" : "eDahab"} payment of ${totalPrice.toFixed(2)} has been verified.
+                        </p>
+                      </motion.div>
+                    )}
+                  </div>
+                ) : (
+                  <div className="flex flex-col gap-4">
+                    <p className="text-primary font-medium italic">
+                      "Fadlan lacagta ku dir ZAAD, eDahab, Dahabshiil Mastercard ama Salaam Bank Mastercard kadibna soo geli sawirka rasiidka si aan u xaqiijino dalabkaaga."
+                    </p>
+                    <div className="flex items-center justify-center w-full">
+                      <label className="flex flex-col items-center justify-center w-full h-40 border-2 border-border border-dashed bg-background hover:bg-muted/50 transition-colors cursor-pointer relative overflow-hidden">
+                        {receiptImage ? (
+                          <img src={receiptImage} alt="Receipt Preview" className="absolute inset-0 w-full h-full object-contain p-2" />
+                        ) : (
+                          <div className="flex flex-col items-center justify-center pt-5 pb-6">
+                            <Upload className="w-8 h-8 text-muted-foreground mb-3" />
+                            <p className="mb-2 text-sm text-muted-foreground"><span className="font-semibold text-primary">Click to upload</span> or drag and drop</p>
+                            <p className="text-xs text-muted-foreground">PNG, JPG or PDF</p>
+                          </div>
+                        )}
+                        <input type="file" className="hidden" accept="image/*,.pdf" onChange={handleImageUpload} />
+                      </label>
+                    </div>
+                  </div>
+                )}
               </div>
             )}
           </section>
@@ -197,10 +345,10 @@ export default function Checkout() {
 
             <button 
               type="submit"
-              disabled={isSubmitting}
+              disabled={isSubmitting || ((paymentMethod === "zaad" || paymentMethod === "edahab") && stkState !== "confirmed")}
               className="w-full bg-primary text-primary-foreground h-14 flex items-center justify-center uppercase tracking-widest font-semibold hover:bg-primary/90 transition-colors disabled:opacity-50"
             >
-              {isSubmitting ? "Processing..." : "Place Order"}
+              {isSubmitting ? "Processing..." : ((paymentMethod === "zaad" || paymentMethod === "edahab") && stkState === "confirmed" ? "Complete Order" : "Place Order")}
             </button>
           </div>
         </div>

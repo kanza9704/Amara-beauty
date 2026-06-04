@@ -1,8 +1,9 @@
 import { Link } from "wouter";
-import { Search, Heart, ShoppingBag, Menu, X, Phone } from "lucide-react";
+import { Search, Heart, ShoppingBag, Menu, X, Phone, User as UserIcon } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useCart } from "@/contexts/CartContext";
 import { useWishlist } from "@/contexts/WishlistContext";
+import { useAuth } from "@/contexts/AuthContext";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 
@@ -11,6 +12,7 @@ export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { totalItems } = useCart();
   const { items: wishlistItems } = useWishlist();
+  const { user, openAuthModal, logout } = useAuth();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -74,6 +76,24 @@ export default function Header() {
           <button className="text-foreground/80 hover:text-primary transition-colors">
             <Search className="w-5 h-5" />
           </button>
+
+          {user ? (
+            <div className="hidden md:flex items-center gap-3 border-l border-r border-border px-4 mx-2">
+              <div className="w-8 h-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold text-sm">
+                {user.name.charAt(0).toUpperCase()}
+              </div>
+              <div className="flex flex-col">
+                <span className="text-[10px] text-muted-foreground uppercase tracking-widest leading-none mb-1">Welcome,</span>
+                <span className="text-sm font-medium leading-none">{user.name}</span>
+              </div>
+              <button onClick={logout} className="text-[10px] uppercase tracking-widest text-muted-foreground hover:text-primary transition-colors ml-2" data-testid="button-signout">Sign Out</button>
+            </div>
+          ) : (
+            <button onClick={() => openAuthModal("login")} className="hidden md:flex items-center gap-2 text-foreground/80 hover:text-primary transition-colors group border-l border-r border-border px-4 mx-2" data-testid="button-signin-nav">
+              <UserIcon className="w-5 h-5" />
+              <span className="text-sm font-medium tracking-wide uppercase group-hover:text-primary transition-colors">Sign In</span>
+            </button>
+          )}
           
           <a
             href="https://wa.me/252659994735"
@@ -152,6 +172,31 @@ export default function Header() {
             </nav>
 
             <div className="mt-auto pt-12 flex flex-col gap-4">
+              {!user ? (
+                <Button 
+                  variant="outline" 
+                  className="w-full border-primary text-primary hover:bg-primary/10 rounded-none uppercase tracking-widest h-12"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    openAuthModal("login");
+                  }}
+                  data-testid="button-mobile-signin"
+                >
+                  <UserIcon className="w-4 h-4 mr-2" /> Sign In
+                </Button>
+              ) : (
+                <Button 
+                  variant="outline" 
+                  className="w-full border-border text-foreground hover:bg-border/50 rounded-none uppercase tracking-widest h-12"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    logout();
+                  }}
+                  data-testid="button-mobile-signout"
+                >
+                  Sign Out ({user.name})
+                </Button>
+              )}
               <Button asChild className="w-full bg-primary hover:bg-primary/90 text-primary-foreground rounded-none uppercase tracking-widest h-12">
                 <a href="https://wa.me/252659994735" target="_blank" rel="noopener noreferrer">
                   WhatsApp Us
