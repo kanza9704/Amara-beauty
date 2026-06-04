@@ -12,7 +12,8 @@ const HERO_SLIDES = [
     headline: "Fenty Beauty",
     subtitle: "100% Original. Delivered to East Africa.",
     cta: "Shop Fenty",
-    link: "/brand/fenty-beauty"
+    link: "/brand/fenty-beauty",
+    overlay: "bg-gradient-to-t from-background via-background/40 to-black/20"
   },
   {
     id: 2,
@@ -20,7 +21,8 @@ const HERO_SLIDES = [
     headline: "Huda Beauty",
     subtitle: "Drama. Glam. Luxury.",
     cta: "Shop Huda",
-    link: "/brand/huda-beauty"
+    link: "/brand/huda-beauty",
+    overlay: "bg-gradient-to-t from-background via-background/40 to-black/20"
   },
   {
     id: 3,
@@ -28,7 +30,8 @@ const HERO_SLIDES = [
     headline: "Korean Skincare",
     subtitle: "Glass skin starts here.",
     cta: "Shop K-Beauty",
-    link: "/shop?category=Skincare"
+    link: "/shop?category=Skincare",
+    overlay: "bg-gradient-to-t from-background via-background/70 to-black/50"
   }
 ];
 
@@ -69,7 +72,7 @@ export default function Home() {
               alt={HERO_SLIDES[currentSlide].headline} 
               className="w-full h-full object-cover object-center opacity-70"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-black/20" />
+            <div className={`absolute inset-0 ${HERO_SLIDES[currentSlide].overlay}`} />
             
             <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4 mt-20">
               <motion.h1 

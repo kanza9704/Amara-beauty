@@ -102,3 +102,9 @@ id = "rkZJTwQxM7kfwNWu7F6gi"
 uri = "file://artifacts/amara-beauty/public/images/collection-huda.png"
 type = "image"
 title = "Huda flatlay"
+
+[[generated]]
+id = "-5UMC1aSlscK5qaKYi6u_"
+uri = "file://attached_assets/generated_images/portrait_of_a_beautiful_6652.png"
+type = "image"
+title = "generated_image"
