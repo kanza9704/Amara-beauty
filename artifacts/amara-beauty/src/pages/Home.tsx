@@ -27,9 +27,9 @@ const HERO_SLIDES = [
   {
     id: 3,
     image: "/images/hero-korean.png",
-    headline: "Korean Skincare",
-    subtitle: "Glass skin starts here.",
-    cta: "Shop K-Beauty",
+    headline: "Melanin Glow",
+    subtitle: "Radiant skin for every queen.",
+    cta: "Shop Now",
     link: "/shop?category=Skincare",
     overlay: "bg-gradient-to-t from-background via-background/70 to-black/50"
   }

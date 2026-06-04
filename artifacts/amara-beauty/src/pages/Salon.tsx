@@ -17,10 +17,10 @@ export default function Salon() {
           <div className="flex flex-col gap-8">
             <div className="aspect-[16/9] w-full overflow-hidden border border-border">
               <img 
-                src="/images/salon-1.png" 
+                src="/images/hero-hijabi-salon.png" 
                 alt="Hargeisa Salon" 
-                className="w-full h-full object-cover"
-                onError={(e) => { (e.target as HTMLImageElement).src = "/images/hero-bg.png"; }}
+                className="w-full h-full object-cover object-top"
+                onError={(e) => { (e.target as HTMLImageElement).src = "/images/hero-fenty.png"; }}
               />
             </div>
             
@@ -54,10 +54,10 @@ export default function Salon() {
           <div className="flex flex-col gap-8">
             <div className="aspect-[16/9] w-full overflow-hidden border border-border">
               <img 
-                src="/images/salon-2.png" 
+                src="/images/hero-huda.png" 
                 alt="Mogadishu Salon" 
-                className="w-full h-full object-cover"
-                onError={(e) => { (e.target as HTMLImageElement).src = "/images/hero-bg.png"; }}
+                className="w-full h-full object-cover object-top"
+                onError={(e) => { (e.target as HTMLImageElement).src = "/images/hero-fenty.png"; }}
               />
             </div>
             

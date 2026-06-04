@@ -8,10 +8,10 @@ export default function About() {
       <section className="relative h-[60vh] min-h-[400px] flex items-center justify-center">
         <div className="absolute inset-0 z-0">
           <img 
-            src="/images/makeup-cat.png" 
-            alt="Abstract Luxury" 
-            className="w-full h-full object-cover opacity-40"
-            onError={(e) => { (e.target as HTMLImageElement).src = "/images/hero-bg.png"; }}
+            src="/images/hero-hijabi-salon.png" 
+            alt="Amara Beauty" 
+            className="w-full h-full object-cover object-top opacity-60"
+            onError={(e) => { (e.target as HTMLImageElement).src = "/images/hero-fenty.png"; }}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-background to-transparent" />
         </div>
@@ -37,10 +37,10 @@ export default function About() {
           <div className="flex flex-col md:flex-row items-center gap-12 lg:gap-24">
             <div className="w-full md:w-1/2 aspect-[3/4]">
               <img 
-                src="/images/founder.png" 
+                src="/images/hero-fenty.png" 
                 alt="Founder of Amara Beauty" 
-                className="w-full h-full object-cover shadow-2xl"
-                onError={(e) => { (e.target as HTMLImageElement).src = "/images/hero-bg.png"; }}
+                className="w-full h-full object-cover object-top shadow-2xl"
+                onError={(e) => { (e.target as HTMLImageElement).src = "/images/hero-hijabi-salon.png"; }}
               />
             </div>
             <div className="w-full md:w-1/2 flex flex-col gap-6">
