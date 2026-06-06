@@ -20,10 +20,11 @@ import About from "./pages/About";
 import Salon from "./pages/Salon";
 import Contact from "./pages/Contact";
 import BrandCollection from "./pages/BrandCollection";
+import Admin from "./pages/Admin";
 
 const queryClient = new QueryClient();
 
-function Router() {
+function StoreRouter() {
   return (
     <Switch>
       <Route path="/" component={Home} />
@@ -37,7 +38,7 @@ function Router() {
       <Route path="/salon" component={Salon} />
       <Route path="/contact" component={Contact} />
       <Route path="/cart" component={Cart} />
-      <Route path="/checkout" component={Checkout} /> 
+      <Route path="/checkout" component={Checkout} />
       <Route component={NotFound} />
     </Switch>
   );
@@ -51,9 +52,14 @@ function App() {
           <WishlistProvider>
             <TooltipProvider>
               <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
-                <Layout>
-                  <Router />
-                </Layout>
+                <Switch>
+                  <Route path="/admin" component={Admin} />
+                  <Route>
+                    <Layout>
+                      <StoreRouter />
+                    </Layout>
+                  </Route>
+                </Switch>
               </WouterRouter>
               <Toaster />
               <AuthModal />
