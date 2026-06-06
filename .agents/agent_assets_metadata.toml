@@ -132,3 +132,51 @@ id = "2tb14C0qQ69y4hnxZ3MmG"
 uri = "file://attached_assets/generated_images/muslim_hijabi_woman_in_e978.png"
 type = "image"
 title = "generated_image"
+
+[[generated]]
+id = "_kAhxk5byvIhNivWyIOK9"
+uri = "file://artifacts/amara-beauty/public/images/product-fenty-contour.png"
+type = "image"
+title = "fenty contour stick"
+
+[[generated]]
+id = "C2zxEiUboIKpCMiNnR2KI"
+uri = "file://artifacts/amara-beauty/public/images/product-huda-concealer.png"
+type = "image"
+title = "huda concealer"
+
+[[generated]]
+id = "NppSmZvrWCf92TXIvvMx2"
+uri = "file://artifacts/amara-beauty/public/images/product-banana-powder.png"
+type = "image"
+title = "banana setting powder"
+
+[[generated]]
+id = "sbpVBG0yEf6Iz-syatfl7"
+uri = "file://artifacts/amara-beauty/public/images/product-huda-easy-bake.png"
+type = "image"
+title = "huda easy bake powder"
+
+[[generated]]
+id = "tq79QOHXrzXyADGAvWyw2"
+uri = "file://artifacts/amara-beauty/public/images/product-amara-lashes.png"
+type = "image"
+title = "luxury mink lashes"
+
+[[generated]]
+id = "ROHyZabWWdYMttlMufeey"
+uri = "file://artifacts/amara-beauty/public/images/product-kevin-coco-spray.png"
+type = "image"
+title = "makeup fixer spray"
+
+[[generated]]
+id = "Qdi1zQh88drtIs1orKZOk"
+uri = "file://artifacts/amara-beauty/public/images/product-fenty-dew-spray.png"
+type = "image"
+title = "fenty dew spray"
+
+[[generated]]
+id = "0Kqa-S8VVu0cP6kkPDT5Q"
+uri = "file://artifacts/amara-beauty/public/images/product-bh-liquid-eyeshadow.png"
+type = "image"
+title = "bh liquid eyeshadow"
