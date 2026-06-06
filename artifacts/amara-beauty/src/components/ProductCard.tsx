@@ -52,7 +52,11 @@ export default function ProductCard({ product }: ProductCardProps) {
           alt={product.name}
           className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
           onError={(e) => {
-            (e.target as HTMLImageElement).src = "/images/product-1.png"; // Fallback to a generated image
+            const el = e.target as HTMLImageElement;
+            el.onerror = null;
+            el.src = product.category === "Skincare"
+              ? "/images/type-moisturizer.png"
+              : "/images/type-foundation.png";
           }}
         />
 

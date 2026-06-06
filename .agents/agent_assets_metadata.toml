@@ -180,3 +180,63 @@ id = "0Kqa-S8VVu0cP6kkPDT5Q"
 uri = "file://artifacts/amara-beauty/public/images/product-bh-liquid-eyeshadow.png"
 type = "image"
 title = "bh liquid eyeshadow"
+
+[[generated]]
+id = "hVBPr1bwqHM5VwKrz9Mrq"
+uri = "file://artifacts/amara-beauty/public/images/type-foundation.png"
+type = "image"
+title = "foundation pump bottle"
+
+[[generated]]
+id = "4Kf2edoCaZ1UF99YHUKjM"
+uri = "file://artifacts/amara-beauty/public/images/type-lipstick.png"
+type = "image"
+title = "luxury lipstick bullet"
+
+[[generated]]
+id = "NSZz5tblWaYJxUzQDMd4J"
+uri = "file://artifacts/amara-beauty/public/images/type-lipgloss.png"
+type = "image"
+title = "lip gloss tube"
+
+[[generated]]
+id = "GzGxg8Z6LetKOBDOvnqjB"
+uri = "file://artifacts/amara-beauty/public/images/type-eyeshadow.png"
+type = "image"
+title = "eyeshadow palette"
+
+[[generated]]
+id = "cEC41FCDBcwHMPzbdxF1E"
+uri = "file://artifacts/amara-beauty/public/images/type-highlighter.png"
+type = "image"
+title = "highlighter compact"
+
+[[generated]]
+id = "s5bEWCZXzx1MGaZEHrckP"
+uri = "file://artifacts/amara-beauty/public/images/type-mascara.png"
+type = "image"
+title = "mascara tube wand"
+
+[[generated]]
+id = "CVJUodmteyIm8fAwTmAsZ"
+uri = "file://artifacts/amara-beauty/public/images/type-blush.png"
+type = "image"
+title = "blush compact"
+
+[[generated]]
+id = "BqkCIJiAuA4iPIjpMQKVE"
+uri = "file://artifacts/amara-beauty/public/images/type-bronzer.png"
+type = "image"
+title = "bronzer compact"
+
+[[generated]]
+id = "AwWiQCGpqwsE0v9L8aBeN"
+uri = "file://artifacts/amara-beauty/public/images/type-primer.png"
+type = "image"
+title = "primer tube"
+
+[[generated]]
+id = "k5GBAkPQAd4We7NKsZzii"
+uri = "file://artifacts/amara-beauty/public/images/type-lipliner.png"
+type = "image"
+title = "lip liner pencil"
