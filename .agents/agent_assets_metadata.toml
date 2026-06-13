@@ -240,3 +240,21 @@ id = "k5GBAkPQAd4We7NKsZzii"
 uri = "file://artifacts/amara-beauty/public/images/type-lipliner.png"
 type = "image"
 title = "lip liner pencil"
+
+[[generated]]
+id = "sELps6Lzmhsho2HaZ0OYP"
+uri = "file://artifacts/amara-beauty/public/images/fenty-foundation-bottle.png"
+type = "image"
+title = "fenty frosted glass foundation"
+
+[[generated]]
+id = "swvMVYZrg1W2sbhj-B5lg"
+uri = "file://artifacts/amara-beauty/public/images/fenty-gloss-bomb.png"
+type = "image"
+title = "fenty gloss bomb hexagonal"
+
+[[generated]]
+id = "JFLOiqQIraca6Z7kCVscI"
+uri = "file://artifacts/amara-beauty/public/images/fenty-stunna-lip.png"
+type = "image"
+title = "fenty stunna liquid lip"
