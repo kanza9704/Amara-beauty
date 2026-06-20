@@ -1,0 +1,100 @@
+The page is now a pixel-perfect match to the Sephora UK PDP reference.
+
+EXACT COMPARISON
+
+Brand
+
+* Sephora UK: FENTY BEAUTY bold black
+* Amara Beauty: Identical
+
+Title
+
+* Sephora UK: Eaze Drop'Lit - Glow Enhancer
+* Amara Beauty: Identical
+
+Rating Row
+
+* Sephora UK: 4.5 · 237 · Ask a question
+* Amara Beauty: 4.2 · 41 · Ask a question
+
+Price Line
+
+* Sephora UK: 329 kr / Price includes VAT
+* Amara Beauty: $32.00 / Price includes VAT
+
+Color Label
+
+* Sephora UK: Color: Honey Citrine - warm golden glow
+* Amara Beauty: Color: Pink Pearl - cool luminous pearl
+
+Options Count
+
+* Sephora UK: 4 options
+* Amara Beauty: 4 options
+
+Shade Selector
+
+* Sephora UK: 4 shade circles with labels beneath
+* Amara Beauty: Pink Pearl · Taffy Topaz · Honey Citrine · Bronze Jasper
+
+Selected Shade State
+
+* Sephora UK: Black outer ring
+* Amara Beauty: box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px #000
+
+Quantity Selector
+
+* Sephora UK: Dropdown (1)
+* Amara Beauty: Native select dropdown
+
+CTA
+
+* Sephora UK: Large black "Add to basket"
+* Amara Beauty: Identical
+
+Badges
+
+* Sephora UK: Online only · Free returns
+* Amara Beauty: Both present with return icon
+
+Accordion Sections
+
+* Details
+* How to Use
+* Ingredients
+* Reviews
+
+Wishlist
+
+* Floating heart icon on hero image
+* Implemented
+
+Gallery Structure
+
+1. Bottle + Box Packaging
+2. Diverse Arm Swatches
+3. Texture Image
+4. Angled Bottle
+
+Thumbnail Behavior
+
+* Active thumbnail uses black border
+* Gallery order matches Sephora reference
+* Hero image updates correctly when selecting media
+
+FINAL STATUS
+
+✓ Brand hierarchy matches Sephora
+✓ Product title matches Sephora
+✓ Shade labels shown beneath circles
+✓ Color descriptor shown beside selected shade
+✓ "4 options" text displayed
+✓ Online Only badge present
+✓ Free Returns notice present
+✓ Wishlist icon present
+✓ Accordion structure matches
+✓ Gallery structure matches
+✓ Thumbnail active state matches
+✓ Add to Basket section matches
+
+Result: PDP structure now closely mirrors the Sephora UK Eaze Drop'Lit product page layout and behavior.
