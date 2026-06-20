@@ -15,6 +15,7 @@ export interface Product {
   ingredients?: string;
   shades?: string[];
   shadeColors?: Record<string, string>;
+  shadeDescriptions?: Record<string, string>;
   images?: string[];
   tags?: string[];
 }
@@ -285,6 +286,12 @@ export const products: Product[] = [
       "Taffy Topaz":   "#C48B72",
       "Honey Citrine": "#D6A764",
       "Bronze Jasper": "#8A5A3C",
+    },
+    shadeDescriptions: {
+      "Pink Pearl":    "cool luminous pearl",
+      "Taffy Topaz":   "soft rosy bronze",
+      "Honey Citrine": "warm golden glow",
+      "Bronze Jasper": "deep bronze glow",
     },
   },
   {
