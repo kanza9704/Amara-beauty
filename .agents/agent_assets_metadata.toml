@@ -366,3 +366,15 @@ id = "MkUCe98Orb7M4E_YWVoVs"
 uri = "file://artifacts/amara-beauty/public/images/body-lotion.png"
 type = "image"
 title = "generated_image"
+
+[[generated]]
+id = "ewmuBPj35F0kGHYhk_0Tu"
+uri = "file://artifacts/amara-beauty/public/images/fenty-eaze-swatches.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "mxDv3U82nFjyhWHUmfEvE"
+uri = "file://artifacts/amara-beauty/public/images/fenty-eaze-texture.png"
+type = "image"
+title = "generated_image"

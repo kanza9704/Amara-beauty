@@ -12,6 +12,8 @@ export interface Product {
   isBestSeller?: boolean;
   description?: string;
   shades?: string[];
+  shadeColors?: Record<string, string>;
+  images?: string[];
   tags?: string[];
 }
 
@@ -256,18 +258,29 @@ export const products: Product[] = [
   // ── NEW FENTY BEAUTY ADDITIONS ────────────────────────────────────────────
   {
     id: "fenty-13",
-    name: "Eaze Drop'Lit All-Over Glow Enhancer",
+    name: "Eaze Drop'Lit - Glow Enhancer",
     brand: "Fenty Beauty",
     category: "Makeup",
     subcategory: "Highlighter",
     tags: ["Skincare meets Makeup", "Face", "Glow"],
     price: 42.0,
-    rating: 4.8,
-    reviews: 960,
+    rating: 4.2,
+    reviews: 41,
     image: "/images/fenty-eaze-drop.png",
+    images: [
+      "/images/fenty-eaze-drop.png",
+      "/images/fenty-eaze-swatches.png",
+      "/images/fenty-eaze-texture.png",
+    ],
     isNew: true,
     description: "The ultimate skincare-meets-makeup hybrid. Infused with skin-loving ingredients, this liquid glow enhancer acts as a hydrating skincare base that preps and conditions skin — then delivers an instant luminous, lit-from-within radiance. Mix a drop into your moisturiser for a dewy pre-makeup skin treatment, blend with foundation for a glass-skin glow, or dab onto cheekbones for an otherworldly highlight. No filter needed.",
-    shades: ["Champagne","Rose Gold","Cognac","Copper","Iced Out"],
+    shades: ["Pink Pearl", "Honey Citrine", "Taffy Topaz", "Bronze Jasper"],
+    shadeColors: {
+      "Pink Pearl":    "#F0CEC0",
+      "Honey Citrine": "#E8A87C",
+      "Taffy Topaz":   "#C4855A",
+      "Bronze Jasper": "#7D4925",
+    },
   },
   {
     id: "fenty-14",
