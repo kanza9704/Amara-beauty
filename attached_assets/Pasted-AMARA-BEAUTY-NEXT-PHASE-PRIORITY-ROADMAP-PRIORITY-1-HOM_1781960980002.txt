@@ -1,0 +1,167 @@
+AMARA BEAUTY — NEXT PHASE PRIORITY ROADMAP
+
+PRIORITY 1 — HOMEPAGE REDESIGN (RECOMMENDED)
+
+Goal:
+Make the entire store feel as premium and trustworthy as Sephora, not just the product pages.
+
+Homepage Structure:
+
+1. Hero Banner
+
+* Large editorial beauty image
+* Luxury headline
+* Shop Now CTA
+* Clean white background
+* Minimal text
+
+2. Featured Brands
+
+* Fenty Beauty
+* Charlotte Tilbury
+* Huda Beauty
+* COSRX
+* Rare Beauty
+* Dior Beauty
+
+3. Trending Products Row
+
+* Horizontal product carousel
+* Bestseller badges
+* Ratings
+* Quick Add button
+
+4. Shop By Category
+
+* Makeup
+* Skincare
+* Fragrance
+* Body Care
+* Hair Care
+
+5. New Arrivals
+
+* Latest launches
+* Clean product cards
+
+6. Beauty Services Banner
+
+* Shade Matching
+* Beauty Consultation
+* Virtual Try-On (future)
+
+7. Trust Section
+
+* 100% Authentic Products
+* Fast Delivery
+* Secure Payments
+* Easy Returns
+
+8. Newsletter Section
+
+* Email signup
+* Loyalty rewards teaser
+
+Expected Result:
+The site will immediately feel closer to Sephora, Cult Beauty, and LookFantastic.
+
+---
+
+PRIORITY 2 — NAVIGATION & MEGA MENU
+
+Add:
+
+MAKEUP
+SKINCARE
+FRAGRANCE
+BODY CARE
+HAIR CARE
+BRANDS
+NEW ARRIVALS
+BEST SELLERS
+
+Mega Menu Features:
+
+* Featured brands
+* Popular categories
+* Bestseller shortcuts
+* Promotional banners
+
+Expected Result:
+Improved product discovery and higher conversion.
+
+---
+
+PRIORITY 3 — ADD MORE SEPHORA-STYLE PDPs
+
+Create matching PDPs for:
+
+* Charlotte Tilbury Hollywood Flawless Filter
+* COSRX Advanced Snail 96 Mucin Essence
+* Huda Beauty GloWish
+* Rare Beauty Soft Pinch Blush
+* Dior Backstage Face & Body Foundation
+
+Requirements:
+
+* Real product photography
+* Shade selectors
+* Gallery thumbnails
+* Reviews
+* Ingredients
+* How To Use sections
+
+Expected Result:
+Consistent shopping experience across the store.
+
+---
+
+PRIORITY 4 — CART & CHECKOUT
+
+Upgrade:
+
+* Slide-out cart drawer
+* Shipping estimator
+* Discount code field
+* Mobile checkout optimization
+* Progress indicator
+
+Expected Result:
+Higher checkout completion rates.
+
+---
+
+PRIORITY 5 — SHADE MATCHING QUIZ
+
+Interactive experience:
+
+Step 1:
+Select skin tone
+
+Step 2:
+Select undertone
+
+Step 3:
+Current foundation brand
+
+Step 4:
+Shade recommendation
+
+Results:
+
+* Fenty Match
+* Huda Match
+* Charlotte Tilbury Match
+* Dior Match
+
+Expected Result:
+Unique feature that differentiates Amara Beauty from competitors.
+
+FINAL RECOMMENDATION
+
+Build the Homepage Redesign first.
+
+Current PDP quality: ~90–95%
+Current Homepage quality: ~60–70%
+
+Improving the homepage will create the biggest visible transformation across the entire store and make the brand feel much closer to a true Sephora-style beauty retailer.
