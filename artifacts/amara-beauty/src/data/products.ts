@@ -11,6 +11,8 @@ export interface Product {
   isNew?: boolean;
   isBestSeller?: boolean;
   description?: string;
+  howToUse?: string;
+  ingredients?: string;
   shades?: string[];
   shadeColors?: Record<string, string>;
   images?: string[];
@@ -263,7 +265,7 @@ export const products: Product[] = [
     category: "Makeup",
     subcategory: "Highlighter",
     tags: ["Skincare meets Makeup", "Face", "Glow"],
-    price: 42.0,
+    price: 32.0,
     rating: 4.2,
     reviews: 41,
     image: "/images/fenty-eaze-drop.png",
@@ -274,7 +276,9 @@ export const products: Product[] = [
       "/images/fenty-eaze-swatches.png",
     ],
     isNew: true,
-    description: "The ultimate skincare-meets-makeup hybrid. Infused with skin-loving ingredients, this liquid glow enhancer acts as a hydrating skincare base that preps and conditions skin — then delivers an instant luminous, lit-from-within radiance. Mix a drop into your moisturiser for a dewy pre-makeup skin treatment, blend with foundation for a glass-skin glow, or dab onto cheekbones for an otherworldly highlight. No filter needed.",
+    description: "A skin-enhancing, buildable luminizer that gives skin an instant lit-from-within glow. This lightweight liquid formula can be worn alone for a sheer, natural-looking radiance, mixed into your moisturiser as a glowing skin treatment, blended with foundation for an all-over luminous finish, or dabbed onto cheekbones and the bridge of the nose as a highlight. Infused with skin-loving ingredients that prep and condition skin before makeup.",
+    howToUse: "Apply 1–2 drops to fingertips and blend onto cleansed skin before or after moisturiser for an all-over glow. To highlight, dab directly onto cheekbones, brow bone, and the bridge of the nose. Mix into foundation for a seamless, lit-from-within finish. Build coverage to your desired luminosity.",
+    ingredients: "Water, Glycerin, Dimethicone, Propanediol, Silica, Niacinamide, Mica, PEG-10 Dimethicone, Lauryl PEG-9 Polydimethylsiloxyethyl Dimethicone, Sodium Chloride, Phenoxyethanol, Titanium Dioxide (CI 77891), Iron Oxides (CI 77491, CI 77492, CI 77499).",
     shades: ["Pink Pearl", "Taffy Topaz", "Honey Citrine", "Bronze Jasper"],
     shadeColors: {
       "Pink Pearl":    "#F5D8D8",
