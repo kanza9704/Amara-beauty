@@ -36,7 +36,9 @@ const HERO_SLIDES = [
 ];
 
 const MAKEUP_SUBCATS = ["Foundation", "Concealer", "Powder", "Blush", "Bronzer", "Highlighter", "Lipstick", "Lip Gloss", "Eyeshadow", "Eyeliner", "Mascara"];
-const SKINCARE_SUBCATS = ["Cleansers", "Toners", "Serums", "Essences", "Moisturizers", "Sunscreens", "Sheet Masks", "Body Care"];
+const SKINCARE_SUBCATS = ["Skincare meets Makeup", "Cleansers", "Toners", "Serums", "Essences", "Moisturizers", "Sunscreens", "Sheet Masks", "Body Care"];
+const PERFUME_SUBCATS = ["Fruity", "Floral", "Gourmand"];
+const BODY_SUBCATS = ["Body Lotion", "Body Milk", "Body SPF"];
 
 export default function Home() {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -173,10 +175,42 @@ export default function Home() {
               <div className="flex items-center gap-4 px-4 min-w-max mx-auto">
                 <span className="text-xs text-muted-foreground uppercase tracking-widest mr-4 font-bold">Skincare</span>
                 {SKINCARE_SUBCATS.map((sub) => (
-                  <Link key={sub} href={`/shop?subcategory=${encodeURIComponent(sub)}`} className="px-6 py-2 rounded-full border border-border bg-card text-sm uppercase tracking-wider hover:border-primary hover:text-primary transition-colors whitespace-nowrap">
+                  <Link
+                    key={sub}
+                    href={`/shop?subcategory=${encodeURIComponent(sub)}`}
+                    className={`px-6 py-2 rounded-full border text-sm uppercase tracking-wider transition-colors whitespace-nowrap ${sub === "Skincare meets Makeup" ? "border-primary bg-primary/5 text-primary font-semibold hover:bg-primary/10" : "border-border bg-card hover:border-primary hover:text-primary"}`}
+                  >
                     {sub}
                   </Link>
                 ))}
+              </div>
+            </div>
+
+            <div className="flex gap-4 overflow-x-auto pb-4 scrollbar-hide [&::-webkit-scrollbar]{display:none}">
+              <div className="flex items-center gap-4 px-4 min-w-max mx-auto">
+                <span className="text-xs text-muted-foreground uppercase tracking-widest mr-4 font-bold">Perfume</span>
+                {PERFUME_SUBCATS.map((sub) => (
+                  <Link key={sub} href={`/shop?category=Perfume&subcategory=${encodeURIComponent(sub)}`} className="px-6 py-2 rounded-full border border-border bg-card text-sm uppercase tracking-wider hover:border-primary hover:text-primary transition-colors whitespace-nowrap">
+                    {sub}
+                  </Link>
+                ))}
+                <Link href="/shop?category=Perfume" className="px-6 py-2 rounded-full border border-border bg-card text-sm uppercase tracking-wider hover:border-primary hover:text-primary transition-colors whitespace-nowrap">
+                  All Fragrances
+                </Link>
+              </div>
+            </div>
+
+            <div className="flex gap-4 overflow-x-auto pb-4 scrollbar-hide [&::-webkit-scrollbar]{display:none}">
+              <div className="flex items-center gap-4 px-4 min-w-max mx-auto">
+                <span className="text-xs text-muted-foreground uppercase tracking-widest mr-4 font-bold">Body</span>
+                {BODY_SUBCATS.map((sub) => (
+                  <Link key={sub} href={`/shop?category=Body+Care&subcategory=${encodeURIComponent(sub)}`} className="px-6 py-2 rounded-full border border-border bg-card text-sm uppercase tracking-wider hover:border-primary hover:text-primary transition-colors whitespace-nowrap">
+                    {sub === "Body SPF" ? "Body SPF (Kroppssolskydd)" : sub}
+                  </Link>
+                ))}
+                <Link href="/shop?category=Body+Care" className="px-6 py-2 rounded-full border border-border bg-card text-sm uppercase tracking-wider hover:border-primary hover:text-primary transition-colors whitespace-nowrap">
+                  All Body Care
+                </Link>
               </div>
             </div>
           </div>

@@ -354,3 +354,15 @@ id = "Q15otXWWPM4jdzlVTevSS"
 uri = "file://artifacts/amara-beauty/public/images/huda-easy-blur.png"
 type = "image"
 title = "huda easy blur primer tube"
+
+[[generated]]
+id = "XFOw7-ptYKNBiI1MJnecf"
+uri = "file://artifacts/amara-beauty/public/images/perf-bottle.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "MkUCe98Orb7M4E_YWVoVs"
+uri = "file://artifacts/amara-beauty/public/images/body-lotion.png"
+type = "image"
+title = "generated_image"

@@ -10,7 +10,9 @@ interface ShopProps {
 }
 
 const MAKEUP_SUBCATS = ["Foundation", "Concealer", "Powder", "Blush", "Bronzer", "Highlighter", "Lipstick", "Lip Gloss", "Eyeshadow", "Eyeliner", "Mascara"];
-const SKINCARE_SUBCATS = ["Cleansers", "Toners", "Serums", "Essences", "Moisturizers", "Sunscreens", "Sheet Masks"];
+const SKINCARE_SUBCATS = ["Skincare meets Makeup", "Cleansers", "Toners", "Serums", "Essences", "Moisturizers", "Sunscreens", "Sheet Masks", "Body Care"];
+const PERFUME_SUBCATS = ["Fruity", "Floral", "Gourmand"];
+const BODY_SUBCATS = ["Body Lotion", "Body Milk", "Body SPF"];
 
 export default function Shop({ defaultFilter = "all" }: ShopProps) {
   const searchString = useSearch();
@@ -53,7 +55,9 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
     if (brand !== "all") {
       filtered = filtered.filter((p) => p.brand === brand);
     }
-    if (subcategory !== "all") {
+    if (subcategory === "Skincare meets Makeup") {
+      filtered = filtered.filter((p) => p.tags?.includes("Skincare meets Makeup"));
+    } else if (subcategory !== "all") {
       filtered = filtered.filter((p) => p.subcategory === subcategory);
     }
     if (search) {
@@ -134,7 +138,7 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
                 <div>
                   <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground mb-4 border-b border-border pb-2">Category</h3>
                   <div className="flex flex-col gap-3">
-                    {["all", "Makeup", "Skincare"].map((cat) => (
+                    {["all", "Makeup", "Skincare", "Perfume", "Body Care"].map((cat) => (
                       <label key={cat} className="flex items-center gap-3 cursor-pointer text-foreground hover:text-primary transition-colors group">
                         <input 
                           type="radio" 
@@ -143,7 +147,7 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
                           onChange={() => { setCategory(cat); setSubcategory("all"); }}
                           className="accent-primary w-4 h-4"
                         />
-                        <span className="capitalize text-sm font-medium">{cat}</span>
+                        <span className="capitalize text-sm font-medium">{cat === "all" ? "All" : cat}</span>
                       </label>
                     ))}
                   </div>
@@ -184,7 +188,7 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
               {defaultFilter === "all" && (category === "Skincare" || category === "all") && (
                 <div>
                   <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground mb-4 border-b border-border pb-2">Skincare</h3>
-                  <div className="flex flex-col gap-3 max-h-48 overflow-y-auto pr-2 scrollbar-thin">
+                  <div className="flex flex-col gap-3 max-h-56 overflow-y-auto pr-2 scrollbar-thin">
                     <label className="flex items-center gap-3 cursor-pointer text-foreground hover:text-primary transition-colors group">
                       <input 
                         type="radio" 
@@ -196,15 +200,51 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
                       <span className="text-sm font-medium">All Skincare</span>
                     </label>
                     {SKINCARE_SUBCATS.map((sub) => (
-                      <label key={sub} className="flex items-center gap-3 cursor-pointer text-foreground hover:text-primary transition-colors group">
+                      <label key={sub} className={`flex items-center gap-3 cursor-pointer hover:text-primary transition-colors group ${sub === "Skincare meets Makeup" ? "text-primary font-semibold" : "text-foreground"}`}>
                         <input 
                           type="radio" 
                           name="subcategory" 
                           checked={subcategory === sub} 
-                          onChange={() => { setSubcategory(sub); setCategory("Skincare"); }}
+                          onChange={() => { setSubcategory(sub); setCategory(sub === "Skincare meets Makeup" ? "all" : "Skincare"); }}
                           className="accent-primary w-4 h-4"
                         />
+                        <span className="text-sm">{sub}</span>
+                      </label>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {defaultFilter === "all" && category === "Perfume" && (
+                <div>
+                  <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground mb-4 border-b border-border pb-2">Fragrance Family</h3>
+                  <div className="flex flex-col gap-3">
+                    <label className="flex items-center gap-3 cursor-pointer text-foreground hover:text-primary transition-colors">
+                      <input type="radio" name="subcategory" checked={subcategory === "all"} onChange={() => setSubcategory("all")} className="accent-primary w-4 h-4" />
+                      <span className="text-sm font-medium">All Fragrances</span>
+                    </label>
+                    {PERFUME_SUBCATS.map((sub) => (
+                      <label key={sub} className="flex items-center gap-3 cursor-pointer text-foreground hover:text-primary transition-colors">
+                        <input type="radio" name="subcategory" checked={subcategory === sub} onChange={() => setSubcategory(sub)} className="accent-primary w-4 h-4" />
                         <span className="text-sm font-medium">{sub}</span>
+                      </label>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {defaultFilter === "all" && category === "Body Care" && (
+                <div>
+                  <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground mb-4 border-b border-border pb-2">Body Care</h3>
+                  <div className="flex flex-col gap-3">
+                    <label className="flex items-center gap-3 cursor-pointer text-foreground hover:text-primary transition-colors">
+                      <input type="radio" name="subcategory" checked={subcategory === "all"} onChange={() => setSubcategory("all")} className="accent-primary w-4 h-4" />
+                      <span className="text-sm font-medium">All Body Care</span>
+                    </label>
+                    {BODY_SUBCATS.map((sub) => (
+                      <label key={sub} className="flex items-center gap-3 cursor-pointer text-foreground hover:text-primary transition-colors">
+                        <input type="radio" name="subcategory" checked={subcategory === sub} onChange={() => setSubcategory(sub)} className="accent-primary w-4 h-4" />
+                        <span className="text-sm font-medium">{sub === "Body SPF" ? "Body SPF (Kroppssolskydd)" : sub}</span>
                       </label>
                     ))}
                   </div>

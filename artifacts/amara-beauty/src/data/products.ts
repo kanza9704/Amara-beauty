@@ -2,7 +2,7 @@ export interface Product {
   id: string;
   name: string;
   brand: string;
-  category: "Makeup" | "Skincare";
+  category: "Makeup" | "Skincare" | "Perfume" | "Body Care";
   subcategory: string;
   price: number;
   rating: number;
@@ -12,6 +12,7 @@ export interface Product {
   isBestSeller?: boolean;
   description?: string;
   shades?: string[];
+  tags?: string[];
 }
 
 export const products: Product[] = [
@@ -34,7 +35,7 @@ export const products: Product[] = [
   { id: "huda-2",  name: "Easy Bake Loose Baking & Setting Powder", brand: "Huda Beauty", category: "Makeup", subcategory: "Powder",    price: 38.0, rating: 4.8, reviews: 1100, image: "/images/huda-easy-bake-jar.png", isBestSeller: true, description: "Iconic frosted square glass jar filled with finely milled loose powder. Bakes, brightens and sets makeup flawlessly for a weightless, airbrushed look.", shades: ["Banana","Vanilla","Cheesecake","Cinnamon Toast","Hazelnut","Cocoa"] },
   { id: "huda-3",  name: "Empowered Eyeshadow Palette", brand: "Huda Beauty", category: "Makeup", subcategory: "Eyeshadow", price: 67.0, rating: 4.9, reviews: 450,  image: "/images/type-eyeshadow.png", isNew: true, description: "18 ultra-pigmented mattes and shimmers in warm neutrals, rich berries and bold metallics for limitless eye looks." },
   { id: "huda-4",  name: "#FauxFilter Luminous Matte Concealer", brand: "Huda Beauty", category: "Makeup", subcategory: "Concealer", price: 31.0, rating: 4.5, reviews: 670,  image: "/images/huda-concealer-tube.png", description: "Full-coverage concealer in the iconic slim rectangular tube. Luminous matte finish that won't crease — available in warm, cool and neutral undertones.", shades: ["Coffee Bean","Cinnamon Bun","Banana Bread","Blondie","100N","110G","120W","130G","200N","210G","220W","300N","310G","400G","410N","420G"] },
-  { id: "huda-5",  name: "GloWish Multidew Skin Tint", brand: "Huda Beauty", category: "Makeup", subcategory: "Foundation", price: 38.0, rating: 4.7, reviews: 530,  image: "/images/huda-fauxfilter-tube.png", isNew: true, description: "Skin-loving, natural glow tinted moisturiser with SPF 30. Lightweight coverage that lets your skin shine through.", shades: ["1 Fair","2 Light","3 Medium Light","4 Medium","5 Tan","6 Deep","7 Rich"] },
+  { id: "huda-5",  name: "GloWish Multidew Skin Tint", brand: "Huda Beauty", category: "Makeup", subcategory: "Foundation", tags: ["Skincare meets Makeup"], price: 38.0, rating: 4.7, reviews: 530,  image: "/images/huda-fauxfilter-tube.png", isNew: true, description: "A skin-loving hybrid between a nourishing moisturiser and a tinted foundation. SPF 30 protection, niacinamide, and hyaluronic acid work as your skincare while the buildable coverage creates a dewy, glass-skin makeup finish.", shades: ["1 Fair","2 Light","3 Medium Light","4 Medium","5 Tan","6 Deep","7 Rich"] },
   { id: "huda-6",  name: "Lip Contour 2.0 Longwear Lip Liner", brand: "Huda Beauty", category: "Makeup", subcategory: "Lip Liner",  price: 22.0, rating: 4.8, reviews: 940,  image: "/images/type-lipliner.png",  description: "Super-precise, longwear lip liner with a creamy, budge-proof formula. Defines, contours and fills lips.", shades: ["Trendy","Icon","Famous","Caramel","Dolce Vita","Staple","Muse","Bombshell"] },
   { id: "huda-7",  name: "Obsessions Eyeshadow Palette", brand: "Huda Beauty", category: "Makeup", subcategory: "Eyeshadow", price: 27.0, rating: 4.9, reviews: 2200, image: "/images/type-eyeshadow.png", isBestSeller: true, description: "Nine ultra-blendable shades — 5 velvety mattes and 4 high-sparkle glitters — curated for everyday and evening looks.", shades: ["Nude","Bronze","Warm Brown","Mauve","Desert Dusk","Smoky Obsession"] },
   { id: "huda-8",  name: "Overachiever Mascara", brand: "Huda Beauty", category: "Makeup", subcategory: "Mascara",   price: 28.0, rating: 4.6, reviews: 710,  image: "/images/type-mascara.png",   description: "The 5-in-1 mascara that volumises, lengthens, lifts, defines and conditions lashes for bold, wide-awake eyes." },
@@ -64,7 +65,7 @@ export const products: Product[] = [
   { id: "boj-8", name: "Radiance Cleansing Balm",                   brand: "Beauty of Joseon", category: "Skincare", subcategory: "Cleansers",    price: 20.0, rating: 4.7, reviews: 680,  image: "/images/type-cleanser.png",    isNew: true, description: "Melt-away cleansing balm with rice water that dissolves all makeup and impurities while visibly brightening skin." },
 
   // ── CHARLOTTE TILBURY ──────────────────────────────────────────────────────
-  { id: "ct-1", name: "Hollywood Flawless Filter",    brand: "Charlotte Tilbury", category: "Makeup",   subcategory: "Primer",       price: 49.0,  rating: 4.8, reviews: 1800, image: "/images/type-primer.png",      isBestSeller: true, description: "A complexion-perfecting, light-reflecting liquid filter that blurs, brightens and perfects.", shades: ["1","2","3","4","5","6"] },
+  { id: "ct-1", name: "Hollywood Flawless Filter",    brand: "Charlotte Tilbury", category: "Makeup",   subcategory: "Primer", tags: ["Skincare meets Makeup"],       price: 49.0,  rating: 4.8, reviews: 1800, image: "/images/type-primer.png",      isBestSeller: true, description: "A complexion-perfecting, light-reflecting liquid filter that blurs, brightens and perfects. Loaded with skin-loving hyaluronic acid and vitamin C, it works as both a glowing skincare base and a luminous makeup finish.", shades: ["1","2","3","4","5","6"] },
   { id: "ct-2", name: "Pillow Talk Lipstick",         brand: "Charlotte Tilbury", category: "Makeup",   subcategory: "Lipstick",     price: 38.0,  rating: 4.9, reviews: 5200, image: "/images/type-lipstick.png",    isBestSeller: true, description: "The iconic cult-favourite pinky-nude lipstick. Charlotte's most universally flattering shade." },
   { id: "ct-3", name: "Airbrush Flawless Foundation", brand: "Charlotte Tilbury", category: "Makeup",   subcategory: "Foundation",   price: 52.0,  rating: 4.7, reviews: 1300, image: "/images/type-foundation.png",  description: "Longwear foundation for a natural, skin-perfecting airbrushed look with SPF 15." },
   { id: "ct-4", name: "Magic Cream Moisturiser",      brand: "Charlotte Tilbury", category: "Skincare", subcategory: "Moisturizers", price: 105.0, rating: 4.8, reviews: 2100, image: "/images/type-moisturizer.png", description: "The iconic magic moisturiser used backstage at 400+ fashion shows. Plumps and perfects skin." },
@@ -259,12 +260,13 @@ export const products: Product[] = [
     brand: "Fenty Beauty",
     category: "Makeup",
     subcategory: "Highlighter",
+    tags: ["Skincare meets Makeup", "Face", "Glow"],
     price: 42.0,
     rating: 4.8,
     reviews: 960,
     image: "/images/fenty-eaze-drop.png",
     isNew: true,
-    description: "A liquid glow enhancer that adds a radiant, golden shimmer to your face and body. Mix into your foundation or apply directly for an otherworldly luminous glow.",
+    description: "The ultimate skincare-meets-makeup hybrid. Infused with skin-loving ingredients, this liquid glow enhancer acts as a hydrating skincare base that preps and conditions skin — then delivers an instant luminous, lit-from-within radiance. Mix a drop into your moisturiser for a dewy pre-makeup skin treatment, blend with foundation for a glass-skin glow, or dab onto cheekbones for an otherworldly highlight. No filter needed.",
     shades: ["Champagne","Rose Gold","Cognac","Copper","Iced Out"],
   },
   {
@@ -352,6 +354,52 @@ export const products: Product[] = [
     description: "The viral bio-collagen film mask that melts into skin as it dries. Caviar extract and PDRN visibly firm, plump and rejuvenate — wear it for 4 hours or overnight.",
   },
 
+  // ── SKINCARE MEETS MAKEUP (Hybrid) ────────────────────────────────────────
+  {
+    id: "skm-1",
+    name: "True Skin Serum Foundation",
+    brand: "ILIA Beauty",
+    category: "Makeup",
+    subcategory: "Foundation",
+    tags: ["Skincare meets Makeup"],
+    price: 68.0,
+    rating: 4.8,
+    reviews: 1420,
+    image: "/images/type-foundation.png",
+    isBestSeller: true,
+    description: "Part serum, part foundation — a revolutionary hybrid that nourishes skin with hyaluronic acid and aloe vera while providing buildable, skin-like coverage. Dermatologist-tested and clean formulated, it leaves skin visibly healthier over time.",
+    shades: ["SF1 Ultra Light","SF2 Porcelain","SF3 Silk","SF4 Cream","SF5 Birch","SF6 Ecru","SF7 Dune","SF8 Mocha","SF9 Espresso"],
+  },
+  {
+    id: "skm-2",
+    name: "Halo Glow Liquid Filter",
+    brand: "e.l.f. Cosmetics",
+    category: "Makeup",
+    subcategory: "Primer",
+    tags: ["Skincare meets Makeup"],
+    price: 14.0,
+    rating: 4.7,
+    reviews: 3280,
+    isNew: true,
+    image: "/images/fenty-eaze-drop.png",
+    description: "A glow-boosting liquid filter powered by hyaluronic acid, niacinamide, and peptides. Wear alone for a glass-skin radiance or mix with moisturiser and foundation for skin that's impossibly dewy and lit from within.",
+    shades: ["Champagne","Blush","Bronze","Gold","Rose Gold","Lavender","Deep Mocha"],
+  },
+  {
+    id: "skm-3",
+    name: "Luminous Moisturizing Tinted Foundation",
+    brand: "NARS",
+    category: "Makeup",
+    subcategory: "Foundation",
+    tags: ["Skincare meets Makeup"],
+    price: 49.0,
+    rating: 4.6,
+    reviews: 890,
+    image: "/images/type-foundation.png",
+    description: "A weightless, skin-infusing foundation enriched with ceramides, vitamin E and antioxidants that conditions and nourishes skin. Delivers radiant, medium coverage that looks and feels like your skin — but better.",
+    shades: ["Syracuse","Gobi","Barcelona","Cadiz","Macao","Syracuse","Deauville","New Orleans","Saida","Marquises"],
+  },
+
   // ── JOHNSON'S SKINCARE ────────────────────────────────────────────────────
   {
     id: "johnsons-1",
@@ -379,14 +427,246 @@ export const products: Product[] = [
     isNew: true,
     description: "Lightweight, oil-free water cream moisturiser that provides 24-hour hydration. Absorbs instantly for a fresh, non-greasy feel all day.",
   },
+  // ── PERFUME — FRUITY ─────────────────────────────────────────────────────
+  {
+    id: "perf-1",
+    name: "Miss Dior Eau de Parfum",
+    brand: "Dior",
+    category: "Perfume",
+    subcategory: "Fruity",
+    price: 120.0,
+    rating: 4.9,
+    reviews: 3200,
+    image: "/images/perf-bottle.png",
+    isBestSeller: true,
+    description: "An iconic floral-fruity fragrance. Vibrant top notes of Calabrian bergamot and pink pepper open into a heart of May rose and peony, resting on a warm musk base. The quintessential feminine scent.",
+  },
+  {
+    id: "perf-2",
+    name: "Mon Paris Eau de Parfum",
+    brand: "Yves Saint Laurent",
+    category: "Perfume",
+    subcategory: "Fruity",
+    price: 95.0,
+    rating: 4.8,
+    reviews: 2100,
+    image: "/images/perf-bottle.png",
+    isBestSeller: true,
+    description: "A bold, romantic fruity-chypre fragrance. Strawberry and raspberry burst over white peony and rose, resting on a deep patchouli and ambrette base. YSL's love letter to Paris.",
+  },
+  {
+    id: "perf-3",
+    name: "Viva La Juicy Eau de Parfum",
+    brand: "Juicy Couture",
+    category: "Perfume",
+    subcategory: "Fruity",
+    price: 72.0,
+    rating: 4.6,
+    reviews: 1540,
+    image: "/images/perf-bottle.png",
+    isNew: true,
+    description: "A playful, ultra-feminine fragrance. Wild berries and mandarin open into a floral heart of jasmine and gardenia, finished with warm sandalwood and caramel. Sweet, sparkling and utterly irresistible.",
+  },
+
+  // ── PERFUME — FLORAL ─────────────────────────────────────────────────────
+  {
+    id: "perf-4",
+    name: "Chance Eau Tendre Eau de Parfum",
+    brand: "Chanel",
+    category: "Perfume",
+    subcategory: "Floral",
+    price: 135.0,
+    rating: 4.9,
+    reviews: 4800,
+    image: "/images/perf-bottle.png",
+    isBestSeller: true,
+    description: "A fresh, feminine floral fragrance. Grapefruit and quince blossom sparkle above a delicate jasmine and iris heart, drifting into a soft musk and cedar base. Effortlessly chic — pure Chanel.",
+  },
+  {
+    id: "perf-5",
+    name: "La Vie Est Belle Eau de Parfum",
+    brand: "Lancôme",
+    category: "Perfume",
+    subcategory: "Floral",
+    price: 128.0,
+    rating: 4.8,
+    reviews: 3600,
+    image: "/images/perf-bottle.png",
+    description: "A joyful, luminous floral-gourmand fragrance. A sparkling iris heart blooms above a rich jasmine and orange blossom accord, resting on warm praline and sandalwood. Life is beautiful.",
+  },
+  {
+    id: "perf-6",
+    name: "Bloom Eau de Parfum",
+    brand: "Gucci",
+    category: "Perfume",
+    subcategory: "Floral",
+    price: 110.0,
+    rating: 4.7,
+    reviews: 1980,
+    isNew: true,
+    image: "/images/perf-bottle.png",
+    description: "A rich, raw white floral fragrance. Tuberose, jasmine and Rangoon creeper create an intensely floral heart that evolves on each person's skin, blooming differently on everyone who wears it.",
+  },
+
+  // ── PERFUME — GOURMAND ────────────────────────────────────────────────────
+  {
+    id: "perf-7",
+    name: "Black Opium Eau de Parfum",
+    brand: "Yves Saint Laurent",
+    category: "Perfume",
+    subcategory: "Gourmand",
+    price: 115.0,
+    rating: 4.9,
+    reviews: 5100,
+    image: "/images/perf-bottle.png",
+    isBestSeller: true,
+    description: "An addictive, bold gourmand fragrance. The edgy, seductive blend opens with vibrant coffee and pear, blooms into floral jasmine and then melts into warm vanilla and white musk. The ultimate evening scent.",
+  },
+  {
+    id: "perf-8",
+    name: "Flowerbomb Eau de Parfum",
+    brand: "Viktor & Rolf",
+    category: "Perfume",
+    subcategory: "Gourmand",
+    price: 125.0,
+    rating: 4.8,
+    reviews: 2900,
+    image: "/images/perf-bottle.png",
+    description: "An explosion of flowers with a sweet, addictive character. A floral-oriental bouquet of jasmine, rose, freesia and orchid is wrapped in a warm patchouli and vanilla base. Opulent, romantic, unforgettable.",
+  },
+  {
+    id: "perf-9",
+    name: "Angel Nova Eau de Parfum",
+    brand: "Mugler",
+    category: "Perfume",
+    subcategory: "Gourmand",
+    price: 105.0,
+    rating: 4.7,
+    reviews: 1450,
+    isNew: true,
+    image: "/images/perf-bottle.png",
+    description: "A modern, luminous reinterpretation of the original Angel. Rose and musk radiate at the heart, anchored by the signature Angel gourmand accord of red berries, patchouli and vanilla. Sweet, bold, iconic.",
+  },
+
+  // ── BODY CARE — BODY LOTION ───────────────────────────────────────────────
+  {
+    id: "body-1",
+    name: "Brazilian Bum Bum Cream",
+    brand: "Sol de Janeiro",
+    category: "Body Care",
+    subcategory: "Body Lotion",
+    price: 48.0,
+    rating: 4.9,
+    reviews: 6200,
+    image: "/images/body-lotion.png",
+    isBestSeller: true,
+    description: "The cult-favourite body cream that took the world by storm. Fast-absorbing guaraná and cupuaçu butter blend firms, smooths and hydrates skin while leaving a signature caramel-pistachio scent that lasts all day.",
+  },
+  {
+    id: "body-2",
+    name: "Shea Butter Nourishing Body Lotion",
+    brand: "The Body Shop",
+    category: "Body Care",
+    subcategory: "Body Lotion",
+    price: 22.0,
+    rating: 4.7,
+    reviews: 2400,
+    image: "/images/body-lotion.png",
+    description: "Deeply nourishing body lotion enriched with Community Fair Trade shea butter from Ghana. Absorbs quickly to leave skin feeling soft, smooth and moisturised for 24 hours.",
+  },
+  {
+    id: "body-3",
+    name: "Deep Moisture Body Lotion",
+    brand: "Dove",
+    category: "Body Care",
+    subcategory: "Body Lotion",
+    price: 9.0,
+    rating: 4.6,
+    reviews: 4800,
+    image: "/images/body-lotion.png",
+    isBestSeller: true,
+    description: "Dove's iconic deep-moisture body lotion with Moisture Renew Blend. Nourishes skin 5 layers deep and provides 48 hours of lasting moisture. Fragrance-free, gentle on sensitive skin.",
+  },
+
+  // ── BODY CARE — BODY MILK ─────────────────────────────────────────────────
+  {
+    id: "body-4",
+    name: "Huile Prodigieuse Florale Multi-Usage Dry Oil",
+    brand: "Nuxe",
+    category: "Body Care",
+    subcategory: "Body Milk",
+    price: 42.0,
+    rating: 4.8,
+    reviews: 1830,
+    image: "/images/body-lotion.png",
+    isBestSeller: true,
+    description: "A silky, non-greasy dry oil elixir with a floral twist. Six precious plant oils — argan, macadamia, hibiscus, passionflower, grape seed and sweet almond — create a luxuriously light body milk that absorbs instantly for a satiny, glowing finish.",
+  },
+  {
+    id: "body-5",
+    name: "Shea Butter Ultra Rich Body Milk",
+    brand: "L'Occitane",
+    category: "Body Care",
+    subcategory: "Body Milk",
+    price: 38.0,
+    rating: 4.8,
+    reviews: 1650,
+    image: "/images/body-lotion.png",
+    isNew: true,
+    description: "An ultra-rich, melting body milk with 5% shea butter and shea oil. Absorbs quickly to leave a silky, satiny finish — not greasy. Intensely nourishing for dry to very dry skin. A L'Occitane classic.",
+  },
+
+  // ── BODY CARE — BODY SPF (Kroppssolskydd) ─────────────────────────────────
+  {
+    id: "body-6",
+    name: "SPF 50+ Moisturising Sunscreen Lotion",
+    brand: "Bondi Sands",
+    category: "Body Care",
+    subcategory: "Body SPF",
+    price: 18.0,
+    rating: 4.7,
+    reviews: 2100,
+    image: "/images/body-lotion.png",
+    isBestSeller: true,
+    description: "Broad-spectrum SPF 50+ sunscreen lotion that moisturises and protects all day. Non-greasy, fast-absorbing and water-resistant formula leaves skin feeling hydrated and smooth — ideal for East African sun.",
+  },
+  {
+    id: "body-7",
+    name: "Fotoprotector Fusion Water SPF 50+",
+    brand: "Isdin",
+    category: "Body Care",
+    subcategory: "Body SPF",
+    price: 35.0,
+    rating: 4.9,
+    reviews: 1420,
+    image: "/images/body-lotion.png",
+    isNew: true,
+    description: "Ultra-light, invisible SPF 50+ sunscreen with a water-texture formula. Absorbs instantly with no residue, no white cast. Hyaluronic acid maintains skin hydration throughout the day — the perfect sun shield.",
+  },
+  {
+    id: "body-8",
+    name: "Anthelios Invisible Mist SPF 50+",
+    brand: "La Roche-Posay",
+    category: "Body Care",
+    subcategory: "Body SPF",
+    price: 28.0,
+    rating: 4.8,
+    reviews: 980,
+    image: "/images/body-lotion.png",
+    description: "A dermatologist-recommended spray sunscreen with SPF 50+ protection. Ultra-fine invisible mist that's fast-drying, non-sticky and non-comedogenic. Suitable for sensitive skin — gentle enough for face and body.",
+  },
 ];
 
 export const getBrands = () => {
   return Array.from(new Set(products.map(p => p.brand))).sort();
 };
 
-export const getProductsByCategory = (category: "Makeup" | "Skincare") => {
+export const getProductsByCategory = (category: "Makeup" | "Skincare" | "Perfume" | "Body Care") => {
   return products.filter(p => p.category === category);
+};
+
+export const getProductsByTag = (tag: string) => {
+  return products.filter(p => p.tags?.includes(tag));
 };
 
 export const getBestSellers = () => {
