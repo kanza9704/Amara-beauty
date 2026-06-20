@@ -306,3 +306,51 @@ id = "Dm5_kAjFs8msGZAJD3gHy"
 uri = "file://artifacts/amara-beauty/public/images/johnsons-face-cream.png"
 type = "image"
 title = "johnsons water cream jar"
+
+[[generated]]
+id = "RiuJPVEmAnffd51FAmpAu"
+uri = "file://artifacts/amara-beauty/public/images/anua-serum.png"
+type = "image"
+title = "anua serum dropper bottle"
+
+[[generated]]
+id = "BqqN6G54-bxwpZCC-jvJf"
+uri = "file://artifacts/amara-beauty/public/images/aestura-cream.png"
+type = "image"
+title = "aestura barrier cream jar"
+
+[[generated]]
+id = "ATScu1n8PVma1LJe5ZzeP"
+uri = "file://artifacts/amara-beauty/public/images/aestura-mist.png"
+type = "image"
+title = "aestura mist spray bottle"
+
+[[generated]]
+id = "CwK2_kjh-SxGhy8BYh5xG"
+uri = "file://artifacts/amara-beauty/public/images/biodance-mask.png"
+type = "image"
+title = "biodance sheet mask pack"
+
+[[generated]]
+id = "ZJKvu_fC_crkGuNKgSi9s"
+uri = "file://artifacts/amara-beauty/public/images/huda-blush-filter.png"
+type = "image"
+title = "huda liquid blush tube"
+
+[[generated]]
+id = "a4OsPN4zZfY-4W55iw1qb"
+uri = "file://artifacts/amara-beauty/public/images/fenty-eaze-drop.png"
+type = "image"
+title = "fenty glow enhancer bottle"
+
+[[generated]]
+id = "oOJXhmnohN6OlmlLi-5Z4"
+uri = "file://artifacts/amara-beauty/public/images/anua-cream.png"
+type = "image"
+title = "anua moisture cream jar"
+
+[[generated]]
+id = "Q15otXWWPM4jdzlVTevSS"
+uri = "file://artifacts/amara-beauty/public/images/huda-easy-blur.png"
+type = "image"
+title = "huda easy blur primer tube"

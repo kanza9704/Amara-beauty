@@ -51,55 +51,55 @@
 }
 
 :root {
-  --button-outline: rgba(255,255,255, .10);
-  --badge-outline: rgba(255,255,255, .05);
+  --button-outline: rgba(0,0,0, .10);
+  --badge-outline: rgba(0,0,0, .05);
   --opaque-button-border-intensity: 9;
-  --elevate-1: rgba(255,255,255, .04);
-  --elevate-2: rgba(255,255,255, .09);
+  --elevate-1: rgba(0,0,0, .03);
+  --elevate-2: rgba(0,0,0, .06);
 
-  /* Background: #0A0A0A -> 0 0% 4% */
-  --background: 0 0% 4%;
-  /* Ivory text: #F8F5F0 -> 38 33% 95% */
-  --foreground: 38 33% 95%;
+  /* Background: clean white */
+  --background: 0 0% 99%;
+  /* Foreground: deep charcoal */
+  --foreground: 220 15% 10%;
 
-  --border: 46 65% 20%;
-  
-  --card: 0 0% 7%;
-  --card-foreground: 38 33% 95%;
-  --card-border: 46 65% 15%;
+  --border: 220 13% 88%;
 
-  --sidebar: 0 0% 4%;
-  --sidebar-foreground: 38 33% 95%;
-  --sidebar-border: 46 65% 15%;
-  --sidebar-primary: 46 65% 52%;
-  --sidebar-primary-foreground: 0 0% 4%;
-  --sidebar-accent: 46 65% 15%;
-  --sidebar-accent-foreground: 46 65% 52%;
-  --sidebar-ring: 46 65% 52%;
+  --card: 0 0% 100%;
+  --card-foreground: 220 15% 10%;
+  --card-border: 220 13% 91%;
 
-  --popover: 0 0% 7%;
-  --popover-foreground: 38 33% 95%;
-  --popover-border: 46 65% 20%;
+  --sidebar: 0 0% 98%;
+  --sidebar-foreground: 220 15% 10%;
+  --sidebar-border: 220 13% 88%;
+  --sidebar-primary: 46 70% 40%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 46 50% 95%;
+  --sidebar-accent-foreground: 46 70% 35%;
+  --sidebar-ring: 46 70% 40%;
 
-  /* Royal Gold: #D4AF37 -> 46 65% 52% */
-  --primary: 46 65% 52%;
-  --primary-foreground: 0 0% 4%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 220 15% 10%;
+  --popover-border: 220 13% 88%;
 
-  /* Champagne Gold: #E8D7A5 -> 45 55% 78% */
-  --secondary: 45 55% 78%;
-  --secondary-foreground: 0 0% 4%;
+  /* Royal Gold — slightly richer for white backgrounds */
+  --primary: 46 70% 40%;
+  --primary-foreground: 0 0% 100%;
 
-  --muted: 0 0% 12%;
-  --muted-foreground: 45 55% 78%;
+  /* Light warm grey for secondary */
+  --secondary: 220 10% 95%;
+  --secondary-foreground: 220 15% 10%;
 
-  --accent: 46 65% 15%;
-  --accent-foreground: 46 65% 52%;
+  --muted: 220 10% 96%;
+  --muted-foreground: 220 10% 45%;
 
-  --destructive: 0 84% 60%;
-  --destructive-foreground: 0 0% 98%;
+  --accent: 46 60% 95%;
+  --accent-foreground: 46 70% 32%;
 
-  --input: 46 65% 20%;
-  --ring: 46 65% 52%;
+  --destructive: 0 84% 55%;
+  --destructive-foreground: 0 0% 100%;
+
+  --input: 220 13% 88%;
+  --ring: 46 70% 40%;
 
   --app-font-sans: 'Inter', sans-serif;
   --app-font-serif: 'Cormorant Garamond', serif;

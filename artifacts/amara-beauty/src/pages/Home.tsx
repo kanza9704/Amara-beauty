@@ -36,7 +36,7 @@ const HERO_SLIDES = [
 ];
 
 const MAKEUP_SUBCATS = ["Foundation", "Concealer", "Powder", "Blush", "Bronzer", "Highlighter", "Lipstick", "Lip Gloss", "Eyeshadow", "Eyeliner", "Mascara"];
-const SKINCARE_SUBCATS = ["Cleansers", "Toners", "Serums", "Essences", "Moisturizers", "Sunscreens", "Sheet Masks"];
+const SKINCARE_SUBCATS = ["Cleansers", "Toners", "Serums", "Essences", "Moisturizers", "Sunscreens", "Sheet Masks", "Body Care"];
 
 export default function Home() {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -50,7 +50,13 @@ export default function Home() {
 
   const fentyProducts = getProductsByBrand("Fenty Beauty").slice(0, 6);
   const hudaProducts = getProductsByBrand("Huda Beauty").slice(0, 6);
-  const kbeautyProducts = [...getProductsByBrand("COSRX"), ...getProductsByBrand("Beauty of Joseon")].slice(0, 6);
+  const kbeautyProducts = [
+    ...getProductsByBrand("COSRX"),
+    ...getProductsByBrand("Beauty of Joseon"),
+    ...getProductsByBrand("Anua"),
+    ...getProductsByBrand("Aestura"),
+    ...getProductsByBrand("Biodance"),
+  ].slice(0, 8);
   const bestSellers = getFeaturedProducts();
   const newArrivals = getNewArrivals().slice(0, 6);
 
@@ -221,14 +227,14 @@ export default function Home() {
       </section>
 
       {/* e) Fenty Beauty Collection Section */}
-      <section className="py-24 bg-[#14120f] border-t border-primary/10">
+      <section className="py-24 bg-muted border-t border-border">
         <div className="container mx-auto px-4">
-          <div className="flex flex-col md:flex-row justify-between items-end mb-12 border-b border-primary/20 pb-6">
+          <div className="flex flex-col md:flex-row justify-between items-end mb-12 border-b border-border pb-6">
             <div>
-              <h2 className="text-4xl md:text-6xl font-serif text-[#d4af37] mb-2">Fenty Beauty</h2>
+              <h2 className="text-4xl md:text-6xl font-serif text-foreground mb-2">Fenty Beauty</h2>
               <p className="text-muted-foreground uppercase tracking-[0.2em] text-sm">Authentic. Inclusive. Iconic.</p>
             </div>
-            <Link href="/brand/fenty-beauty" className="mt-6 md:mt-0 flex items-center gap-2 text-[#d4af37] uppercase tracking-widest font-semibold text-sm hover:opacity-80">
+            <Link href="/brand/fenty-beauty" className="mt-6 md:mt-0 flex items-center gap-2 text-primary uppercase tracking-widest font-semibold text-sm hover:opacity-80">
               Shop All Fenty Beauty <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -244,14 +250,14 @@ export default function Home() {
       </section>
 
       {/* f) Huda Beauty Collection Section */}
-      <section className="py-24 bg-[#1a1315] border-t border-[#d68c92]/10">
+      <section className="py-24 bg-background border-t border-border">
         <div className="container mx-auto px-4">
-          <div className="flex flex-col md:flex-row justify-between items-end mb-12 border-b border-[#d68c92]/20 pb-6">
+          <div className="flex flex-col md:flex-row justify-between items-end mb-12 border-b border-border pb-6">
             <div>
-              <h2 className="text-4xl md:text-6xl font-serif text-[#e5b3b7] mb-2">Huda Beauty</h2>
+              <h2 className="text-4xl md:text-6xl font-serif text-foreground mb-2">Huda Beauty</h2>
               <p className="text-muted-foreground uppercase tracking-[0.2em] text-sm">Glam Redefined.</p>
             </div>
-            <Link href="/brand/huda-beauty" className="mt-6 md:mt-0 flex items-center gap-2 text-[#e5b3b7] uppercase tracking-widest font-semibold text-sm hover:opacity-80">
+            <Link href="/brand/huda-beauty" className="mt-6 md:mt-0 flex items-center gap-2 text-primary uppercase tracking-widest font-semibold text-sm hover:opacity-80">
               Shop All Huda Beauty <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -267,14 +273,14 @@ export default function Home() {
       </section>
 
       {/* g) Korean Skincare Collection Section */}
-      <section className="py-24 bg-[#151715] border-t border-[#9db39d]/10">
+      <section className="py-24 bg-muted border-t border-border">
         <div className="container mx-auto px-4">
-          <div className="flex flex-col md:flex-row justify-between items-end mb-12 border-b border-[#9db39d]/20 pb-6">
+          <div className="flex flex-col md:flex-row justify-between items-end mb-12 border-b border-border pb-6">
             <div>
-              <h2 className="text-4xl md:text-6xl font-serif text-[#c5d8c5] mb-2">Korean Skincare</h2>
-              <p className="text-muted-foreground uppercase tracking-[0.2em] text-sm">The secret to glass skin.</p>
+              <h2 className="text-4xl md:text-6xl font-serif text-foreground mb-2">Korean Skincare</h2>
+              <p className="text-muted-foreground uppercase tracking-[0.2em] text-sm">COSRX · Beauty of Joseon · Anua · Aestura · Biodance</p>
             </div>
-            <Link href="/shop?category=Skincare" className="mt-6 md:mt-0 flex items-center gap-2 text-[#c5d8c5] uppercase tracking-widest font-semibold text-sm hover:opacity-80">
+            <Link href="/shop?category=Skincare" className="mt-6 md:mt-0 flex items-center gap-2 text-primary uppercase tracking-widest font-semibold text-sm hover:opacity-80">
               Shop All K-Beauty <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -334,7 +340,7 @@ export default function Home() {
         <div className="flex gap-12 whitespace-nowrap animate-marquee opacity-70 hover:opacity-100 transition-opacity duration-500">
           {[...Array(3)].map((_, j) => (
             <div key={j} className="flex gap-16 items-center">
-              {["FENTY BEAUTY", "HUDA BEAUTY", "COSRX", "BEAUTY OF JOSEON", "CHARLOTTE TILBURY", "ANASTASIA BEVERLY HILLS"].map((brand, i) => (
+              {["FENTY BEAUTY", "HUDA BEAUTY", "COSRX", "BEAUTY OF JOSEON", "ANUA", "AESTURA", "BIODANCE", "CHARLOTTE TILBURY", "ANASTASIA BEVERLY HILLS"].map((brand, i) => (
                 <span key={`${j}-${i}`} className="text-4xl md:text-6xl font-serif tracking-[0.1em] text-transparent" style={{ WebkitTextStroke: "1px hsl(var(--foreground))" }}>
                   {brand}
                 </span>
