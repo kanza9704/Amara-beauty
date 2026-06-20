@@ -1,0 +1,82 @@
+3. Thumbnail Carousel
+Your carousel should contain:
+Primary bottle image
+Secondary bottle image
+Texture image (Screenshot 12.38.23)
+Arm swatch image (Screenshot 12.38.36)
+Order should mirror Sephora's visual merchandising:
+Bottle
+Bottle Angle
+Texture
+Arm Swatches
+The texture image should not be placed outside the gallery.
+The arm swatch image should not appear as a separate content block.
+Both belong inside the thumbnail strip as selectable media.
+4. Texture Slide
+For Screenshot 12.38.23:
+object-fit:cover;
+border-radius:0;
+background:#fff;
+Do not add:
+shadows
+overlays
+labels
+badges
+Sephora keeps texture imagery completely clean.
+5. Arm Swatch Gallery
+For Screenshot 12.38.36:
+Display all four shades on arm swatches exactly as a gallery image.
+Requirements:
+width:100%;
+height:auto;
+object-fit:contain;
+No zoom crop.
+No mobile clipping.
+Users must see the entire arm comparison image.
+6. Thumbnail Active State
+Match Sephora:
+.thumbnail{
+  border:1px solid #E5E5E5;
+}
+
+.thumbnail.active{
+  border:2px solid #000;
+}
+Avoid:
+blue borders
+glow effects
+shadows
+7. Gallery Behavior
+When changing shades:
+setSelectedShade(shade);
+setHeroImage(shade.primaryImage);
+resetCarouselPosition(0);
+The hero image should immediately switch to that shade's bottle image.
+Sephora does not leave the previous shade image active when a new shade is selected.
+8. Mobile Layout
+Match Sephora spacing:
+padding-left:16px;
+padding-right:16px;
+Gallery first.
+Then:
+FENTY BEAUTY
+Eaze Drop'Lit - Glow Enhancer
+Price
+Shade Selector
+Add To Basket
+9. Final QA Checklist
+Before launch verify:
+✅ Brand shown as FENTY BEAUTY above title
+✅ Product title directly underneath
+✅ Pink Pearl active
+✅ Taffy Topaz active
+✅ Honey Citrine active
+✅ Bronze Jasper active
+✅ Shade bubbles visually match tones
+✅ Texture image included in thumbnail carousel
+✅ Arm swatch image included in thumbnail carousel
+✅ Hero image updates per shade
+✅ Active thumbnail uses black border
+✅ No extra badges or overlays on gallery images
+✅ Mobile layout mirrors Sephora spacing and hierarchy
+These changes will bring the PDP extremely close to the official Sephora Sweden presentation for Fenty Beauty Eaze Drop'Lit.

@@ -378,3 +378,9 @@ id = "mxDv3U82nFjyhWHUmfEvE"
 uri = "file://artifacts/amara-beauty/public/images/fenty-eaze-texture.png"
 type = "image"
 title = "generated_image"
+
+[[generated]]
+id = "fiRiGpnhacX7LJMgZzP0s"
+uri = "file://artifacts/amara-beauty/public/images/fenty-eaze-drop-angle.png"
+type = "image"
+title = "generated_image"
