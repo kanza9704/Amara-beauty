@@ -1,211 +1,683 @@
+import { useState, useEffect, useRef, useMemo } from "react";
 import { Link } from "wouter";
-import { Search, Heart, ShoppingBag, Menu, X, Phone, User as UserIcon } from "lucide-react";
-import { useState, useEffect } from "react";
+import {
+  Search, Heart, ShoppingBag, Menu, X,
+  User as UserIcon, ChevronDown, ArrowRight,
+} from "lucide-react";
 import { useCart } from "@/contexts/CartContext";
 import { useWishlist } from "@/contexts/WishlistContext";
 import { useAuth } from "@/contexts/AuthContext";
-import { motion, AnimatePresence } from "framer-motion";
-import { Button } from "@/components/ui/button";
+import { products } from "@/data/products";
+import { AnimatePresence, motion } from "framer-motion";
+
+// ── Mega menu data ──────────────────────────────────────────────────────────
+
+const MEGA: Record<string, {
+  columns: { heading: string; links: { label: string; href: string }[] }[];
+  banner: { headline: string; sub: string; href: string; bg: string };
+}> = {
+  Makeup: {
+    columns: [
+      {
+        heading: "Face",
+        links: [
+          { label: "Foundation",  href: "/shop?category=Makeup&subcategory=Foundation" },
+          { label: "Concealer",   href: "/shop?category=Makeup&subcategory=Concealer" },
+          { label: "Powder",      href: "/shop?category=Makeup&subcategory=Powder" },
+          { label: "Primer",      href: "/shop?category=Makeup&subcategory=Primer" },
+          { label: "Bronzer",     href: "/shop?category=Makeup&subcategory=Bronzer" },
+          { label: "Highlighter", href: "/shop?category=Makeup&subcategory=Highlighter" },
+          { label: "Blush",       href: "/shop?category=Makeup&subcategory=Blush" },
+        ],
+      },
+      {
+        heading: "Eyes",
+        links: [
+          { label: "Mascara",   href: "/shop?category=Makeup&subcategory=Mascara" },
+          { label: "Eyeliner",  href: "/shop?category=Makeup&subcategory=Eyeliner" },
+          { label: "Eyeshadow", href: "/shop?category=Makeup&subcategory=Eyeshadow" },
+          { label: "Brows",     href: "/shop?category=Makeup&subcategory=Brows" },
+        ],
+      },
+      {
+        heading: "Lips",
+        links: [
+          { label: "Lipstick",  href: "/shop?category=Makeup&subcategory=Lipstick" },
+          { label: "Lip Gloss", href: "/shop?category=Makeup&subcategory=Lip+Gloss" },
+          { label: "Lip Liner", href: "/shop?category=Makeup&subcategory=Lip+Liner" },
+          { label: "Lip Oil",   href: "/shop?category=Makeup&subcategory=Lip+Oil" },
+        ],
+      },
+      {
+        heading: "Featured Brands",
+        links: [
+          { label: "Fenty Beauty",      href: "/brand/fenty-beauty" },
+          { label: "Charlotte Tilbury", href: "/brand/charlotte-tilbury" },
+          { label: "Huda Beauty",       href: "/brand/huda-beauty" },
+          { label: "Rare Beauty",       href: "/shop?brand=Rare+Beauty" },
+        ],
+      },
+    ],
+    banner: { headline: "Discover Your\nPerfect Glow", sub: "Shop the latest in makeup", href: "/shop?category=Makeup", bg: "#f9f3f0" },
+  },
+  Skincare: {
+    columns: [
+      {
+        heading: "Shop By Concern",
+        links: [
+          { label: "Acne",        href: "/shop?category=Skincare&concern=Acne" },
+          { label: "Dark Spots",  href: "/shop?category=Skincare&concern=Dark+Spots" },
+          { label: "Dryness",     href: "/shop?category=Skincare&concern=Dryness" },
+          { label: "Sensitivity", href: "/shop?category=Skincare&concern=Sensitivity" },
+          { label: "Anti-Aging",  href: "/shop?category=Skincare&concern=Anti-Aging" },
+        ],
+      },
+      {
+        heading: "Shop By Product",
+        links: [
+          { label: "Cleansers",    href: "/shop?category=Skincare&subcategory=Cleansers" },
+          { label: "Toners",       href: "/shop?category=Skincare&subcategory=Toners" },
+          { label: "Serums",       href: "/shop?category=Skincare&subcategory=Serums" },
+          { label: "Moisturizers", href: "/shop?category=Skincare&subcategory=Moisturizers" },
+          { label: "SPF",          href: "/shop?category=Skincare&subcategory=Sunscreens" },
+          { label: "Sheet Masks",  href: "/shop?category=Skincare&subcategory=Sheet+Masks" },
+        ],
+      },
+      {
+        heading: "Featured Brands",
+        links: [
+          { label: "COSRX",            href: "/brand/cosrx" },
+          { label: "Beauty of Joseon", href: "/brand/beauty-of-joseon" },
+          { label: "Anua",             href: "/brand/anua" },
+          { label: "Aestura",          href: "/brand/aestura" },
+        ],
+      },
+    ],
+    banner: { headline: "Glass Skin\nStarts Here", sub: "Korean skincare essentials", href: "/shop?category=Skincare", bg: "#eef4f0" },
+  },
+  Fragrance: {
+    columns: [
+      {
+        heading: "For Her",
+        links: [
+          { label: "Floral",   href: "/shop?category=Perfume&subcategory=Floral" },
+          { label: "Fruity",   href: "/shop?category=Perfume&subcategory=Fruity" },
+          { label: "Gourmand", href: "/shop?category=Perfume&subcategory=Gourmand" },
+          { label: "Fresh",    href: "/shop?category=Perfume&subcategory=Fresh" },
+        ],
+      },
+      {
+        heading: "For Him",
+        links: [
+          { label: "Woody",    href: "/shop?category=Perfume&subcategory=Woody" },
+          { label: "Citrus",   href: "/shop?category=Perfume&subcategory=Citrus" },
+          { label: "Aromatic", href: "/shop?category=Perfume&subcategory=Aromatic" },
+        ],
+      },
+      {
+        heading: "Featured Brands",
+        links: [
+          { label: "Dior",      href: "/shop?brand=Dior" },
+          { label: "YSL",       href: "/shop?brand=YSL" },
+          { label: "Chanel",    href: "/shop?brand=Chanel" },
+          { label: "Valentino", href: "/shop?brand=Valentino" },
+        ],
+      },
+    ],
+    banner: { headline: "Find Your\nSignature Scent", sub: "Luxury fragrances", href: "/shop?category=Perfume", bg: "#f5f0f8" },
+  },
+  "Body Care": {
+    columns: [
+      {
+        heading: "Shop By Type",
+        links: [
+          { label: "Body Lotion", href: "/shop?category=Body+Care&subcategory=Body+Lotion" },
+          { label: "Body Milk",   href: "/shop?category=Body+Care&subcategory=Body+Milk" },
+          { label: "Body SPF",    href: "/shop?category=Body+Care&subcategory=Body+SPF" },
+          { label: "Body Wash",   href: "/shop?category=Body+Care&subcategory=Body+Wash" },
+          { label: "Body Oil",    href: "/shop?category=Body+Care&subcategory=Body+Oil" },
+        ],
+      },
+      {
+        heading: "Featured Brands",
+        links: [
+          { label: "Sol de Janeiro", href: "/shop?brand=Sol+de+Janeiro" },
+          { label: "Nivea",          href: "/shop?brand=Nivea" },
+          { label: "Dove",           href: "/shop?brand=Dove" },
+        ],
+      },
+    ],
+    banner: { headline: "Glow From\nHead to Toe", sub: "Luxurious body care", href: "/shop?category=Body+Care", bg: "#f0f5ee" },
+  },
+  "Hair Care": {
+    columns: [
+      {
+        heading: "Shop By Need",
+        links: [
+          { label: "Shampoo",           href: "/shop?category=Hair+Care&subcategory=Shampoo" },
+          { label: "Conditioner",       href: "/shop?category=Hair+Care&subcategory=Conditioner" },
+          { label: "Hair Masks",        href: "/shop?category=Hair+Care&subcategory=Hair+Masks" },
+          { label: "Styling",           href: "/shop?category=Hair+Care&subcategory=Styling" },
+          { label: "Oils & Treatments", href: "/shop?category=Hair+Care&subcategory=Oils+%26+Treatments" },
+        ],
+      },
+      {
+        heading: "Featured Brands",
+        links: [
+          { label: "Olaplex",      href: "/shop?brand=Olaplex" },
+          { label: "K18",          href: "/shop?brand=K18" },
+          { label: "Shea Moisture", href: "/shop?brand=Shea+Moisture" },
+        ],
+      },
+    ],
+    banner: { headline: "Healthy Hair,\nAlways", sub: "Professional care", href: "/shop?category=Hair+Care", bg: "#faf5ee" },
+  },
+};
+
+const NAV_ITEMS = [
+  { label: "Makeup",       href: "/shop?category=Makeup",    hasMenu: true  },
+  { label: "Skincare",     href: "/shop?category=Skincare",  hasMenu: true  },
+  { label: "Fragrance",    href: "/shop?category=Perfume",   hasMenu: true  },
+  { label: "Body Care",    href: "/shop?category=Body+Care", hasMenu: true  },
+  { label: "Hair Care",    href: "/shop?category=Hair+Care", hasMenu: true  },
+  { label: "Brands",       href: "/brands",                  hasMenu: false },
+  { label: "New Arrivals", href: "/new-arrivals",            hasMenu: false, accent: true },
+  { label: "Best Sellers", href: "/best-sellers",            hasMenu: false },
+];
+
+const TRENDING = ["Fenty Beauty Foundation", "COSRX Snail Cream", "Glass skin routine", "Huda Beauty Palette", "Charlotte Tilbury"];
+
+// ── Component ────────────────────────────────────────────────────────────────
 
 export default function Header() {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { totalItems } = useCart();
-  const { items: wishlistItems } = useWishlist();
+  const [isScrolled,      setIsScrolled]      = useState(false);
+  const [activeMenu,      setActiveMenu]      = useState<string | null>(null);
+  const [searchOpen,      setSearchOpen]      = useState(false);
+  const [searchQuery,     setSearchQuery]     = useState("");
+  const [mobileOpen,      setMobileOpen]      = useState(false);
+  const [expandedMobile,  setExpandedMobile]  = useState<string | null>(null);
+  const [promoVisible,    setPromoVisible]    = useState(true);
+
+  const menuTimeout    = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
+
+  const { totalItems }              = useCart();
+  const { items: wishlistItems }    = useWishlist();
   const { user, openAuthModal, logout } = useAuth();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+    const onScroll = () => {
+      const scrolled = window.scrollY > 20;
+      setIsScrolled(scrolled);
+      setPromoVisible(window.scrollY < 80);
     };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const navLinks = [
-    { label: "Home", href: "/" },
-    { label: "Makeup", href: "/shop?category=Makeup" },
-    { label: "Skincare", href: "/shop?category=Skincare" },
-    { label: "Best Sellers", href: "/best-sellers" },
-    { label: "New Arrivals", href: "/new-arrivals" },
-    { label: "Shade Matching", href: "/shade-matching" },
-    { label: "Our Salon", href: "/salon" },
-  ];
+  useEffect(() => {
+    if (searchOpen) setTimeout(() => searchInputRef.current?.focus(), 80);
+  }, [searchOpen]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setSearchOpen(false);
+        setSearchQuery("");
+        setActiveMenu(null);
+        setMobileOpen(false);
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, []);
+
+  const openMenu  = (name: string) => { if (menuTimeout.current) clearTimeout(menuTimeout.current); setActiveMenu(name); };
+  const delayClose = () => { menuTimeout.current = setTimeout(() => setActiveMenu(null), 180); };
+  const cancelClose = () => { if (menuTimeout.current) clearTimeout(menuTimeout.current); };
+
+  const searchResults = useMemo(() => {
+    if (searchQuery.length < 2) return { prods: [], brands: [] as string[] };
+    const q = searchQuery.toLowerCase();
+    const prods = products.filter(p =>
+      p.name.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q)
+    ).slice(0, 5);
+    const allBrands = [...new Set(products.map(p => p.brand))];
+    const brands = allBrands.filter(b => b.toLowerCase().includes(q)).slice(0, 3);
+    return { prods, brands };
+  }, [searchQuery]);
+
+  const currentMenu = activeMenu ? MEGA[activeMenu] : null;
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-transparent ${
-        isScrolled ? "bg-background/95 backdrop-blur-md border-border/50 shadow-lg py-3" : "bg-transparent py-5"
-      }`}
-    >
-      <div className="container mx-auto px-4 md:px-6 flex items-center justify-between">
-        
-        {/* Mobile Menu Button */}
-        <button
-          className="md:hidden text-foreground hover:text-primary transition-colors"
-          onClick={() => setMobileMenuOpen(true)}
-        >
-          <Menu className="w-6 h-6" />
-        </button>
-
-        {/* Logo */}
-        <Link href="/" className="flex items-center gap-3 relative group">
-          <div className="w-10 h-10 rounded-full overflow-hidden border border-primary/30 group-hover:border-primary transition-colors">
-            <img src="/amara-logo.jpeg" alt="Amara Beauty Logo" className="w-full h-full object-cover" />
-          </div>
-          <span className="font-serif text-xl tracking-widest text-foreground font-semibold uppercase group-hover:text-primary transition-colors">
-            Amara Beauty
-          </span>
-        </Link>
-
-        {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-8">
-          {navLinks.map((link) => (
-            <Link
-              key={link.label}
-              href={link.href}
-              className="text-sm font-medium tracking-wide text-foreground/80 hover:text-primary transition-colors uppercase"
-            >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
-
-        {/* Actions */}
-        <div className="flex items-center gap-4 md:gap-6">
-          <button className="text-foreground/80 hover:text-primary transition-colors">
-            <Search className="w-5 h-5" />
-          </button>
-
-          {user ? (
-            <div className="hidden md:flex items-center gap-3 border-l border-r border-border px-4 mx-2">
-              <div className="w-8 h-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold text-sm">
-                {user.name.charAt(0).toUpperCase()}
-              </div>
-              <div className="flex flex-col">
-                <span className="text-[10px] text-muted-foreground uppercase tracking-widest leading-none mb-1">Welcome,</span>
-                <span className="text-sm font-medium leading-none">{user.name}</span>
-              </div>
-              <button onClick={logout} className="text-[10px] uppercase tracking-widest text-muted-foreground hover:text-primary transition-colors ml-2" data-testid="button-signout">Sign Out</button>
-            </div>
-          ) : (
-            <button onClick={() => openAuthModal("login")} className="hidden md:flex items-center gap-2 text-foreground/80 hover:text-primary transition-colors group border-l border-r border-border px-4 mx-2" data-testid="button-signin-nav">
-              <UserIcon className="w-5 h-5" />
-              <span className="text-sm font-medium tracking-wide uppercase group-hover:text-primary transition-colors">Sign In</span>
-            </button>
-          )}
-          
-          <a
-            href="https://wa.me/252659994735"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden sm:block text-foreground/80 hover:text-primary transition-colors"
-            title="WhatsApp Us"
-          >
-            <Phone className="w-5 h-5" />
-          </a>
-
-          <Link href="/cart" className="text-foreground/80 hover:text-primary transition-colors relative group">
-            <Heart className="w-5 h-5" />
-            {wishlistItems.length > 0 && (
-              <span className="absolute -top-2 -right-2 bg-primary text-primary-foreground text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
-                {wishlistItems.length}
-              </span>
-            )}
-          </Link>
-          
-          <Link href="/cart" className="text-foreground/80 hover:text-primary transition-colors relative group">
-            <ShoppingBag className="w-5 h-5" />
-            {totalItems > 0 && (
-              <span className="absolute -top-2 -right-2 bg-primary text-primary-foreground text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
-                {totalItems}
-              </span>
-            )}
-          </Link>
-        </div>
+    <>
+      {/* ① Promo Bar */}
+      <div style={{
+        background: "#1a1a1a",
+        height: promoVisible ? "34px" : "0",
+        overflow: "hidden",
+        transition: "height 0.3s ease",
+        display: "flex", alignItems: "center", justifyContent: "center",
+      }}>
+        <p style={{ fontSize: "11px", color: "rgba(255,255,255,0.75)", letterSpacing: "0.12em", textTransform: "uppercase", margin: 0, whiteSpace: "nowrap" }}>
+          Free shipping on orders over $75 &nbsp;·&nbsp; Authentic originals delivered across East Africa
+        </p>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* ② Main header */}
+      <header
+        style={{
+          position: "sticky", top: 0, zIndex: 50,
+          background: "#fff",
+          borderBottom: "1px solid #e8e8e8",
+          boxShadow: isScrolled ? "0 2px 16px rgba(0,0,0,0.07)" : "none",
+          transition: "box-shadow 0.2s",
+        }}
+      >
+        {/* Nav row */}
+        <div style={{
+          maxWidth: "1400px", margin: "0 auto",
+          padding: "0 24px",
+          display: "flex", alignItems: "center",
+          height: "60px", gap: "24px",
+        }}>
+
+          {/* Hamburger — mobile only */}
+          <button
+            onClick={() => setMobileOpen(true)}
+            aria-label="Open menu"
+            style={{ background: "none", border: "none", cursor: "pointer", padding: "4px", color: "#1a1a1a", display: "flex" }}
+            className="md:hidden"
+          >
+            <Menu style={{ width: "22px", height: "22px" }} />
+          </button>
+
+          {/* Logo */}
+          <Link href="/" style={{ display: "flex", alignItems: "center", gap: "10px", textDecoration: "none", flexShrink: 0 }}>
+            <div style={{ width: "32px", height: "32px", borderRadius: "50%", overflow: "hidden", border: "1px solid rgba(193,161,96,0.5)" }}>
+              <img src="/amara-logo.jpeg" alt="Amara Beauty" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+            </div>
+            <span style={{
+              fontFamily: "Georgia, serif", fontSize: "15px",
+              letterSpacing: "0.12em", textTransform: "uppercase",
+              color: "#1a1a1a", fontWeight: 600,
+            }}>
+              Amara Beauty
+            </span>
+          </Link>
+
+          {/* Desktop nav */}
+          <nav
+            style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center" }}
+            className="hidden md:flex"
+          >
+            {NAV_ITEMS.map((item) => (
+              <div
+                key={item.label}
+                onMouseEnter={() => item.hasMenu ? openMenu(item.label) : (delayClose())}
+                onMouseLeave={item.hasMenu ? delayClose : undefined}
+                style={{ position: "relative", height: "60px", display: "flex", alignItems: "center" }}
+              >
+                <Link
+                  href={item.href}
+                  onClick={() => setActiveMenu(null)}
+                  style={{
+                    display: "flex", alignItems: "center", gap: "3px",
+                    padding: "0 13px", height: "60px",
+                    fontSize: "12px", fontWeight: 600,
+                    letterSpacing: "0.06em", textTransform: "uppercase",
+                    color: (item as { accent?: boolean }).accent ? "#b8860b" : (activeMenu === item.label ? "#1a1a1a" : "#555"),
+                    textDecoration: "none", whiteSpace: "nowrap",
+                    borderBottom: activeMenu === item.label ? "2px solid #1a1a1a" : "2px solid transparent",
+                    transition: "color 0.15s, border-color 0.15s",
+                  }}
+                >
+                  {item.label}
+                  {item.hasMenu && (
+                    <ChevronDown style={{
+                      width: "11px", height: "11px", opacity: 0.45,
+                      transform: activeMenu === item.label ? "rotate(180deg)" : "none",
+                      transition: "transform 0.2s",
+                    }} />
+                  )}
+                </Link>
+              </div>
+            ))}
+          </nav>
+
+          {/* Action icons */}
+          <div style={{ display: "flex", alignItems: "center", gap: "18px", flexShrink: 0 }}>
+            <button onClick={() => setSearchOpen(true)} aria-label="Search"
+              style={{ background: "none", border: "none", cursor: "pointer", color: "#444", padding: 0, display: "flex" }}>
+              <Search style={{ width: "19px", height: "19px" }} />
+            </button>
+
+            {user ? (
+              <div style={{ display: "flex", alignItems: "center", gap: "8px" }} className="hidden md:flex">
+                <div style={{ width: "26px", height: "26px", borderRadius: "50%", background: "#1a1a1a", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "11px", fontWeight: 700, flexShrink: 0 }}>
+                  {user.name.charAt(0).toUpperCase()}
+                </div>
+                <button onClick={logout}
+                  style={{ fontSize: "11px", color: "#777", background: "none", border: "none", cursor: "pointer", letterSpacing: "0.05em", textTransform: "uppercase", whiteSpace: "nowrap" }}
+                  data-testid="button-signout">
+                  Sign Out
+                </button>
+              </div>
+            ) : (
+              <button onClick={() => openAuthModal("login")}
+                style={{ display: "flex", alignItems: "center", gap: "5px", background: "none", border: "none", cursor: "pointer", color: "#444", padding: 0 }}
+                className="hidden md:flex"
+                data-testid="button-signin-nav">
+                <UserIcon style={{ width: "19px", height: "19px" }} />
+                <span style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.05em", textTransform: "uppercase" }}>Sign In</span>
+              </button>
+            )}
+
+            <Link href="/cart" style={{ position: "relative", color: "#444", lineHeight: 0 }}>
+              <Heart style={{ width: "19px", height: "19px" }} />
+              {wishlistItems.length > 0 && (
+                <span style={{ position: "absolute", top: "-5px", right: "-5px", background: "#1a1a1a", color: "#fff", fontSize: "9px", fontWeight: 700, width: "14px", height: "14px", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  {wishlistItems.length}
+                </span>
+              )}
+            </Link>
+
+            <Link href="/cart" style={{ position: "relative", color: "#444", lineHeight: 0 }}>
+              <ShoppingBag style={{ width: "19px", height: "19px" }} />
+              {totalItems > 0 && (
+                <span style={{ position: "absolute", top: "-5px", right: "-5px", background: "#1a1a1a", color: "#fff", fontSize: "9px", fontWeight: 700, width: "14px", height: "14px", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  {totalItems}
+                </span>
+              )}
+            </Link>
+          </div>
+        </div>
+
+        {/* ③ Mega menu panel */}
+        <AnimatePresence>
+          {activeMenu && currentMenu && (
+            <motion.div
+              key={activeMenu}
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.15, ease: "easeOut" }}
+              onMouseEnter={cancelClose}
+              onMouseLeave={delayClose}
+              style={{
+                position: "absolute", left: 0, right: 0, top: "100%",
+                background: "#fff",
+                borderTop: "1px solid #f0f0f0",
+                borderBottom: "1px solid #e8e8e8",
+                boxShadow: "0 12px 40px rgba(0,0,0,0.1)",
+                zIndex: 40,
+              }}
+            >
+              <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "40px 32px", display: "flex", gap: "8px", alignItems: "flex-start" }}>
+
+                {/* Columns */}
+                {currentMenu.columns.map((col, ci) => (
+                  <div key={ci} style={{ flex: 1, minWidth: "120px", paddingRight: "8px" }}>
+                    <p style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.16em", textTransform: "uppercase", color: "#bbb", margin: "0 0 16px" }}>
+                      {col.heading}
+                    </p>
+                    <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "11px" }}>
+                      {col.links.map((link) => (
+                        <li key={link.label}>
+                          <Link
+                            href={link.href}
+                            onClick={() => setActiveMenu(null)}
+                            style={{ fontSize: "14px", color: "#333", textDecoration: "none", transition: "color 0.1s" }}
+                            onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.color = "#1a1a1a"; (e.currentTarget as HTMLElement).style.textDecoration = "underline"; }}
+                            onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.color = "#333"; (e.currentTarget as HTMLElement).style.textDecoration = "none"; }}
+                          >
+                            {link.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+
+                {/* Banner tile */}
+                <div style={{
+                  flexShrink: 0, width: "220px",
+                  background: currentMenu.banner.bg,
+                  padding: "28px 24px",
+                  display: "flex", flexDirection: "column",
+                  marginLeft: "auto",
+                }}>
+                  <p style={{ fontSize: "17px", fontWeight: 300, fontFamily: "Georgia, serif", color: "#1a1a1a", lineHeight: 1.3, margin: "0 0 8px", whiteSpace: "pre-line" }}>
+                    {currentMenu.banner.headline}
+                  </p>
+                  <p style={{ fontSize: "12px", color: "#777", margin: "0 0 24px" }}>{currentMenu.banner.sub}</p>
+                  <Link
+                    href={currentMenu.banner.href}
+                    onClick={() => setActiveMenu(null)}
+                    style={{
+                      display: "inline-flex", alignItems: "center", gap: "5px",
+                      fontSize: "11px", fontWeight: 700,
+                      letterSpacing: "0.08em", textTransform: "uppercase",
+                      color: "#1a1a1a", textDecoration: "none",
+                      borderBottom: "1px solid #1a1a1a", paddingBottom: "2px",
+                      width: "fit-content",
+                    }}
+                  >
+                    Shop Now <ArrowRight style={{ width: "10px", height: "10px" }} />
+                  </Link>
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </header>
+
+      {/* ④ Search overlay */}
       <AnimatePresence>
-        {mobileMenuOpen && (
+        {searchOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
+            style={{ position: "fixed", inset: 0, zIndex: 100, background: "rgba(0,0,0,0.38)" }}
+            onClick={(e) => { if (e.target === e.currentTarget) { setSearchOpen(false); setSearchQuery(""); } }}
+          >
+            <motion.div
+              initial={{ y: -12 }}
+              animate={{ y: 0 }}
+              exit={{ y: -12 }}
+              transition={{ duration: 0.18 }}
+              style={{ background: "#fff", padding: "24px", boxShadow: "0 4px 32px rgba(0,0,0,0.12)" }}
+            >
+              {/* Input row */}
+              <div style={{ maxWidth: "760px", margin: "0 auto", display: "flex", alignItems: "center", gap: "12px", borderBottom: "2px solid #1a1a1a", paddingBottom: "14px" }}>
+                <Search style={{ width: "20px", height: "20px", color: "#999", flexShrink: 0 }} />
+                <input
+                  ref={searchInputRef}
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search products, brands..."
+                  style={{ flex: 1, border: "none", outline: "none", fontSize: "18px", color: "#1a1a1a", background: "transparent" }}
+                />
+                <button onClick={() => { setSearchOpen(false); setSearchQuery(""); }}
+                  style={{ background: "none", border: "none", cursor: "pointer", color: "#999", padding: "2px" }}>
+                  <X style={{ width: "20px", height: "20px" }} />
+                </button>
+              </div>
+
+              {/* Suggestions */}
+              <div style={{ maxWidth: "760px", margin: "20px auto 4px" }}>
+                {searchQuery.length < 2 ? (
+                  <div>
+                    <p style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.15em", textTransform: "uppercase", color: "#bbb", margin: "0 0 12px" }}>
+                      Trending Searches
+                    </p>
+                    <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
+                      {TRENDING.map((s) => (
+                        <button key={s} onClick={() => setSearchQuery(s)}
+                          style={{ padding: "7px 14px", border: "1px solid #e5e5e5", borderRadius: "2px", fontSize: "13px", color: "#444", background: "#fff", cursor: "pointer" }}>
+                          {s}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                ) : (
+                  <div style={{ display: "flex", gap: "40px", flexWrap: "wrap" }}>
+                    {searchResults.prods.length > 0 && (
+                      <div style={{ flex: "2 1 320px" }}>
+                        <p style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.15em", textTransform: "uppercase", color: "#bbb", margin: "0 0 12px" }}>Products</p>
+                        {searchResults.prods.map((p) => (
+                          <Link key={p.id} href={`/product/${p.id}`}
+                            onClick={() => { setSearchOpen(false); setSearchQuery(""); }}
+                            style={{ display: "flex", alignItems: "center", gap: "12px", padding: "9px 0", textDecoration: "none", borderBottom: "1px solid #f5f5f5" }}>
+                            <img src={p.image} alt={p.name} style={{ width: "40px", height: "40px", objectFit: "cover", background: "#f5f5f5", flexShrink: 0 }} />
+                            <div>
+                              <p style={{ fontSize: "14px", color: "#1a1a1a", margin: "0 0 2px", fontWeight: 500 }}>{p.name}</p>
+                              <p style={{ fontSize: "12px", color: "#888", margin: 0 }}>{p.brand} · ${p.price}</p>
+                            </div>
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                    {searchResults.brands.length > 0 && (
+                      <div style={{ flex: "1 1 180px" }}>
+                        <p style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.15em", textTransform: "uppercase", color: "#bbb", margin: "0 0 12px" }}>Brands</p>
+                        {searchResults.brands.map((b) => (
+                          <Link key={b} href={`/brand/${b.toLowerCase().replace(/\s+/g, "-")}`}
+                            onClick={() => { setSearchOpen(false); setSearchQuery(""); }}
+                            style={{ display: "flex", alignItems: "center", gap: "10px", padding: "10px 0", textDecoration: "none", borderBottom: "1px solid #f5f5f5" }}>
+                            <div style={{ width: "30px", height: "30px", background: "#f5f5f5", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "11px", fontWeight: 700, color: "#888", flexShrink: 0 }}>
+                              {b.charAt(0)}
+                            </div>
+                            <div>
+                              <p style={{ fontSize: "14px", color: "#1a1a1a", margin: "0 0 1px", fontWeight: 500 }}>{b}</p>
+                              <p style={{ fontSize: "11px", color: "#aaa", margin: 0 }}>View all products →</p>
+                            </div>
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                    {searchResults.prods.length === 0 && searchResults.brands.length === 0 && (
+                      <p style={{ fontSize: "14px", color: "#888" }}>No results found for "{searchQuery}"</p>
+                    )}
+                  </div>
+                )}
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* ⑤ Mobile drawer */}
+      <AnimatePresence>
+        {mobileOpen && (
           <motion.div
             initial={{ x: "-100%" }}
             animate={{ x: 0 }}
             exit={{ x: "-100%" }}
-            transition={{ type: "tween", duration: 0.4, ease: "anticipate" }}
-            className="fixed inset-0 bg-background z-50 flex flex-col pt-20 px-6 pb-6 overflow-y-auto"
+            transition={{ type: "tween", duration: 0.28, ease: "easeOut" }}
+            style={{ position: "fixed", inset: 0, background: "#fff", zIndex: 100, overflowY: "auto", display: "flex", flexDirection: "column" }}
           >
-            <button
-              className="absolute top-6 right-6 text-foreground hover:text-primary transition-colors"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              <X className="w-8 h-8" />
-            </button>
-            
-            <div className="flex items-center gap-3 mb-12">
-              <div className="w-12 h-12 rounded-full overflow-hidden border border-primary">
-                <img src="/amara-logo.jpeg" alt="Amara Beauty Logo" className="w-full h-full object-cover" />
-              </div>
-              <span className="font-serif text-2xl tracking-widest text-primary font-bold uppercase">
-                Amara
-              </span>
+            {/* Drawer header */}
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "16px 20px", borderBottom: "1px solid #f0f0f0", flexShrink: 0 }}>
+              <Link href="/" onClick={() => setMobileOpen(false)}
+                style={{ fontFamily: "Georgia, serif", fontSize: "16px", letterSpacing: "0.1em", color: "#1a1a1a", textDecoration: "none", fontWeight: 600, textTransform: "uppercase" }}>
+                Amara Beauty
+              </Link>
+              <button onClick={() => setMobileOpen(false)} style={{ background: "none", border: "none", cursor: "pointer", padding: "4px" }}>
+                <X style={{ width: "22px", height: "22px", color: "#1a1a1a" }} />
+              </button>
             </div>
 
-            <nav className="flex flex-col gap-6">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.label}
-                  href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="text-xl font-serif tracking-wider text-foreground hover:text-primary transition-colors border-b border-border/50 pb-4"
-                >
-                  {link.label}
-                </Link>
+            {/* Accordion links */}
+            <div style={{ flex: 1, overflowY: "auto" }}>
+              {NAV_ITEMS.map((item) => (
+                <div key={item.label} style={{ borderBottom: "1px solid #f5f5f5" }}>
+                  {item.hasMenu ? (
+                    <>
+                      <button
+                        onClick={() => setExpandedMobile(expandedMobile === item.label ? null : item.label)}
+                        style={{
+                          width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between",
+                          padding: "16px 20px", background: "none", border: "none", cursor: "pointer",
+                          fontSize: "13px", fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase", color: "#1a1a1a",
+                        }}>
+                        {item.label}
+                        <ChevronDown style={{
+                          width: "15px", height: "15px", color: "#999",
+                          transform: expandedMobile === item.label ? "rotate(180deg)" : "none",
+                          transition: "transform 0.2s",
+                        }} />
+                      </button>
+                      <AnimatePresence>
+                        {expandedMobile === item.label && MEGA[item.label] && (
+                          <motion.div
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: "auto", opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={{ duration: 0.2 }}
+                            style={{ overflow: "hidden" }}>
+                            <div style={{ padding: "0 20px 16px", background: "#fafafa" }}>
+                              {MEGA[item.label].columns.map((col, ci) => (
+                                <div key={ci} style={{ marginTop: "16px" }}>
+                                  <p style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: "#bbb", margin: "0 0 10px" }}>
+                                    {col.heading}
+                                  </p>
+                                  {col.links.map((link) => (
+                                    <Link key={link.label} href={link.href}
+                                      onClick={() => setMobileOpen(false)}
+                                      style={{ display: "block", padding: "8px 0", fontSize: "14px", color: "#444", textDecoration: "none" }}>
+                                      {link.label}
+                                    </Link>
+                                  ))}
+                                </div>
+                              ))}
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </>
+                  ) : (
+                    <Link href={item.href}
+                      onClick={() => setMobileOpen(false)}
+                      style={{
+                        display: "block", padding: "16px 20px",
+                        fontSize: "13px", fontWeight: 700, letterSpacing: "0.06em",
+                        textTransform: "uppercase", textDecoration: "none",
+                        color: (item as { accent?: boolean }).accent ? "#b8860b" : "#1a1a1a",
+                      }}>
+                      {item.label}
+                    </Link>
+                  )}
+                </div>
               ))}
-              <Link
-                href="/contact"
-                onClick={() => setMobileMenuOpen(false)}
-                className="text-xl font-serif tracking-wider text-foreground hover:text-primary transition-colors border-b border-border/50 pb-4"
-              >
-                Contact
-              </Link>
-            </nav>
+            </div>
 
-            <div className="mt-auto pt-12 flex flex-col gap-4">
+            {/* Mobile bottom actions */}
+            <div style={{ padding: "20px", borderTop: "1px solid #f0f0f0", display: "flex", flexDirection: "column", gap: "10px" }}>
               {!user ? (
-                <Button 
-                  variant="outline" 
-                  className="w-full border-primary text-primary hover:bg-primary/10 rounded-none uppercase tracking-widest h-12"
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    openAuthModal("login");
-                  }}
-                  data-testid="button-mobile-signin"
-                >
-                  <UserIcon className="w-4 h-4 mr-2" /> Sign In
-                </Button>
+                <button onClick={() => { setMobileOpen(false); openAuthModal("login"); }}
+                  style={{ padding: "13px", background: "#1a1a1a", color: "#fff", border: "none", cursor: "pointer", fontSize: "12px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase" }}
+                  data-testid="button-mobile-signin">
+                  Sign In
+                </button>
               ) : (
-                <Button 
-                  variant="outline" 
-                  className="w-full border-border text-foreground hover:bg-border/50 rounded-none uppercase tracking-widest h-12"
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    logout();
-                  }}
-                  data-testid="button-mobile-signout"
-                >
+                <button onClick={() => { setMobileOpen(false); logout(); }}
+                  style={{ padding: "13px", background: "#f5f5f5", color: "#1a1a1a", border: "1px solid #e5e5e5", cursor: "pointer", fontSize: "12px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase" }}
+                  data-testid="button-mobile-signout">
                   Sign Out ({user.name})
-                </Button>
+                </button>
               )}
-              <Button asChild className="w-full bg-primary hover:bg-primary/90 text-primary-foreground rounded-none uppercase tracking-widest h-12">
-                <a href="https://wa.me/252659994735" target="_blank" rel="noopener noreferrer">
-                  WhatsApp Us
-                </a>
-              </Button>
+              <a href="https://wa.me/252659994735" target="_blank" rel="noopener noreferrer"
+                style={{ padding: "13px", background: "#25D366", color: "#fff", textDecoration: "none", textAlign: "center", fontSize: "12px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase" }}>
+                WhatsApp Us
+              </a>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </>
   );
 }

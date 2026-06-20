@@ -20,6 +20,7 @@ import About from "./pages/About";
 import Salon from "./pages/Salon";
 import Contact from "./pages/Contact";
 import BrandCollection from "./pages/BrandCollection";
+import Brands from "./pages/Brands";
 import Admin from "./pages/Admin";
 
 const queryClient = new QueryClient();
@@ -33,6 +34,7 @@ function StoreRouter() {
       <Route path="/new-arrivals" component={() => <Shop defaultFilter="new-arrivals" />} />
       <Route path="/product/:id" component={ProductDetail} />
       <Route path="/brand/:brandSlug" component={BrandCollection} />
+      <Route path="/brands" component={Brands} />
       <Route path="/shade-matching" component={ShadeMatching} />
       <Route path="/about" component={About} />
       <Route path="/salon" component={Salon} />

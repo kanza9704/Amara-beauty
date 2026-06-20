@@ -1,5 +1,6 @@
 import { useState, useMemo, useEffect } from "react";
-import { useSearch, Link } from "wouter/use-browser-location";
+import { useSearch } from "wouter/use-browser-location";
+import { Link } from "wouter";
 import { products, getBrands, getProductsByBrand } from "../data/products";
 import ProductCard from "../components/ProductCard";
 import { Slider } from "@/components/ui/slider";
