@@ -1,95 +1,181 @@
+import { useState } from "react";
 import { Link } from "wouter";
-import { Heart, ShoppingBag, Star } from "lucide-react";
+import { Heart, ShoppingBag } from "lucide-react";
 import { Product } from "../data/products";
 import { useCart } from "../contexts/CartContext";
 import { useWishlist } from "../contexts/WishlistContext";
-import { motion } from "framer-motion";
 import { useToast } from "@/hooks/use-toast";
 
 interface ProductCardProps {
   product: Product;
 }
 
+function getBadge(product: Product): { label: string; bg: string } | null {
+  if (product.isNew && product.isBestSeller) return { label: "Hot on Social", bg: "#e63946" };
+  if (product.isNew) return { label: "New", bg: "#1a1a1a" };
+  if (product.isBestSeller) return { label: "Bestseller", bg: "#1a1a1a" };
+  return null;
+}
+
 export default function ProductCard({ product }: ProductCardProps) {
+  const [hovered, setHovered] = useState(false);
   const { addToCart } = useCart();
   const { isInWishlist, toggleWishlist } = useWishlist();
   const { toast } = useToast();
 
+  const badge = getBadge(product);
+  const inWishlist = isInWishlist(product.id);
+
   const handleAddToCart = (e: React.MouseEvent) => {
     e.preventDefault();
+    e.stopPropagation();
     addToCart(product, 1);
     toast({
-      title: "Added to Cart",
-      description: `${product.name} has been added to your cart.`,
-      className: "bg-card text-foreground border-primary",
+      title: "Added to Bag",
+      description: `${product.name} has been added to your bag.`,
     });
   };
 
   const handleWishlist = (e: React.MouseEvent) => {
     e.preventDefault();
+    e.stopPropagation();
     toggleWishlist(product);
   };
 
   return (
-    <motion.div
-      whileHover={{ y: -5 }}
-      className="group flex flex-col gap-4 relative"
+    <div
+      style={{ background: "#fff", position: "relative", cursor: "pointer" }}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
     >
-      <Link href={`/product/${product.id}`} className="relative aspect-[3/4] overflow-hidden bg-muted block">
-        {product.isNew && (
-          <span className="absolute top-3 left-3 z-10 bg-background/80 backdrop-blur-sm text-foreground text-xs font-bold uppercase tracking-wider px-2 py-1 border border-primary/30">
-            New
+      {/* Image area */}
+      <Link
+        href={`/product/${product.id}`}
+        style={{ display: "block", position: "relative", overflow: "hidden", background: "#f8f8f8", aspectRatio: "3/4" }}
+      >
+        {/* Badge — top left */}
+        {badge && (
+          <span style={{
+            position: "absolute", top: "10px", left: "10px", zIndex: 2,
+            background: badge.bg, color: "#fff",
+            fontSize: "10px", fontWeight: 700,
+            padding: "3px 8px", letterSpacing: "0.05em", textTransform: "uppercase",
+            borderRadius: "2px",
+          }}>
+            {badge.label}
           </span>
         )}
-        {product.isBestSeller && !product.isNew && (
-          <span className="absolute top-3 left-3 z-10 bg-primary text-primary-foreground text-xs font-bold uppercase tracking-wider px-2 py-1">
-            Best Seller
-          </span>
-        )}
-        
+
+        {/* Wishlist — top right */}
+        <button
+          onClick={handleWishlist}
+          aria-label="Add to wishlist"
+          style={{
+            position: "absolute", top: "10px", right: "10px", zIndex: 2,
+            width: "32px", height: "32px", borderRadius: "50%",
+            background: "rgba(255,255,255,0.92)", border: "1px solid #e8e8e8",
+            display: "flex", alignItems: "center", justifyContent: "center",
+            cursor: "pointer", transition: "border-color 0.15s",
+          }}
+        >
+          <Heart style={{
+            width: "14px", height: "14px",
+            color: inWishlist ? "#e63946" : "#444",
+            fill: inWishlist ? "#e63946" : "none",
+          }} />
+        </button>
+
+        {/* Product image */}
         <img
           src={product.image}
           alt={product.name}
-          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+          style={{
+            width: "100%", height: "100%",
+            objectFit: "contain",
+            padding: "20px",
+            transform: hovered ? "scale(1.04)" : "scale(1)",
+            transition: "transform 0.4s ease",
+          }}
           onError={(e) => {
             const el = e.target as HTMLImageElement;
             el.onerror = null;
             el.src = product.category === "Skincare"
-              ? "/images/type-moisturizer.png"
+              ? "/images/type-serum.png"
+              : product.category === "Perfume"
+              ? "/images/perf-bottle.png"
               : "/images/type-foundation.png";
           }}
         />
 
-        <div className="absolute inset-0 bg-background/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
-
-        <button
-          onClick={handleWishlist}
-          className="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-background/50 backdrop-blur-md border border-border flex items-center justify-center text-foreground hover:text-primary transition-colors"
-        >
-          <Heart className={`w-4 h-4 ${isInWishlist(product.id) ? "fill-primary text-primary" : ""}`} />
-        </button>
-
+        {/* Add to Bag — slides up on hover */}
         <button
           onClick={handleAddToCart}
-          className="absolute bottom-0 left-0 right-0 bg-primary text-primary-foreground py-3 font-semibold uppercase tracking-widest text-sm translate-y-full group-hover:translate-y-0 transition-transform duration-300 flex items-center justify-center gap-2"
+          style={{
+            position: "absolute", bottom: 0, left: 0, right: 0,
+            height: "48px",
+            background: "#1a1a1a", color: "#fff",
+            border: "none", cursor: "pointer",
+            fontSize: "12px", fontWeight: 700,
+            letterSpacing: "0.08em", textTransform: "uppercase",
+            display: "flex", alignItems: "center", justifyContent: "center", gap: "8px",
+            transform: hovered ? "translateY(0)" : "translateY(100%)",
+            transition: "transform 0.22s ease",
+            borderRadius: "0 0 0 0",
+          }}
         >
-          <ShoppingBag className="w-4 h-4" /> Add to Cart
+          <ShoppingBag style={{ width: "14px", height: "14px" }} />
+          Add to Bag
         </button>
       </Link>
 
-      <div className="flex flex-col gap-1">
-        <div className="flex justify-between items-start">
-          <span className="text-xs text-muted-foreground uppercase tracking-widest">{product.brand}</span>
-          <div className="flex items-center gap-1 text-primary">
-            <Star className="w-3 h-3 fill-primary" />
-            <span className="text-xs text-foreground font-medium">{product.rating}</span>
-          </div>
-        </div>
-        <Link href={`/product/${product.id}`} className="font-serif text-lg text-foreground hover:text-primary transition-colors line-clamp-1">
-          {product.name}
+      {/* Product info */}
+      <div style={{ padding: "12px 4px 20px" }}>
+        {/* Brand */}
+        <p style={{
+          fontSize: "11px", fontWeight: 700,
+          color: "#888", letterSpacing: "0.08em",
+          textTransform: "uppercase", margin: "0 0 4px",
+        }}>
+          {product.brand}
+        </p>
+
+        {/* Name */}
+        <Link href={`/product/${product.id}`} style={{ textDecoration: "none" }}>
+          <p style={{
+            fontSize: "14px", color: "#1a1a1a",
+            margin: "0 0 4px", lineHeight: 1.4,
+            display: "-webkit-box", WebkitLineClamp: 2,
+            WebkitBoxOrient: "vertical", overflow: "hidden",
+          }}>
+            {product.name}
+          </p>
         </Link>
-        <span className="text-foreground font-medium">${product.price.toFixed(2)}</span>
+
+        {/* Subcategory descriptor */}
+        {product.subcategory && (
+          <p style={{ fontSize: "12px", color: "#aaa", margin: "0 0 8px" }}>
+            {product.subcategory}
+          </p>
+        )}
+
+        {/* Rating row */}
+        <div style={{ display: "flex", alignItems: "center", gap: "4px", marginBottom: "8px" }}>
+          {[1, 2, 3, 4, 5].map((i) => (
+            <span key={i} style={{
+              fontSize: "11px",
+              color: i <= Math.round(product.rating) ? "#f4a200" : "#ddd",
+            }}>★</span>
+          ))}
+          <span style={{ fontSize: "11px", color: "#aaa", marginLeft: "2px" }}>
+            ({product.reviews?.toLocaleString()})
+          </span>
+        </div>
+
+        {/* Price */}
+        <p style={{ fontSize: "14px", fontWeight: 600, color: "#1a1a1a", margin: 0 }}>
+          ${product.price.toFixed(2)}
+        </p>
       </div>
-    </motion.div>
+    </div>
   );
 }
