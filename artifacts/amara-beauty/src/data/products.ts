@@ -270,10 +270,10 @@ export const products: Product[] = [
     reviews: 41,
     image: "/images/fenty-eaze-drop.png",
     images: [
-      "/images/fenty-eaze-drop.png",
-      "/images/fenty-eaze-drop-angle.png",
+      "/images/fenty-eaze-with-box.png",
+      "/images/fenty-eaze-arms-diverse.png",
       "/images/fenty-eaze-texture.png",
-      "/images/fenty-eaze-swatches.png",
+      "/images/fenty-eaze-drop-angle.png",
     ],
     isNew: true,
     description: "A skin-enhancing, buildable luminizer that gives skin an instant lit-from-within glow. This lightweight liquid formula can be worn alone for a sheer, natural-looking radiance, mixed into your moisturiser as a glowing skin treatment, blended with foundation for an all-over luminous finish, or dabbed onto cheekbones and the bridge of the nose as a highlight. Infused with skin-loving ingredients that prep and condition skin before makeup.",
