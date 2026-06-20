@@ -1,0 +1,63 @@
+Please expand our product database using this official inventory list. Add these authentic items with their correct names, descriptions, and multiple variants (shades and numbers) matching our dark luxury theme:
+
+Fenty Beauty & Skin (Premium Makeup & Lips):
+
+Pro Filt'r Soft Matte Longwear Foundation: Ensure the image is the authentic frosted glass bottle with a light nude cap. Expand the shade options to show a full range of numbers for our demographic: 300, 310, 315, 320, 330, 360, 370, 380, 390, 400, 410, and 420.
+
+Gloss Bomb Heat & Mini Gloss Bomb: Add high-end lip gloss images showing different lip shading options. Add shade variants like: Fenty Glow, Fu$$y, Hot Cheeks, Glass Slipper.
+
+Poutsicle Hydrating Lip Stain & Stunna Lip Paint: Add liquid lipstick variants.
+
+Fenty Face Sprays & Cleansers: Add You Mist Fixer Spray and Total Cleans'R.
+
+Huda Beauty (Setting Powders, Eyeshadows & Mascaras):
+
+Easy Bake Loose Baking & Setting Powder / Baby Bake Mini: Ensure it features options for Banana Bread, Blondie, Cherry Blossom, Cinnamon Bun.
+
+#FAUXFILTER Luminous Matte Liquid Concealer: Add with multiple skin shade circles.
+
+1 Coat Wow! Extra Volume Mascara: Add with a luxury mascara wand image.
+
+Eyeshadow Palettes: Add Icy Nude, Pretty Grunge, and Nude Obsessions.
+
+Sunscreen & Solcream (Trending SPF Skincare):
+
+Supergoop! Glowscreen SPF 30 & Unseen Sunscreen SPF 30/50: Add authentic luxury sunscreen bottles and gels with Hyaluronic Acid + Niacinamide text.
+
+Beauty of Joseon - Relief Sun: Rice + Probiotics SPF50+: Keep this top-selling Korean SPF active with its authentic clear cream texture.
+
+Make sure all grid items load distinct, unique real-world cosmetic imagery and remove any repeating placeholder bugs. Please customize the foundation and concealer color shades specifically for our Somali demographic target audience. Update the product options for Fenty Beauty and Huda Beauty to only show these specific realistic shade numbers and descriptions with accurate rich-melanin hex color circles:
+
+Fenty Beauty Foundation Shades:
+
+Shade 300 / 310 / 315 - (Tan/Medium-Deep with warm undertones)
+
+Shade 330 / 360 - (Deep Tan / Golden undertones)
+
+Shade 370 / 380 - (Rich Rich Deep with warm/neutral undertones)
+
+Shade 390 / 400 - (Rich Espresso Deep)
+
+Shade 410 / 420 - (Very Deep with neutral/cool undertones)
+
+Huda Beauty Easy Bake & Concealer Shades:
+
+Banana Bread / Blondie - (Perfect for brightening undereyes on Somali skin tones)
+
+Cinnamon Bun / Coffee Bean - (Rich setting powder shades for deep skin tones)
+
+Concealer Shades: Focus on shades from 31N (Amaretti) up to 35G (Coffee Bean).
+
+Please generate beautiful, accurate deep-tan to rich-dark brown color circles for these shade buttons so customers can easily choose the perfect match for their skin tone. Now that my credits are refilled, please fully complete the backend product database and the frontend selection grids for ALL foundation products. Every foundation item in the store (including Fenty Beauty Pro Filt'r, Huda Beauty Easy Blur, and NARS) must have its complete set of shade numbers ranging from light, medium, tan, to deep chocolate shades. Generate accurate, clickable hex color circles for every single shade number so the storefront is 100% complete with no missing options. Please perform a comprehensive audit and update across the entire product catalog to make sure EVERY SINGLE product is 100% accurate, realistic, and matches its real-world authentic packaging and options.
+
+Follow these strict requirements for all categories:
+
+Fenty Beauty & Skin: Ensure all foundations display the authentic frosted glass bottle with the signature nude cap. Fully implement all Somali demographic skin shade numbers (300, 310, 315, 320, 330, 360, 370, 380, 390, 400, 410, 420) with realistic deep-tan and rich-melanin color circles. Update lip glosses to use the hexagonal Gloss Bomb packaging with correct shade names (Fenty Glow, Fu$$y, Hot Cheeks).
+
+Huda Beauty: Completely replace any generic black bottles. The Easy Bake Loose Powder must show the authentic frosted square jar with the sleek black cap and 'HUDA BEAUTY' branding. The #FAUXFILTER Concealer and foundations must use the premium rectangular tubes with the signature black-to-clear ombre gradient effect. Include authentic Somali-friendly shades like Banana Bread, Blondie, Cinnamon Bun, and Coffee Bean.
+
+Korean Skincare & SPFs: Ensure COSRX (like Snail Mucin and Aloe Sun Cream), Beauty of Joseon, and Supergoop! (Glowscreen/Unseen) products are entirely separated from makeup. They must exclusively display high-end skincare dropper serums, clear liquids, and sun cream tubes on our luxury black marble setting.
+
+Johnson's & Body Care: Ensure all Johnson's body lotions and water creams display their recognizable, authentic daily skincare tubes and jars instead of foundation bottles.
+
+Fix any remaining image bugs so that every single product in the store perfectly represents its true, authentic brand identity in our premium dark luxury style.

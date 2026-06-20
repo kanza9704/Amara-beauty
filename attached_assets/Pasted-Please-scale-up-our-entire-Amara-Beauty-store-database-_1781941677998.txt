@@ -1,0 +1,33 @@
+Please scale up our entire Amara Beauty store database to support a fully complete catalog of 50 diverse, premium beauty and skincare products. Rebuild the inventory structure logically and accurately with no glitches, following these exact brand specifications:
+
+Fenty Beauty & Skin (Complete Selection):
+
+Fix the Pro Filt'r Soft Matte Longwear Foundation image to show the authentic frosted glass bottle with a light nude cap.
+
+Expand the shade selection buttons to offer a full spectrum of rich-melanin colors tailored for our target demographic, spanning from shade 300 up to shade 480 (specifically including 300, 310, 315, 320, 330, 360, 370, 380, 390, 400, 410, 420).
+
+Add the Gloss Bomb Lip Luminizers in its iconic hexagonal bottles with shade choices like Fenty Glow, Fu$$y, Hot Cheeks, and Glass Slipper.
+
+Include Poutsicle Hydrating Lip Stain, Stunna Lip Paint, Total Cleans'R, and You Mist Setting Spray.
+
+Huda Beauty (Complete Selection):
+
+Replace all generic black bottles with authentic Huda packaging.
+
+The Easy Bake Loose Powder must use the iconic frosted square jar with the sleek black cap and 'HUDA BEAUTY' branding. Include shade options: Banana Bread, Blondie, Cinnamon Bun, and Coffee Bean.
+
+The #FAUXFILTER Concealer and foundations must use the premium rectangular tubes with the signature black-to-clear ombre gradient effect. Offer dynamic shade selection numbers from light-medium to deep.
+
+Korean Skincare & SPFs (Glass Skin Catalog):
+
+Separate all skincare entirely from makeup categories.
+
+Add trending SPFs and serums: Supergoop! (Glowscreen & Unseen Sunscreen), COSRX (Advanced Snail 96 Mucin & Aloe Soothing Sun Cream), and Beauty of Joseon (Relief Sun: Rice + Probiotics).
+
+Ensure these products use high-end skincare dropper bottles, clear liquids, and sun cream tubes on a luxury black marble background.
+
+Johnson's & Body Care:
+
+Add Johnson's Vita-Rich Body Lotion and Fresh Hydration Water Cream, using their real-world commercial skincare tubes and jars instead of foundation bottles.
+
+Please ensure the grid layout dynamically displays all 50 items beautifully, with unique product detail pages, realistic prices in USD, and functioning selection circles for every shade option.
