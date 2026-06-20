@@ -10,19 +10,26 @@ interface ShopProps {
   defaultFilter?: "all" | "best-sellers" | "new-arrivals";
 }
 
-// ── Filter config ────────────────────────────────────────────────────────────
-
 const CATEGORIES = ["Makeup", "Skincare", "Perfume", "Body Care"];
-const MAKEUP_SUBCATS    = ["Foundation", "Concealer", "Powder", "Primer", "Blush", "Bronzer", "Highlighter", "Lipstick", "Lip Gloss", "Lip Liner", "Eyeshadow", "Eyeliner", "Mascara"];
-const SKINCARE_SUBCATS  = ["Cleansers", "Toners", "Serums", "Essences", "Moisturizers", "Sunscreens", "Sheet Masks"];
-const PERFUME_SUBCATS   = ["Fruity", "Floral", "Gourmand"];
-const BODY_SUBCATS      = ["Body Lotion", "Body Milk", "Body SPF"];
+const MAKEUP_SUBCATS   = ["Foundation", "Concealer", "Powder", "Primer", "Blush", "Bronzer", "Highlighter", "Lipstick", "Lip Gloss", "Lip Liner", "Eyeshadow", "Eyeliner", "Mascara"];
+const SKINCARE_SUBCATS = ["Cleansers", "Toners", "Serums", "Essences", "Moisturizers", "Sunscreens", "Sheet Masks"];
+const PERFUME_SUBCATS  = ["Fruity", "Floral", "Gourmand"];
+const BODY_SUBCATS     = ["Body Lotion", "Body Milk", "Body SPF"];
 
 const SUBCATS_BY_CAT: Record<string, string[]> = {
-  Makeup:    MAKEUP_SUBCATS,
-  Skincare:  SKINCARE_SUBCATS,
-  Perfume:   PERFUME_SUBCATS,
+  Makeup: MAKEUP_SUBCATS,
+  Skincare: SKINCARE_SUBCATS,
+  Perfume: PERFUME_SUBCATS,
   "Body Care": BODY_SUBCATS,
+};
+
+const CATEGORY_COPY: Record<string, string> = {
+  Makeup: "Discover bestselling complexion, lip, eye and glow essentials from the world's most-loved beauty brands.",
+  Skincare: "Explore our curated selection of Korean and global skincare — cleansers, serums, moisturizers and more, chosen for East African skin.",
+  Perfume: "Find your signature scent from iconic fragrance houses. From fresh florals to warm gourmands, delivered across East Africa.",
+  "Body Care": "Nourish from head to toe with body lotions, milks and SPF from the brands you trust most.",
+  "Best Sellers": "The products your community can't stop talking about. Cult favourites, proven performers, and top-rated bestsellers.",
+  "New Arrivals": "Fresh drops from your favourite brands — be the first to discover the newest launches before everyone else.",
 };
 
 const SORT_OPTIONS = [
@@ -34,96 +41,93 @@ const SORT_OPTIONS = [
   { value: "top-rated",    label: "Highest Rated" },
 ];
 
-const DEFAULT_OPEN = new Set(["category", "price", "brand"]);
+const DEFAULT_OPEN = new Set(["category", "price", "brand", "subcategory"]);
 
-// ── Accordion section ────────────────────────────────────────────────────────
+// ── Accordion section ──────────────────────────────────────────────────────
 
 function FilterSection({
-  id, label, open, onToggle, children,
+  label, open, onToggle, children,
 }: {
-  id: string; label: string; open: boolean; onToggle: () => void; children: React.ReactNode;
+  label: string; open: boolean; onToggle: () => void; children: React.ReactNode;
 }) {
   return (
-    <div style={{ borderBottom: "1px solid #f0f0f0" }}>
+    <div style={{ borderBottom: "1px solid #e5e5e5" }}>
       <button
         onClick={onToggle}
         style={{
-          width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between",
-          padding: "14px 0", background: "none", border: "none", cursor: "pointer",
+          width: "100%", height: "56px",
+          display: "flex", alignItems: "center", justifyContent: "space-between",
+          padding: "0", background: "none", border: "none", cursor: "pointer",
         }}
       >
-        <span style={{ fontSize: "13px", fontWeight: 600, color: "#1a1a1a", letterSpacing: "0.02em" }}>{label}</span>
+        <span style={{ fontSize: "15px", fontWeight: 700, color: "#1a1a1a" }}>{label}</span>
         <ChevronDown style={{
-          width: "14px", height: "14px", color: "#888",
+          width: "15px", height: "15px", color: "#666",
           transform: open ? "rotate(180deg)" : "none",
           transition: "transform 0.2s",
           flexShrink: 0,
         }} />
       </button>
       {open && (
-        <div style={{ paddingBottom: "16px" }}>{children}</div>
+        <div style={{ paddingBottom: "20px" }}>{children}</div>
       )}
     </div>
   );
 }
 
-// ── Checkbox / Radio helpers ─────────────────────────────────────────────────
+// ── Input helpers ──────────────────────────────────────────────────────────
 
-function CheckItem({
-  label, checked, onChange,
-}: { label: string; checked: boolean; onChange: () => void }) {
+function CheckItem({ label, checked, onChange }: { label: string; checked: boolean; onChange: () => void }) {
   return (
-    <label style={{ display: "flex", alignItems: "center", gap: "10px", cursor: "pointer", padding: "5px 0" }}>
+    <label style={{ display: "flex", alignItems: "center", gap: "10px", cursor: "pointer", padding: "6px 0" }}>
       <span style={{
-        width: "16px", height: "16px", border: `1px solid ${checked ? "#1a1a1a" : "#ccc"}`,
-        background: checked ? "#1a1a1a" : "#fff",
+        width: "17px", height: "17px",
+        border: `1.5px solid ${checked ? "#000" : "#ccc"}`,
+        background: checked ? "#000" : "#fff",
         borderRadius: "2px", display: "flex", alignItems: "center", justifyContent: "center",
         flexShrink: 0, transition: "all 0.1s",
       }}>
-        {checked && <span style={{ width: "8px", height: "8px", background: "#fff", borderRadius: "1px" }} />}
+        {checked && <span style={{ width: "9px", height: "9px", background: "#fff", borderRadius: "1px" }} />}
       </span>
-      <span style={{ fontSize: "13px", color: "#333", lineHeight: 1.4 }}>{label}</span>
+      <span style={{ fontSize: "14px", color: "#333", lineHeight: 1.4 }}>{label}</span>
     </label>
   );
 }
 
-function RadioItem({
-  label, checked, onChange,
-}: { label: string; checked: boolean; onChange: () => void }) {
+function RadioItem({ label, checked, onChange }: { label: string; checked: boolean; onChange: () => void }) {
   return (
-    <label style={{ display: "flex", alignItems: "center", gap: "10px", cursor: "pointer", padding: "5px 0" }}>
+    <label style={{ display: "flex", alignItems: "center", gap: "10px", cursor: "pointer", padding: "6px 0" }} onClick={onChange}>
       <span style={{
-        width: "16px", height: "16px", border: `1px solid ${checked ? "#1a1a1a" : "#ccc"}`,
+        width: "17px", height: "17px",
+        border: `1.5px solid ${checked ? "#000" : "#ccc"}`,
         borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center",
         flexShrink: 0, transition: "border-color 0.1s",
       }}>
-        {checked && <span style={{ width: "8px", height: "8px", background: "#1a1a1a", borderRadius: "50%" }} />}
+        {checked && <span style={{ width: "9px", height: "9px", background: "#000", borderRadius: "50%" }} />}
       </span>
-      <span style={{ fontSize: "13px", color: "#333" }}>{label}</span>
+      <span style={{ fontSize: "14px", color: "#333" }}>{label}</span>
     </label>
   );
 }
 
-// ── Main component ────────────────────────────────────────────────────────────
+// ── Main component ─────────────────────────────────────────────────────────
 
 export default function Shop({ defaultFilter = "all" }: ShopProps) {
-  const searchString  = useSearch();
-  const searchParams  = useMemo(() => new URLSearchParams(searchString), [searchString]);
+  const searchString = useSearch();
+  const searchParams = useMemo(() => new URLSearchParams(searchString), [searchString]);
 
-  // Filters
-  const [category,    setCategory]    = useState<string>(searchParams.get("category") || "all");
-  const [subcategory, setSubcategory] = useState<string>(searchParams.get("subcategory") || "all");
+  const [category,       setCategory]       = useState<string>(searchParams.get("category") || "all");
+  const [subcategory,    setSubcategory]    = useState<string>(searchParams.get("subcategory") || "all");
   const [selectedBrands, setSelectedBrands] = useState<Set<string>>(() => {
     const b = searchParams.get("brand");
     return b ? new Set([b]) : new Set();
   });
-  const [priceRange,  setPriceRange]  = useState<[number, number]>([0, 200]);
-  const [sort,        setSort]        = useState("recommended");
+  const [priceRange,   setPriceRange]   = useState<[number, number]>([0, 200]);
+  const [sort,         setSort]         = useState("recommended");
   const [openSections, setOpenSections] = useState<Set<string>>(DEFAULT_OPEN);
   const [sidebarOpen,  setSidebarOpen]  = useState(true);
   const [mobileSidebar, setMobileSidebar] = useState(false);
 
-  // Sync URL params
   useEffect(() => {
     const cat = searchParams.get("category") || "all";
     const sub = searchParams.get("subcategory") || "all";
@@ -136,7 +140,7 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
   const brands = getBrands();
 
   const toggleSection = useCallback((id: string) => {
-    setOpenSections((prev) => {
+    setOpenSections(prev => {
       const next = new Set(prev);
       next.has(id) ? next.delete(id) : next.add(id);
       return next;
@@ -144,7 +148,7 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
   }, []);
 
   const toggleBrand = useCallback((b: string) => {
-    setSelectedBrands((prev) => {
+    setSelectedBrands(prev => {
       const next = new Set(prev);
       next.has(b) ? next.delete(b) : next.add(b);
       return next;
@@ -159,17 +163,16 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
   }, []);
 
   const activeFilterCount = useMemo(() => {
-    let count = 0;
-    if (category !== "all") count++;
-    if (subcategory !== "all") count++;
-    count += selectedBrands.size;
-    if (priceRange[0] > 0 || priceRange[1] < 200) count++;
-    return count;
+    let n = 0;
+    if (category !== "all") n++;
+    if (subcategory !== "all") n++;
+    n += selectedBrands.size;
+    if (priceRange[0] > 0 || priceRange[1] < 200) n++;
+    return n;
   }, [category, subcategory, selectedBrands, priceRange]);
 
   const filteredProducts = useMemo(() => {
     let list = [...products];
-
     if (defaultFilter === "best-sellers") list = list.filter(p => p.isBestSeller);
     else if (defaultFilter === "new-arrivals") list = list.filter(p => p.isNew);
 
@@ -194,104 +197,101 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
   const pageTitle =
     defaultFilter === "best-sellers" ? "Best Sellers"
     : defaultFilter === "new-arrivals" ? "New Arrivals"
+    : subcategory !== "all" ? subcategory
     : category !== "all" ? category
     : "All Products";
 
+  const editorialCopy =
+    defaultFilter === "best-sellers" ? CATEGORY_COPY["Best Sellers"]
+    : defaultFilter === "new-arrivals" ? CATEGORY_COPY["New Arrivals"]
+    : category !== "all" ? CATEGORY_COPY[category]
+    : undefined;
+
   const subcatsForCat = category !== "all" ? (SUBCATS_BY_CAT[category] || []) : [];
 
-  // ── Sidebar panel ────────────────────────────────────────────────────────
+  // ── Sidebar content ─────────────────────────────────────────────────────
 
   const SidebarContent = () => (
-    <div style={{ padding: "0" }}>
-      {/* Clear all */}
+    <div>
       {activeFilterCount > 0 && (
         <button
           onClick={clearAll}
           style={{
             width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between",
-            background: "#f8f8f8", border: "1px solid #e8e8e8",
-            padding: "10px 14px", marginBottom: "16px", cursor: "pointer",
+            background: "#f5f5f5", border: "1px solid #e5e5e5",
+            padding: "10px 14px", marginBottom: "8px", cursor: "pointer",
             fontSize: "12px", fontWeight: 600, color: "#1a1a1a", letterSpacing: "0.04em",
           }}
         >
-          <span>Clear all filters ({activeFilterCount})</span>
+          <span>Clear all ({activeFilterCount})</span>
           <X style={{ width: "13px", height: "13px" }} />
         </button>
       )}
 
       {/* Category */}
       {defaultFilter === "all" && (
-        <FilterSection id="category" label="Category" open={openSections.has("category")} onToggle={() => toggleSection("category")}>
+        <FilterSection label="Category" open={openSections.has("category")} onToggle={() => toggleSection("category")}>
           <RadioItem label="All" checked={category === "all"} onChange={() => { setCategory("all"); setSubcategory("all"); }} />
-          {CATEGORIES.map((cat) => (
-            <RadioItem
-              key={cat} label={cat}
-              checked={category === cat}
-              onChange={() => { setCategory(cat); setSubcategory("all"); }}
-            />
+          {CATEGORIES.map(cat => (
+            <RadioItem key={cat} label={cat} checked={category === cat} onChange={() => { setCategory(cat); setSubcategory("all"); }} />
           ))}
         </FilterSection>
       )}
 
-      {/* Subcategory — only shown when a category is selected */}
+      {/* Subcategory — dynamic when category selected */}
       {subcatsForCat.length > 0 && (
-        <FilterSection id="subcategory" label={category} open={openSections.has("subcategory") ?? true} onToggle={() => toggleSection("subcategory")}>
+        <FilterSection label={category} open={openSections.has("subcategory")} onToggle={() => toggleSection("subcategory")}>
           <RadioItem label={`All ${category}`} checked={subcategory === "all"} onChange={() => setSubcategory("all")} />
-          {subcatsForCat.map((sub) => (
+          {subcatsForCat.map(sub => (
             <RadioItem key={sub} label={sub} checked={subcategory === sub} onChange={() => setSubcategory(sub)} />
           ))}
         </FilterSection>
       )}
 
       {/* Price */}
-      <FilterSection id="price" label="Price" open={openSections.has("price")} onToggle={() => toggleSection("price")}>
+      <FilterSection label="Price" open={openSections.has("price")} onToggle={() => toggleSection("price")}>
         <div style={{ paddingTop: "8px" }}>
-          <Slider
-            value={priceRange}
-            max={200}
-            step={5}
-            onValueChange={(v) => setPriceRange(v as [number, number])}
-          />
-          <div style={{ display: "flex", justifyContent: "space-between", marginTop: "12px" }}>
-            <span style={{ fontSize: "13px", color: "#555" }}>${priceRange[0]}</span>
-            <span style={{ fontSize: "13px", color: "#555" }}>${priceRange[1]}</span>
+          <Slider value={priceRange} max={200} step={5} onValueChange={v => setPriceRange(v as [number, number])} />
+          <div style={{ display: "flex", justifyContent: "space-between", marginTop: "14px" }}>
+            <span style={{ fontSize: "14px", color: "#444" }}>${priceRange[0]}</span>
+            <span style={{ fontSize: "14px", color: "#444" }}>${priceRange[1]}</span>
           </div>
         </div>
       </FilterSection>
 
       {/* Brand */}
-      <FilterSection id="brand" label="Brand" open={openSections.has("brand")} onToggle={() => toggleSection("brand")}>
-        <div style={{ maxHeight: "220px", overflowY: "auto", paddingRight: "4px" }}>
-          {brands.map((b) => (
+      <FilterSection label="Brand" open={openSections.has("brand")} onToggle={() => toggleSection("brand")}>
+        <div style={{ maxHeight: "240px", overflowY: "auto", paddingRight: "4px" }}>
+          {brands.map(b => (
             <CheckItem key={b} label={b} checked={selectedBrands.has(b)} onChange={() => toggleBrand(b)} />
           ))}
         </div>
       </FilterSection>
 
-      {/* Finish — placeholder */}
-      <FilterSection id="finish" label="Finish" open={openSections.has("finish")} onToggle={() => toggleSection("finish")}>
-        {["Matte", "Satin", "Glossy", "Dewy", "Natural", "Luminous"].map((f) => (
+      {/* Finish */}
+      <FilterSection label="Finish" open={openSections.has("finish")} onToggle={() => toggleSection("finish")}>
+        {["Matte", "Satin", "Glossy", "Dewy", "Natural", "Luminous"].map(f => (
           <CheckItem key={f} label={f} checked={false} onChange={() => {}} />
         ))}
       </FilterSection>
 
-      {/* Formula — placeholder */}
-      <FilterSection id="formula" label="Formula" open={openSections.has("formula")} onToggle={() => toggleSection("formula")}>
-        {["Liquid", "Powder", "Cream", "Stick", "Gel", "Serum"].map((f) => (
+      {/* Formula */}
+      <FilterSection label="Formula" open={openSections.has("formula")} onToggle={() => toggleSection("formula")}>
+        {["Liquid", "Powder", "Cream", "Stick", "Gel", "Serum"].map(f => (
           <CheckItem key={f} label={f} checked={false} onChange={() => {}} />
         ))}
       </FilterSection>
 
-      {/* Benefits — placeholder */}
-      <FilterSection id="benefits" label="Benefits" open={openSections.has("benefits")} onToggle={() => toggleSection("benefits")}>
-        {["Hydrating", "Long-lasting", "SPF Protection", "Buildable", "Vegan", "Cruelty-free"].map((b) => (
+      {/* Benefits */}
+      <FilterSection label="Benefits" open={openSections.has("benefits")} onToggle={() => toggleSection("benefits")}>
+        {["Hydrating", "Long-lasting", "SPF Protection", "Buildable", "Vegan", "Cruelty-free"].map(b => (
           <CheckItem key={b} label={b} checked={false} onChange={() => {}} />
         ))}
       </FilterSection>
 
-      {/* Size — placeholder */}
-      <FilterSection id="size" label="Size" open={openSections.has("size")} onToggle={() => toggleSection("size")}>
-        {["Mini", "Travel", "Standard", "Full-size", "Jumbo"].map((s) => (
+      {/* Size */}
+      <FilterSection label="Size" open={openSections.has("size")} onToggle={() => toggleSection("size")}>
+        {["Mini", "Travel", "Standard", "Full-size", "Jumbo"].map(s => (
           <CheckItem key={s} label={s} checked={false} onChange={() => {}} />
         ))}
       </FilterSection>
@@ -302,14 +302,13 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
     <div style={{ background: "#fff", minHeight: "100vh" }}>
 
       {/* Page header */}
-      <div style={{ borderBottom: "1px solid #f0f0f0", padding: "32px 32px 24px" }}>
-        {/* Breadcrumb */}
+      <div style={{ borderBottom: "1px solid #e5e5e5", padding: "28px 32px 24px" }}>
         <div style={{ display: "flex", alignItems: "center", gap: "6px", marginBottom: "10px" }}>
           <Link href="/" style={{ fontSize: "12px", color: "#888", textDecoration: "none" }}>Home</Link>
           <span style={{ fontSize: "12px", color: "#ccc" }}>/</span>
           {category !== "all" && (
             <>
-              <span style={{ fontSize: "12px", color: "#888" }}>{category}</span>
+              <span style={{ fontSize: "12px", color: subcategory !== "all" ? "#888" : "#1a1a1a" }}>{category}</span>
               {subcategory !== "all" && (
                 <>
                   <span style={{ fontSize: "12px", color: "#ccc" }}>/</span>
@@ -320,115 +319,123 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
           )}
           {category === "all" && <span style={{ fontSize: "12px", color: "#1a1a1a" }}>{pageTitle}</span>}
         </div>
-        <h1 style={{ fontSize: "clamp(24px,4vw,36px)", fontWeight: 300, fontFamily: "Georgia, serif", color: "#1a1a1a", margin: 0 }}>
-          {subcategory !== "all" ? subcategory : pageTitle}
+        <h1 style={{ fontSize: "clamp(26px, 4vw, 40px)", fontWeight: 300, fontFamily: "Georgia, serif", color: "#1a1a1a", margin: "0 0 12px" }}>
+          {pageTitle}
         </h1>
+        {editorialCopy && (
+          <p style={{ fontSize: "14px", color: "#666", maxWidth: "640px", lineHeight: 1.6, margin: 0 }}>
+            {editorialCopy}
+          </p>
+        )}
       </div>
 
       {/* Layout */}
       <div style={{ display: "flex", alignItems: "flex-start" }}>
 
-        {/* ── Sidebar (desktop) ──────────────────────────────── */}
+        {/* Sidebar (desktop) */}
         <aside
           style={{
-            width: sidebarOpen ? "260px" : "0",
-            minWidth: sidebarOpen ? "260px" : "0",
+            width: sidebarOpen ? "272px" : "0",
+            minWidth: sidebarOpen ? "272px" : "0",
             overflow: "hidden",
-            borderRight: "1px solid #f0f0f0",
+            borderRight: "1px solid #e5e5e5",
             transition: "min-width 0.25s ease, width 0.25s ease",
             flexShrink: 0,
             alignSelf: "stretch",
           }}
           className="hidden md:block"
         >
-          <div style={{ padding: "24px 24px", width: "260px" }}>
+          <div style={{ padding: "0 24px", width: "272px" }}>
             <SidebarContent />
           </div>
         </aside>
 
-        {/* ── Right content ────────────────────────────────────── */}
-        <main style={{ flex: 1, padding: "0 28px 60px", minWidth: 0 }}>
+        {/* Right content */}
+        <main style={{ flex: 1, padding: "0 32px 80px", minWidth: 0 }}>
 
           {/* Top bar */}
           <div style={{
             display: "flex", alignItems: "center", justifyContent: "space-between",
-            padding: "20px 0 20px", borderBottom: "1px solid #f0f0f0", gap: "12px",
+            padding: "20px 0", borderBottom: "1px solid #e5e5e5", gap: "12px",
             flexWrap: "wrap",
           }}>
-            <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "20px" }}>
               {/* Hide/Show Filters — desktop */}
               <button
                 onClick={() => setSidebarOpen(!sidebarOpen)}
                 style={{
-                  display: "flex", alignItems: "center", gap: "6px",
-                  background: "none", border: "1px solid #e8e8e8",
-                  padding: "8px 14px", cursor: "pointer",
-                  fontSize: "12px", fontWeight: 600, color: "#1a1a1a",
-                  letterSpacing: "0.04em", textTransform: "uppercase",
-                  transition: "border-color 0.15s",
+                  display: "flex", alignItems: "center", gap: "7px",
+                  background: "none", border: "1px solid #d9d9d9",
+                  padding: "0 16px", height: "44px", cursor: "pointer",
+                  fontSize: "13px", fontWeight: 600, color: "#1a1a1a",
+                  letterSpacing: "0.02em",
                 }}
                 className="hidden md:flex"
               >
                 <SlidersHorizontal style={{ width: "14px", height: "14px" }} />
                 {sidebarOpen ? "Hide Filters" : "Show Filters"}
                 {activeFilterCount > 0 && !sidebarOpen && (
-                  <span style={{ background: "#1a1a1a", color: "#fff", fontSize: "10px", fontWeight: 700, width: "16px", height: "16px", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  <span style={{
+                    background: "#000", color: "#fff", fontSize: "10px", fontWeight: 700,
+                    width: "18px", height: "18px", borderRadius: "50%",
+                    display: "flex", alignItems: "center", justifyContent: "center",
+                  }}>
                     {activeFilterCount}
                   </span>
                 )}
               </button>
 
-              {/* Mobile filter button */}
-              <button
-                onClick={() => setMobileSidebar(true)}
-                style={{
-                  display: "flex", alignItems: "center", gap: "6px",
-                  background: "none", border: "1px solid #e8e8e8",
-                  padding: "8px 14px", cursor: "pointer",
-                  fontSize: "12px", fontWeight: 600, color: "#1a1a1a",
-                  letterSpacing: "0.04em", textTransform: "uppercase",
-                }}
-                className="flex md:hidden"
-              >
-                <SlidersHorizontal style={{ width: "14px", height: "14px" }} />
-                Filters {activeFilterCount > 0 && `(${activeFilterCount})`}
-              </button>
-
-              <span style={{ fontSize: "13px", color: "#888" }}>
-                {filteredProducts.length} Products
+              {/* Product count — large per spec */}
+              <span style={{ fontSize: "28px", fontWeight: 700, color: "#1a1a1a", lineHeight: 1 }}>
+                {filteredProducts.length}
+                <span style={{ fontSize: "14px", fontWeight: 400, color: "#888", marginLeft: "8px" }}>
+                  Products
+                </span>
               </span>
             </div>
 
-            {/* Sort */}
-            <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-              <span style={{ fontSize: "12px", color: "#888", textTransform: "uppercase", letterSpacing: "0.04em" }}>Sort by:</span>
+            {/* Sort dropdown */}
+            <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+              <span style={{ fontSize: "13px", color: "#888" }}>Sort by:</span>
               <div style={{ position: "relative" }}>
                 <select
                   value={sort}
-                  onChange={(e) => setSort(e.target.value)}
+                  onChange={e => setSort(e.target.value)}
                   style={{
-                    appearance: "none", border: "1px solid #e8e8e8",
-                    background: "#fff", padding: "8px 32px 8px 12px",
-                    fontSize: "13px", color: "#1a1a1a", cursor: "pointer",
-                    outline: "none", fontWeight: 500,
+                    appearance: "none",
+                    border: "1px solid #d9d9d9",
+                    background: "#fff",
+                    height: "44px",
+                    padding: "0 36px 0 14px",
+                    fontSize: "14px", color: "#1a1a1a",
+                    cursor: "pointer", outline: "none", fontWeight: 500,
+                    boxShadow: "none",
                   }}
                 >
                   {SORT_OPTIONS.map(o => (
                     <option key={o.value} value={o.value}>{o.label}</option>
                   ))}
                 </select>
-                <ChevronDown style={{ position: "absolute", right: "10px", top: "50%", transform: "translateY(-50%)", width: "12px", height: "12px", color: "#888", pointerEvents: "none" }} />
+                <ChevronDown style={{
+                  position: "absolute", right: "12px", top: "50%",
+                  transform: "translateY(-50%)", width: "13px", height: "13px",
+                  color: "#666", pointerEvents: "none",
+                }} />
               </div>
             </div>
           </div>
 
           {/* Active filter chips */}
           {activeFilterCount > 0 && (
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", padding: "12px 0 0" }}>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", padding: "14px 0 0" }}>
               {category !== "all" && (
                 <button
                   onClick={() => { setCategory("all"); setSubcategory("all"); }}
-                  style={{ display: "flex", alignItems: "center", gap: "4px", padding: "4px 10px", border: "1px solid #1a1a1a", background: "#fff", fontSize: "12px", color: "#1a1a1a", cursor: "pointer", borderRadius: "2px" }}
+                  style={{
+                    display: "flex", alignItems: "center", gap: "5px",
+                    padding: "5px 12px", border: "1px solid #1a1a1a", background: "#fff",
+                    fontSize: "13px", color: "#1a1a1a", cursor: "pointer", borderRadius: "2px",
+                  }}
                 >
                   {subcategory !== "all" ? subcategory : category} <X style={{ width: "11px", height: "11px" }} />
                 </button>
@@ -437,7 +444,11 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
                 <button
                   key={b}
                   onClick={() => toggleBrand(b)}
-                  style={{ display: "flex", alignItems: "center", gap: "4px", padding: "4px 10px", border: "1px solid #1a1a1a", background: "#fff", fontSize: "12px", color: "#1a1a1a", cursor: "pointer", borderRadius: "2px" }}
+                  style={{
+                    display: "flex", alignItems: "center", gap: "5px",
+                    padding: "5px 12px", border: "1px solid #1a1a1a", background: "#fff",
+                    fontSize: "13px", color: "#1a1a1a", cursor: "pointer", borderRadius: "2px",
+                  }}
                 >
                   {b} <X style={{ width: "11px", height: "11px" }} />
                 </button>
@@ -445,7 +456,11 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
               {(priceRange[0] > 0 || priceRange[1] < 200) && (
                 <button
                   onClick={() => setPriceRange([0, 200])}
-                  style={{ display: "flex", alignItems: "center", gap: "4px", padding: "4px 10px", border: "1px solid #1a1a1a", background: "#fff", fontSize: "12px", color: "#1a1a1a", cursor: "pointer", borderRadius: "2px" }}
+                  style={{
+                    display: "flex", alignItems: "center", gap: "5px",
+                    padding: "5px 12px", border: "1px solid #1a1a1a", background: "#fff",
+                    fontSize: "13px", color: "#1a1a1a", cursor: "pointer", borderRadius: "2px",
+                  }}
                 >
                   ${priceRange[0]}–${priceRange[1]} <X style={{ width: "11px", height: "11px" }} />
                 </button>
@@ -455,20 +470,30 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
 
           {/* Product grid */}
           {filteredProducts.length === 0 ? (
-            <div style={{ textAlign: "center", padding: "80px 24px", borderTop: "1px solid #f0f0f0", marginTop: "24px" }}>
-              <p style={{ fontSize: "18px", color: "#888", fontFamily: "Georgia, serif", marginBottom: "20px" }}>
-                No products match your filters.
+            <div style={{ textAlign: "center", padding: "100px 24px" }}>
+              <p style={{ fontSize: "20px", color: "#888", fontFamily: "Georgia, serif", marginBottom: "8px" }}>
+                No products found
+              </p>
+              <p style={{ fontSize: "14px", color: "#aaa", marginBottom: "24px" }}>
+                Try adjusting or clearing your filters.
               </p>
               <button
                 onClick={clearAll}
-                style={{ padding: "12px 28px", background: "#1a1a1a", color: "#fff", border: "none", cursor: "pointer", fontSize: "12px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase" }}
+                style={{
+                  padding: "14px 32px", background: "#000", color: "#fff",
+                  border: "none", cursor: "pointer",
+                  fontSize: "13px", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase",
+                }}
               >
-                Clear All Filters
+                Clear Filters
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4" style={{ gap: "24px 16px", paddingTop: "24px" }}>
-              {filteredProducts.map((product) => (
+            <div
+              className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4"
+              style={{ columnGap: "40px", rowGap: "48px", paddingTop: "32px" }}
+            >
+              {filteredProducts.map(product => (
                 <ProductCard key={product.id} product={product} />
               ))}
             </div>
@@ -476,26 +501,58 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
         </main>
       </div>
 
-      {/* ── Mobile sidebar drawer ─────────────────────────────── */}
+      {/* Mobile sticky filter button */}
+      <div
+        className="flex md:hidden"
+        style={{
+          position: "fixed", bottom: "24px", left: "50%",
+          transform: "translateX(-50%)", zIndex: 100,
+        }}
+      >
+        <button
+          onClick={() => setMobileSidebar(true)}
+          style={{
+            display: "flex", alignItems: "center", gap: "8px",
+            background: "#000", color: "#fff",
+            border: "none", borderRadius: "24px",
+            padding: "14px 28px", cursor: "pointer",
+            fontSize: "14px", fontWeight: 700, letterSpacing: "0.04em",
+            boxShadow: "0 4px 20px rgba(0,0,0,0.28)",
+          }}
+        >
+          <SlidersHorizontal style={{ width: "16px", height: "16px" }} />
+          Filters {activeFilterCount > 0 && `(${activeFilterCount})`}
+        </button>
+      </div>
+
+      {/* Mobile sidebar drawer */}
       {mobileSidebar && (
         <div
-          style={{ position: "fixed", inset: 0, zIndex: 200, background: "rgba(0,0,0,0.4)" }}
+          style={{ position: "fixed", inset: 0, zIndex: 200, background: "rgba(0,0,0,0.45)" }}
           onClick={() => setMobileSidebar(false)}
         >
           <div
-            style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: "min(340px,90vw)", background: "#fff", overflowY: "auto", padding: "24px" }}
-            onClick={(e) => e.stopPropagation()}
+            style={{
+              position: "absolute", left: 0, top: 0, bottom: 0,
+              width: "min(340px, 90vw)", background: "#fff",
+              overflowY: "auto", padding: "24px",
+            }}
+            onClick={e => e.stopPropagation()}
           >
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "20px" }}>
-              <span style={{ fontSize: "15px", fontWeight: 700, color: "#1a1a1a" }}>Filters</span>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "16px" }}>
+              <span style={{ fontSize: "17px", fontWeight: 700, color: "#1a1a1a" }}>Filters</span>
               <button onClick={() => setMobileSidebar(false)} style={{ background: "none", border: "none", cursor: "pointer", padding: "4px" }}>
-                <X style={{ width: "20px", height: "20px", color: "#1a1a1a" }} />
+                <X style={{ width: "22px", height: "22px", color: "#1a1a1a" }} />
               </button>
             </div>
             <SidebarContent />
             <button
               onClick={() => setMobileSidebar(false)}
-              style={{ width: "100%", marginTop: "20px", padding: "14px", background: "#1a1a1a", color: "#fff", border: "none", cursor: "pointer", fontSize: "13px", fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase" }}
+              style={{
+                width: "100%", marginTop: "24px", height: "52px",
+                background: "#000", color: "#fff", border: "none", cursor: "pointer",
+                fontSize: "14px", fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase",
+              }}
             >
               View {filteredProducts.length} Products
             </button>

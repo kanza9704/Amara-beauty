@@ -1,0 +1,212 @@
+PHASE 3.5 — FINAL SEPHORA SWEDEN POLISH
+
+CURRENT STATUS
+Category Pages: 90–95% Match
+
+TARGET
+Category Pages: 98–100% Match
+
+---
+
+PRODUCT CARD REFINEMENTS
+
+Image Area
+
+Current:
+
+* Product image on light background
+
+Upgrade:
+
+* Increase white space around product images
+* Reduce image size by 10–15%
+* More breathing room like Sephora
+
+Card Padding
+
+Use:
+
+padding-top: 16px
+padding-left: 12px
+padding-right: 12px
+padding-bottom: 16px
+
+---
+
+BRAND TYPOGRAPHY
+
+Current:
+UPPERCASE gray
+
+Match Sephora:
+
+font-size: 12px
+font-weight: 700
+letter-spacing: .03em
+color: #000
+
+Example:
+
+HUDA BEAUTY
+
+---
+
+PRODUCT TITLE
+
+font-size: 14px
+font-weight: 600
+line-height: 1.35
+
+Maximum:
+2 lines
+
+---
+
+PRICE
+
+font-size: 16px
+font-weight: 700
+color: #000
+
+Make price visually stronger.
+
+---
+
+BADGES
+
+Current:
+NEW
+BESTSELLER
+HOT ON SOCIAL
+
+Adjust:
+
+background: #000
+color: #fff
+font-size: 11px
+font-weight: 700
+padding: 5px 8px
+
+Border radius:
+2px
+
+---
+
+FILTER SIDEBAR
+
+Match Sephora spacing exactly:
+
+Accordion Header:
+
+height: 56px
+border-bottom: 1px solid #e5e5e5
+
+Text:
+
+font-size: 15px
+font-weight: 700
+
+---
+
+PRODUCT COUNT
+
+Current:
+35 Products
+
+Match:
+
+387 Produkter
+
+Style:
+
+font-size: 32px
+font-weight: 700
+
+Large and prominent.
+
+---
+
+SORT DROPDOWN
+
+Sephora Style:
+
+border: 1px solid #d9d9d9
+height: 44px
+background: white
+
+No shadows.
+
+---
+
+GRID SPACING
+
+Desktop:
+
+grid-gap: 40px
+
+Row gap:
+48px
+
+This creates the airy Sephora look.
+
+---
+
+CATEGORY LANDING BANNERS
+
+Add above grid:
+
+MAKEUP
+
+Short editorial copy.
+
+Example:
+
+Discover bestselling complexion, lip, eye and glow essentials from the world's most-loved beauty brands.
+
+This mirrors Sephora category pages.
+
+---
+
+EMPTY FILTER STATES
+
+If no products match:
+
+Show:
+
+"No products found"
+
+Button:
+
+"Clear Filters"
+
+Centered.
+
+---
+
+MOBILE POLISH
+
+Sticky filter button
+
+Example:
+
+[ Filters (12) ]
+
+Fixed bottom position.
+
+Common Sephora behavior.
+
+---
+
+FINAL RESULT
+
+Homepage:
+95%
+
+PDP:
+95–100%
+
+Category Pages:
+98–100%
+
+Overall Store:
+Comparable to a modern Sephora-inspired beauty retailer with consistent navigation, PDPs, filtering, and merchandising.

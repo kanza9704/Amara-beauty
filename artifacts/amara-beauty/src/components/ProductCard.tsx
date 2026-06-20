@@ -11,9 +11,9 @@ interface ProductCardProps {
 }
 
 function getBadge(product: Product): { label: string; bg: string } | null {
-  if (product.isNew && product.isBestSeller) return { label: "Hot on Social", bg: "#e63946" };
-  if (product.isNew) return { label: "New", bg: "#1a1a1a" };
-  if (product.isBestSeller) return { label: "Bestseller", bg: "#1a1a1a" };
+  if (product.isNew && product.isBestSeller) return { label: "Hot on Social", bg: "#000" };
+  if (product.isNew) return { label: "New", bg: "#000" };
+  if (product.isBestSeller) return { label: "Bestseller", bg: "#000" };
   return null;
 }
 
@@ -51,15 +51,18 @@ export default function ProductCard({ product }: ProductCardProps) {
       {/* Image area */}
       <Link
         href={`/product/${product.id}`}
-        style={{ display: "block", position: "relative", overflow: "hidden", background: "#f8f8f8", aspectRatio: "3/4" }}
+        style={{
+          display: "block", position: "relative", overflow: "hidden",
+          background: "#f5f5f5", aspectRatio: "3/4",
+        }}
       >
         {/* Badge — top left */}
         {badge && (
           <span style={{
-            position: "absolute", top: "10px", left: "10px", zIndex: 2,
+            position: "absolute", top: "12px", left: "12px", zIndex: 2,
             background: badge.bg, color: "#fff",
-            fontSize: "10px", fontWeight: 700,
-            padding: "3px 8px", letterSpacing: "0.05em", textTransform: "uppercase",
+            fontSize: "11px", fontWeight: 700,
+            padding: "5px 8px", letterSpacing: "0.04em", textTransform: "uppercase",
             borderRadius: "2px",
           }}>
             {badge.label}
@@ -72,29 +75,29 @@ export default function ProductCard({ product }: ProductCardProps) {
           aria-label="Add to wishlist"
           style={{
             position: "absolute", top: "10px", right: "10px", zIndex: 2,
-            width: "32px", height: "32px", borderRadius: "50%",
-            background: "rgba(255,255,255,0.92)", border: "1px solid #e8e8e8",
+            width: "34px", height: "34px", borderRadius: "50%",
+            background: "rgba(255,255,255,0.95)", border: "1px solid #e0e0e0",
             display: "flex", alignItems: "center", justifyContent: "center",
-            cursor: "pointer", transition: "border-color 0.15s",
+            cursor: "pointer",
           }}
         >
           <Heart style={{
-            width: "14px", height: "14px",
-            color: inWishlist ? "#e63946" : "#444",
-            fill: inWishlist ? "#e63946" : "none",
+            width: "15px", height: "15px",
+            color: inWishlist ? "#c00" : "#333",
+            fill: inWishlist ? "#c00" : "none",
           }} />
         </button>
 
-        {/* Product image */}
+        {/* Product image — 30% padding = reduced size + breathing room */}
         <img
           src={product.image}
           alt={product.name}
           style={{
             width: "100%", height: "100%",
             objectFit: "contain",
-            padding: "20px",
-            transform: hovered ? "scale(1.04)" : "scale(1)",
-            transition: "transform 0.4s ease",
+            padding: "32px 28px",
+            transform: hovered ? "scale(1.05)" : "scale(1)",
+            transition: "transform 0.45s ease",
           }}
           onError={(e) => {
             const el = e.target as HTMLImageElement;
@@ -113,14 +116,13 @@ export default function ProductCard({ product }: ProductCardProps) {
           style={{
             position: "absolute", bottom: 0, left: 0, right: 0,
             height: "48px",
-            background: "#1a1a1a", color: "#fff",
+            background: "#000", color: "#fff",
             border: "none", cursor: "pointer",
             fontSize: "12px", fontWeight: 700,
             letterSpacing: "0.08em", textTransform: "uppercase",
             display: "flex", alignItems: "center", justifyContent: "center", gap: "8px",
             transform: hovered ? "translateY(0)" : "translateY(100%)",
             transition: "transform 0.22s ease",
-            borderRadius: "0 0 0 0",
           }}
         >
           <ShoppingBag style={{ width: "14px", height: "14px" }} />
@@ -129,12 +131,12 @@ export default function ProductCard({ product }: ProductCardProps) {
       </Link>
 
       {/* Product info */}
-      <div style={{ padding: "12px 4px 20px" }}>
-        {/* Brand */}
+      <div style={{ padding: "16px 12px 16px" }}>
+        {/* Brand — bold black, Sephora spec */}
         <p style={{
-          fontSize: "11px", fontWeight: 700,
-          color: "#888", letterSpacing: "0.08em",
-          textTransform: "uppercase", margin: "0 0 4px",
+          fontSize: "12px", fontWeight: 700,
+          color: "#000", letterSpacing: ".03em",
+          textTransform: "uppercase", margin: "0 0 5px",
         }}>
           {product.brand}
         </p>
@@ -142,8 +144,8 @@ export default function ProductCard({ product }: ProductCardProps) {
         {/* Name */}
         <Link href={`/product/${product.id}`} style={{ textDecoration: "none" }}>
           <p style={{
-            fontSize: "14px", color: "#1a1a1a",
-            margin: "0 0 4px", lineHeight: 1.4,
+            fontSize: "14px", fontWeight: 600, color: "#1a1a1a",
+            margin: "0 0 4px", lineHeight: 1.35,
             display: "-webkit-box", WebkitLineClamp: 2,
             WebkitBoxOrient: "vertical", overflow: "hidden",
           }}>
@@ -153,26 +155,27 @@ export default function ProductCard({ product }: ProductCardProps) {
 
         {/* Subcategory descriptor */}
         {product.subcategory && (
-          <p style={{ fontSize: "12px", color: "#aaa", margin: "0 0 8px" }}>
+          <p style={{ fontSize: "12px", color: "#888", margin: "0 0 9px", lineHeight: 1.3 }}>
             {product.subcategory}
           </p>
         )}
 
         {/* Rating row */}
-        <div style={{ display: "flex", alignItems: "center", gap: "4px", marginBottom: "8px" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "3px", marginBottom: "10px" }}>
           {[1, 2, 3, 4, 5].map((i) => (
             <span key={i} style={{
-              fontSize: "11px",
+              fontSize: "12px",
               color: i <= Math.round(product.rating) ? "#f4a200" : "#ddd",
+              lineHeight: 1,
             }}>★</span>
           ))}
-          <span style={{ fontSize: "11px", color: "#aaa", marginLeft: "2px" }}>
+          <span style={{ fontSize: "11px", color: "#999", marginLeft: "3px" }}>
             ({product.reviews?.toLocaleString()})
           </span>
         </div>
 
-        {/* Price */}
-        <p style={{ fontSize: "14px", fontWeight: 600, color: "#1a1a1a", margin: 0 }}>
+        {/* Price — strong per spec */}
+        <p style={{ fontSize: "16px", fontWeight: 700, color: "#000", margin: 0 }}>
           ${product.price.toFixed(2)}
         </p>
       </div>
