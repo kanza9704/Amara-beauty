@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
-import { getFeaturedProducts, getNewArrivals, getProductsByBrand } from "../data/products";
+import { getBestSellers, getNewArrivals, getProductsByBrand, getProductsByCategory, getBrands } from "../data/products";
 import ProductCard from "../components/ProductCard";
 import { ShieldCheck, Truck, CreditCard, RotateCcw, ArrowRight, Sparkles, MessageCircle, Wand2, ChevronRight } from "lucide-react";
 
@@ -89,15 +89,17 @@ export default function Home() {
     return () => clearInterval(timer);
   }, []);
 
-  const fentyProducts    = getProductsByBrand("Fenty Beauty").slice(0, 8);
-  const hudaProducts     = getProductsByBrand("Huda Beauty").slice(0, 8);
-  const kbeautyProducts  = [
+  const bestSellers    = getBestSellers().slice(0, 10);
+  const newArrivals    = getNewArrivals().slice(0, 8);
+  const makeupProducts = getProductsByCategory("Makeup").filter(p => p.isBestSeller || p.isNew).slice(0, 10);
+  const kbeautyProducts = [
     ...getProductsByBrand("COSRX"),
     ...getProductsByBrand("Beauty of Joseon"),
     ...getProductsByBrand("Anua"),
-  ].slice(0, 8);
-  const trending    = getFeaturedProducts().slice(0, 8);
-  const newArrivals = getNewArrivals().slice(0, 4);
+    ...getProductsByBrand("Biodance"),
+    ...getProductsByBrand("Aestura"),
+  ].slice(0, 10);
+  const brandNames = getBrands();
 
   return (
     <div style={{ background: "#fff" }}>
@@ -191,30 +193,52 @@ export default function Home() {
       </section>
 
       {/* ②  FEATURED BRANDS ──────────────────────────────────── */}
-      <section style={{ background: "#fff", borderBottom: "1px solid #f0f0f0", padding: "0" }}>
-        <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "20px 24px" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: "8px", overflowX: "auto", scrollbarWidth: "none" }}>
-            <span style={{ fontSize: "11px", fontWeight: 700, letterSpacing: "0.12em", color: "#888", textTransform: "uppercase", flexShrink: 0, marginRight: "12px" }}>
-              Our Brands
-            </span>
-            {BRANDS.map((brand) => (
-              <Link
-                key={brand.name}
-                href={brand.href}
-                style={{
-                  flexShrink: 0, padding: "7px 16px",
-                  border: "1px solid #e5e5e5", borderRadius: "2px",
-                  fontSize: "12px", fontWeight: 600,
-                  color: "#1a1a1a", textDecoration: "none",
-                  letterSpacing: "0.04em", whiteSpace: "nowrap",
-                  transition: "border-color 0.15s, background 0.15s",
-                }}
-                onMouseEnter={(e) => { const el = e.currentTarget as HTMLElement; el.style.borderColor = "#1a1a1a"; }}
-                onMouseLeave={(e) => { const el = e.currentTarget as HTMLElement; el.style.borderColor = "#e5e5e5"; }}
-              >
-                {brand.name}
-              </Link>
-            ))}
+      <section style={{ background: "#fff", borderBottom: "1px solid #f0f0f0", padding: "48px 0" }}>
+        <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "0 24px" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: "24px" }}>
+            <h2 style={{ fontSize: "22px", fontWeight: 400, color: "#1a1a1a", margin: 0, fontFamily: "Georgia, serif" }}>
+              Featured Brands
+            </h2>
+            <Link href="/brands" style={{ fontSize: "12px", fontWeight: 600, color: "#1a1a1a", letterSpacing: "0.06em", textDecoration: "none", display: "flex", alignItems: "center", gap: "4px" }}>
+              All Brands <ChevronRight style={{ width: "13px", height: "13px" }} />
+            </Link>
+          </div>
+          <div style={{ display: "flex", gap: "12px", overflowX: "auto", scrollbarWidth: "none", paddingBottom: "4px" }}>
+            {brandNames.map((name) => {
+              const initial = name.charAt(0).toUpperCase();
+              const href = `/shop?brand=${encodeURIComponent(name)}`;
+              return (
+                <Link
+                  key={name}
+                  href={href}
+                  style={{
+                    flexShrink: 0,
+                    display: "flex", flexDirection: "column", alignItems: "center", gap: "10px",
+                    width: "110px", textDecoration: "none",
+                  }}
+                >
+                  <div style={{
+                    width: "80px", height: "80px", borderRadius: "50%",
+                    background: "#f5f5f5", border: "1px solid #e8e8e8",
+                    display: "flex", alignItems: "center", justifyContent: "center",
+                    fontSize: "24px", fontWeight: 700, color: "#1a1a1a",
+                    fontFamily: "Georgia, serif",
+                    transition: "border-color 0.15s, background 0.15s",
+                  }}
+                    onMouseEnter={(e) => { const el = e.currentTarget as HTMLElement; el.style.borderColor = "#1a1a1a"; el.style.background = "#f0f0f0"; }}
+                    onMouseLeave={(e) => { const el = e.currentTarget as HTMLElement; el.style.borderColor = "#e8e8e8"; el.style.background = "#f5f5f5"; }}
+                  >
+                    {initial}
+                  </div>
+                  <span style={{
+                    fontSize: "11px", fontWeight: 600, color: "#1a1a1a",
+                    textAlign: "center", lineHeight: 1.3, letterSpacing: "0.02em",
+                  }}>
+                    {name}
+                  </span>
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -256,21 +280,24 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ④  TRENDING NOW ─────────────────────────────────────── */}
-      <section style={{ background: "#fafafa", padding: "64px 0 64px", borderTop: "1px solid #f0f0f0" }}>
+      {/* ④  BEST SELLERS ─────────────────────────────────────── */}
+      <section style={{ background: "#fafafa", padding: "64px 0", borderTop: "1px solid #f0f0f0" }}>
         <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "0 24px" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: "28px" }}>
-            <h2 style={{ fontSize: "22px", fontWeight: 400, color: "#1a1a1a", margin: 0, fontFamily: "Georgia, serif" }}>
-              Trending Now
-            </h2>
+            <div>
+              <h2 style={{ fontSize: "22px", fontWeight: 400, color: "#1a1a1a", margin: "0 0 4px", fontFamily: "Georgia, serif" }}>
+                Best Sellers
+              </h2>
+              <p style={{ fontSize: "13px", color: "#888", margin: 0 }}>Our most-loved products, loved by the community.</p>
+            </div>
             <Link href="/best-sellers" style={{ fontSize: "12px", fontWeight: 600, color: "#1a1a1a", letterSpacing: "0.06em", textDecoration: "none", display: "flex", alignItems: "center", gap: "4px" }}>
               View All <ChevronRight style={{ width: "13px", height: "13px" }} />
             </Link>
           </div>
         </div>
         <div style={{ paddingLeft: "24px", overflowX: "auto", scrollbarWidth: "none", display: "flex", gap: "16px" }}>
-          {trending.map((product) => (
-            <div key={product.id} style={{ minWidth: "240px", width: "240px", flexShrink: 0 }}>
+          {bestSellers.map((product) => (
+            <div key={product.id} style={{ minWidth: "236px", width: "236px", flexShrink: 0 }}>
               <ProductCard product={product} />
             </div>
           ))}
@@ -278,11 +305,22 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ⑤  BRAND CAROUSELS ─────────────────────────────────── */}
+      {/* ⑤  PRODUCT CAROUSELS — Makeup Collection + Korean Skincare ── */}
       {[
-        { title: "Fenty Beauty", subtitle: "Inclusive beauty for every skin tone.", href: "/brand/fenty-beauty", products: fentyProducts, bg: "#fff" },
-        { title: "Huda Beauty",  subtitle: "Glam redefined.",                       href: "/brand/huda-beauty",  products: hudaProducts,  bg: "#fafafa" },
-        { title: "Korean Skincare", subtitle: "COSRX · Beauty of Joseon · Anua",   href: "/shop?category=Skincare", products: kbeautyProducts, bg: "#fff" },
+        {
+          title: "Makeup Collection",
+          subtitle: "Foundation, lip, eye and glow essentials from the world's top brands.",
+          href: "/shop?category=Makeup",
+          products: makeupProducts,
+          bg: "#fff",
+        },
+        {
+          title: "Korean Skincare",
+          subtitle: "COSRX · Beauty of Joseon · Anua · Biodance · Aestura",
+          href: "/shop?category=Skincare",
+          products: kbeautyProducts,
+          bg: "#fafafa",
+        },
       ].map((section) => (
         <section key={section.title} style={{ background: section.bg, padding: "64px 0", borderTop: "1px solid #f0f0f0" }}>
           <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "0 24px 24px" }}>
@@ -300,7 +338,7 @@ export default function Home() {
           </div>
           <div style={{ paddingLeft: "24px", overflowX: "auto", scrollbarWidth: "none", display: "flex", gap: "16px" }}>
             {section.products.map((product) => (
-              <div key={product.id} style={{ minWidth: "240px", width: "240px", flexShrink: 0 }}>
+              <div key={product.id} style={{ minWidth: "236px", width: "236px", flexShrink: 0 }}>
                 <ProductCard product={product} />
               </div>
             ))}
@@ -310,21 +348,27 @@ export default function Home() {
       ))}
 
       {/* ⑥  NEW ARRIVALS ─────────────────────────────────────── */}
-      <section style={{ background: "#fafafa", padding: "64px 24px", borderTop: "1px solid #f0f0f0" }}>
-        <div style={{ maxWidth: "1200px", margin: "0 auto" }}>
+      <section style={{ background: "#fff", padding: "64px 0", borderTop: "1px solid #f0f0f0" }}>
+        <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "0 24px" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: "28px" }}>
-            <h2 style={{ fontSize: "22px", fontWeight: 400, color: "#1a1a1a", margin: 0, fontFamily: "Georgia, serif" }}>
-              New Arrivals
-            </h2>
+            <div>
+              <h2 style={{ fontSize: "22px", fontWeight: 400, color: "#1a1a1a", margin: "0 0 4px", fontFamily: "Georgia, serif" }}>
+                New Arrivals
+              </h2>
+              <p style={{ fontSize: "13px", color: "#888", margin: 0 }}>Fresh drops — be the first to discover the latest launches.</p>
+            </div>
             <Link href="/new-arrivals" style={{ fontSize: "12px", fontWeight: 600, color: "#1a1a1a", letterSpacing: "0.06em", textDecoration: "none", display: "flex", alignItems: "center", gap: "4px" }}>
               View All <ChevronRight style={{ width: "13px", height: "13px" }} />
             </Link>
           </div>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "16px" }}>
-            {newArrivals.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
-          </div>
+        </div>
+        <div style={{ paddingLeft: "24px", overflowX: "auto", scrollbarWidth: "none", display: "flex", gap: "16px" }}>
+          {newArrivals.map((product) => (
+            <div key={product.id} style={{ minWidth: "236px", width: "236px", flexShrink: 0 }}>
+              <ProductCard product={product} />
+            </div>
+          ))}
+          <div style={{ minWidth: "24px", flexShrink: 0 }} />
         </div>
       </section>
 
