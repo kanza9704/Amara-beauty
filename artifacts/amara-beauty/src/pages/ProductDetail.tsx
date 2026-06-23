@@ -9,6 +9,8 @@ import { useToast } from "@/hooks/use-toast";
 
 type Tab = "description" | "howToUse" | "ingredients" | "reviews";
 
+const GALLERY_LABELS = ["Bottle", "Packaging", "Swatches", "Texture", "Angle", "Lifestyle"];
+
 export default function ProductDetail() {
   const { id } = useParams();
   const product = products.find((p) => p.id === id);
@@ -51,6 +53,7 @@ export default function ProductDetail() {
   };
 
   const shadeDesc = product.shadeDescriptions?.[selectedShade];
+  const shadeCount = product.shades?.length ?? 0;
 
   const tabs: { key: Tab; label: string; content: string | undefined }[] = [
     { key: "description", label: "Details",      content: product.description },
@@ -63,13 +66,23 @@ export default function ProductDetail() {
     <div style={{ background: "#fff", minHeight: "100vh" }}>
       <div style={{ maxWidth: "1100px", margin: "0 auto", padding: "90px 20px 60px" }}>
 
-        {/* Breadcrumb */}
-        <nav style={{ fontSize: "12px", color: "#888", marginBottom: "20px", display: "flex", gap: "5px" }}>
+        {/* ── Breadcrumb — dynamic from product data ── */}
+        <nav style={{ fontSize: "12px", color: "#888", marginBottom: "20px", display: "flex", gap: "5px", alignItems: "center" }}>
           <a href="/" style={{ color: "#888", textDecoration: "none" }}>Home</a>
           <span>/</span>
-          <a href="/shop?category=Makeup" style={{ color: "#888", textDecoration: "none" }}>Makeup</a>
+          <a
+            href={`/shop?category=${encodeURIComponent(product.category)}`}
+            style={{ color: "#888", textDecoration: "none" }}
+          >
+            {product.category}
+          </a>
           <span>/</span>
-          <a href="/shop?category=Makeup&subcategory=Highlighter" style={{ color: "#888", textDecoration: "none" }}>Highlighter</a>
+          <a
+            href={`/shop?category=${encodeURIComponent(product.category)}&subcategory=${encodeURIComponent(product.subcategory ?? "")}`}
+            style={{ color: "#888", textDecoration: "none" }}
+          >
+            {product.subcategory}
+          </a>
         </nav>
 
         {/* ── Main 2-col grid ──────────────────────────────── */}
@@ -85,24 +98,26 @@ export default function ProductDetail() {
                   <button
                     key={i}
                     onClick={() => setSelectedImageIndex(i)}
+                    title={GALLERY_LABELS[i] ?? `View ${i + 1}`}
                     style={{
                       width: "68px",
                       height: "68px",
                       padding: 0,
-                      background: "#f5f5f5",
+                      background: "#f8f8f8",
                       cursor: "pointer",
                       overflow: "hidden",
-                      border: selectedImageIndex === i ? "2px solid #000" : "1px solid #e0e0e0",
+                      border: selectedImageIndex === i ? "2px solid #1a1a1a" : "1px solid #e0e0e0",
                       transition: "border-color 0.12s",
                       flexShrink: 0,
                       display: "block",
+                      position: "relative",
                     }}
                   >
                     <img
                       src={src}
-                      alt={`View ${i + 1}`}
-                      style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
-                      onError={(e) => { (e.target as HTMLImageElement).src = "/images/fenty-eaze-drop.png"; }}
+                      alt={GALLERY_LABELS[i] ?? `View ${i + 1}`}
+                      style={{ width: "100%", height: "100%", objectFit: "contain", display: "block", padding: "4px" }}
+                      onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
                     />
                   </button>
                 ))}
@@ -110,21 +125,30 @@ export default function ProductDetail() {
             )}
 
             {/* Hero image */}
-            <div style={{ flex: 1, aspectRatio: "4/5", background: "#f5f5f5", overflow: "hidden", position: "relative" }}>
+            <div style={{
+              flex: 1,
+              aspectRatio: "4/5",
+              background: "#f8f8f8",
+              overflow: "hidden",
+              position: "relative",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+            }}>
               <img
                 src={gallery[selectedImageIndex]}
                 alt={product.name}
                 style={{
                   width: "100%",
                   height: "100%",
-                  objectFit: selectedImageIndex === 1 ? "contain" : "cover",
+                  objectFit: "contain",
                   display: "block",
-                  background: "#f5f5f5",
+                  padding: "12px",
                 }}
-                onError={(e) => { (e.target as HTMLImageElement).src = "/images/fenty-eaze-drop.png"; }}
+                onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
               />
 
-              {/* Wishlist on hero */}
+              {/* Wishlist button */}
               <button
                 onClick={() => toggleWishlist(product)}
                 style={{
@@ -142,6 +166,19 @@ export default function ProductDetail() {
                   color: isInWishlist(product.id) ? "#e63946" : "#333",
                 }} />
               </button>
+
+              {/* Image label badge */}
+              {gallery.length > 1 && (
+                <span style={{
+                  position: "absolute", bottom: "10px", left: "10px",
+                  fontSize: "10px", fontWeight: 600, letterSpacing: "0.06em",
+                  textTransform: "uppercase", color: "#888",
+                  background: "rgba(255,255,255,0.85)",
+                  padding: "3px 8px", backdropFilter: "blur(4px)",
+                }}>
+                  {GALLERY_LABELS[selectedImageIndex] ?? `${selectedImageIndex + 1} / ${gallery.length}`}
+                </span>
+              )}
             </div>
           </div>
 
@@ -193,32 +230,33 @@ export default function ProductDetail() {
               <p style={{ fontSize: "12px", color: "#888", margin: 0 }}>Price includes VAT</p>
             </div>
 
-            {/* ── Shade Selector — exact Sephora UK layout ── */}
+            {/* ── Shade Selector ── */}
             {product.shades && product.shades.length > 0 && (
               <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
 
-                {/* "Color: [shade] - [descriptor]" */}
+                {/* "Color: [shade] — [descriptor]" */}
                 <p style={{ fontSize: "13px", color: "#1a1a1a", margin: 0 }}>
                   <span style={{ fontWeight: 400 }}>Color: </span>
                   <span style={{ fontWeight: 600 }}>
-                    {selectedShade}{shadeDesc ? ` - ${shadeDesc}` : ""}
+                    {selectedShade}{shadeDesc ? ` — ${shadeDesc}` : ""}
                   </span>
                 </p>
 
-                {/* "4 options" */}
+                {/* Shade count — curated copy */}
                 <p style={{ fontSize: "12px", color: "#888", margin: 0 }}>
-                  {product.shades.length} options
+                  {shadeCount} curated shade{shadeCount !== 1 ? "s" : ""} available
                 </p>
 
-                {/* Shade circles with names beneath */}
+                {/* Shade circles */}
                 <div style={{ display: "flex", gap: "14px", flexWrap: "wrap" }}>
                   {product.shades.map((shade) => {
                     const hex = product.shadeColors?.[shade] ?? "#ccc";
                     const isSelected = selectedShade === shade;
+                    const desc = product.shadeDescriptions?.[shade];
                     return (
                       <button
                         key={shade}
-                        title={shade}
+                        title={desc ? `${shade} — ${desc}` : shade}
                         onClick={() => handleShadeSelect(shade)}
                         style={{
                           display: "flex", flexDirection: "column",
@@ -227,20 +265,17 @@ export default function ProductDetail() {
                           cursor: "pointer", padding: 0,
                         }}
                       >
-                        {/* Circle */}
                         <span style={{
                           display: "block",
                           width: "40px", height: "40px",
                           borderRadius: "50%",
                           background: hex,
-                          /* Sephora selected: thick outer ring */
                           boxShadow: isSelected
-                            ? "0 0 0 2px #fff, 0 0 0 3.5px #000"
+                            ? "0 0 0 2px #fff, 0 0 0 3.5px #1a1a1a"
                             : "0 0 0 1px #ddd",
                           transform: isSelected ? "scale(1.06)" : "scale(1)",
                           transition: "box-shadow 0.15s, transform 0.15s",
                         }} />
-                        {/* Shade name label */}
                         <span style={{
                           fontSize: "10px",
                           color: isSelected ? "#1a1a1a" : "#888",
@@ -258,9 +293,8 @@ export default function ProductDetail() {
               </div>
             )}
 
-            {/* Quantity + Add to basket — Sephora row layout */}
+            {/* Quantity + Add to basket */}
             <div style={{ display: "flex", gap: "10px", alignItems: "stretch", marginTop: "4px" }}>
-              {/* Qty dropdown */}
               <div style={{
                 position: "relative", display: "flex", alignItems: "center",
                 border: "1px solid #ccc", height: "48px", flexShrink: 0,
@@ -288,7 +322,6 @@ export default function ProductDetail() {
                 }} />
               </div>
 
-              {/* Add to basket */}
               <button
                 onClick={handleAddToCart}
                 style={{
