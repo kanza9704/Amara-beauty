@@ -17,6 +17,7 @@ export interface Product {
   shadeColors?: Record<string, string>;
   shadeDescriptions?: Record<string, string>;
   images?: string[];
+  shadeImages?: Record<string, string[]>;
   tags?: string[];
 }
 
@@ -60,6 +61,50 @@ export const products: Product[] = [
       "370": "Deep Warm",
       "470": "Rich Deep",
     },
+    shadeImages: {
+      "300": [
+        "/images/fenty-foundation-official.jpg",
+        "/images/fenty-fdn-swatches-330.jpg",
+        "/images/fenty-fdn-330-v2-alt2.png",
+        "/images/fenty-fdn-swatches-430.jpg",
+      ],
+      "310": [
+        "/images/fenty-foundation-310.jpg",
+        "/images/fenty-fdn-swatches-330.jpg",
+        "/images/fenty-fdn-330-v2-alt2.png",
+        "/images/fenty-fdn-swatches-430.jpg",
+      ],
+      "320": [
+        "/images/fenty-foundation-official.jpg",
+        "/images/fenty-fdn-swatches-330.jpg",
+        "/images/fenty-fdn-330-v2-alt2.png",
+        "/images/fenty-fdn-swatches-430.jpg",
+      ],
+      "330": [
+        "/images/fenty-foundation-330.jpg",
+        "/images/fenty-fdn-swatches-330.jpg",
+        "/images/fenty-fdn-330-v2-alt2.png",
+        "/images/fenty-fdn-swatches-430.jpg",
+      ],
+      "340": [
+        "/images/fenty-foundation-official.jpg",
+        "/images/fenty-fdn-swatches-330.jpg",
+        "/images/fenty-fdn-330-v2-alt2.png",
+        "/images/fenty-fdn-swatches-430.jpg",
+      ],
+      "370": [
+        "/images/fenty-foundation-370.jpg",
+        "/images/fenty-fdn-swatches-330.jpg",
+        "/images/fenty-fdn-330-v2-alt2.png",
+        "/images/fenty-fdn-swatches-430.jpg",
+      ],
+      "470": [
+        "/images/fenty-foundation-470.jpg",
+        "/images/fenty-fdn-swatches-330.jpg",
+        "/images/fenty-fdn-330-v2-alt2.png",
+        "/images/fenty-fdn-swatches-430.jpg",
+      ],
+    },
   },
   {
     id: "fenty-2",
@@ -97,6 +142,50 @@ export const products: Product[] = [
       "340": "Deep Tan",
       "370": "Deep Warm",
       "470": "Rich Deep",
+    },
+    shadeImages: {
+      "300": [
+        "/images/fenty-foundation-official.jpg",
+        "/images/fenty-fdn-swatches-330.jpg",
+        "/images/fenty-fdn-330-v2-alt2.png",
+        "/images/fenty-fdn-swatches-430.jpg",
+      ],
+      "310": [
+        "/images/fenty-foundation-310.jpg",
+        "/images/fenty-fdn-swatches-330.jpg",
+        "/images/fenty-fdn-330-v2-alt2.png",
+        "/images/fenty-fdn-swatches-430.jpg",
+      ],
+      "320": [
+        "/images/fenty-foundation-official.jpg",
+        "/images/fenty-fdn-swatches-330.jpg",
+        "/images/fenty-fdn-330-v2-alt2.png",
+        "/images/fenty-fdn-swatches-430.jpg",
+      ],
+      "330": [
+        "/images/fenty-foundation-330.jpg",
+        "/images/fenty-fdn-swatches-330.jpg",
+        "/images/fenty-fdn-330-v2-alt2.png",
+        "/images/fenty-fdn-swatches-430.jpg",
+      ],
+      "340": [
+        "/images/fenty-foundation-official.jpg",
+        "/images/fenty-fdn-swatches-330.jpg",
+        "/images/fenty-fdn-330-v2-alt2.png",
+        "/images/fenty-fdn-swatches-430.jpg",
+      ],
+      "370": [
+        "/images/fenty-foundation-370.jpg",
+        "/images/fenty-fdn-swatches-330.jpg",
+        "/images/fenty-fdn-330-v2-alt2.png",
+        "/images/fenty-fdn-swatches-430.jpg",
+      ],
+      "470": [
+        "/images/fenty-foundation-470.jpg",
+        "/images/fenty-fdn-swatches-330.jpg",
+        "/images/fenty-fdn-330-v2-alt2.png",
+        "/images/fenty-fdn-swatches-430.jpg",
+      ],
     },
   },
   { id: "fenty-3",  name: "Gloss Bomb Universal Lip Luminizer", brand: "Fenty Beauty", category: "Makeup", subcategory: "Lip Gloss",  price: 21.0, rating: 4.9, reviews: 4200, image: "/images/fenty-gloss-bomb-official.png", isBestSeller: true, description: "The iconic hexagonal Gloss Bomb — a universally flattering, non-sticky formula that plumps and luminizes every lip shade.", shades: ["Fenty Glow","Fu$$y","Hot Cheeks","Glass Slipper","Candy Drip","Hot Chocolit","Lemon Lava","Pearl","Unplugged","Cheeky"] },

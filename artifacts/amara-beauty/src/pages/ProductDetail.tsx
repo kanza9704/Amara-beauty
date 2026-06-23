@@ -31,8 +31,12 @@ export default function ProductDetail() {
     );
   }
 
-  const gallery =
-    product.images && product.images.length > 0 ? product.images : [product.image];
+  const gallery: string[] = (() => {
+    if (product.shadeImages && selectedShade && product.shadeImages[selectedShade]) {
+      return product.shadeImages[selectedShade];
+    }
+    return product.images && product.images.length > 0 ? product.images : [product.image];
+  })();
 
   const relatedProducts = getProductsByCategory(product.category)
     .filter((p) => p.id !== product.id)
