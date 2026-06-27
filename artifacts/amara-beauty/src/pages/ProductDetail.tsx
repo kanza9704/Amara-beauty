@@ -25,6 +25,12 @@ export default function ProductDetail() {
   const [zoomOpen, setZoomOpen] = useState(false);
   const touchStartX = useRef<number | null>(null);
 
+  // Reset shade + image index whenever the product changes (router reuses this component)
+  useEffect(() => {
+    setSelectedShade(product?.shades?.[0] ?? "");
+    setSelectedImageIndex(0);
+  }, [product?.id]);
+
   // Dynamic SEO — title, meta description, Open Graph, canonical, Schema.org
   useEffect(() => {
     if (!product) return;
