@@ -7,3 +7,5 @@
 - [ShadeImages coverage](shade-images.md) — All 28 products that had shades-but-no-shadeImages now patched; palettes use eyeshadow-pan SVG hero; single-shade products (mascara, primer) use product-type SVG hero
 - [Shop search URL param](shop-search.md) — Shop.tsx reads ?q= from URL searchParams; searchText resets page to 1; brand/category/subcategory also URL-synced
 - [Perfume section](perfume-section.md) — 17 products across 12 brands with full fragrance data; sizes array drives PDP size selector; hasContent check must include key==="fragrance" for Fragrance Notes tab to render; SVG scripts must run with node --input-type=commonjs
+- [Admin system](admin-system.md) — /admin with password gate (amara2024); sessionStorage key amara_admin_auth; orders/customers are mock data; products CRUD via localStorage (STORAGE_EDITS_KEY + STORAGE_CUSTOM_KEY); image upload via FileReader API → dataURL stored in product.image
+- [Shop price range](shop-price-range.md) — Price slider max is 500 (not 200); all four occurrences must match: initial state, Slider max, activeFilterCount check, and price chip reset

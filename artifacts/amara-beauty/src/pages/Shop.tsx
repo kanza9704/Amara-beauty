@@ -20,6 +20,7 @@ const SKINCARE_SUBCATS = ["Cleansers","Toners","Serums","Essences","Moisturizers
 const PERFUME_SUBCATS  = ["Fruity","Floral","Gourmand","Woody","Fresh","Chypre"];
 const FRAGRANCE_FAMILIES = ["Floral","Fruity","Gourmand","Woody","Fresh","Chypre","Oriental"];
 const FRAGRANCE_GENDERS  = ["Feminine","Masculine","Unisex"];
+const PERFUME_SIZES      = [30, 50, 75, 100, 150, 200];
 const BODY_SUBCATS     = ["Body Lotion","Body Milk","Body SPF","Body Scrub","Body Oil"];
 
 const SUBCATS_BY_CAT: Record<string, string[]> = {
@@ -413,7 +414,7 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
     const b = searchParams.get("brand");
     return b ? new Set([b]) : new Set();
   });
-  const [priceRange,      setPriceRange]       = useState<[number, number]>([0, 200]);
+  const [priceRange,      setPriceRange]       = useState<[number, number]>([0, 500]);
   const [sort,            setSort]             = useState("recommended");
   const [openSections,    setOpenSections]     = useState<Set<string>>(DEFAULT_OPEN);
   const [sidebarOpen,     setSidebarOpen]      = useState(true);
@@ -435,6 +436,7 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
   // ── Fragrance-specific filter states ─────────────────────────────────
   const [fragranceFamilies,  setFragranceFamilies] = useState<Set<string>>(new Set());
   const [fragranceGenders,   setFragranceGenders]  = useState<Set<string>>(new Set());
+  const [filterSizes,        setFilterSizes]       = useState<Set<number>>(new Set());
 
   useEffect(() => {
     const cat = searchParams.get("category") || "all";
@@ -451,7 +453,7 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
 
   // Reset page whenever any filter changes
   useEffect(() => { setPage(1); },
-    [category, subcategory, selectedBrands, priceRange, sort, filterVegan, filterCrueltyFree, filterSPF, skinTypes, skinConcerns, finishes, coverages, undertones, keyIngredients, searchText, fragranceFamilies, fragranceGenders]);
+    [category, subcategory, selectedBrands, priceRange, sort, filterVegan, filterCrueltyFree, filterSPF, skinTypes, skinConcerns, finishes, coverages, undertones, keyIngredients, searchText, fragranceFamilies, fragranceGenders, filterSizes]);
 
   const toggleSection   = useCallback((id: string) => {
     setOpenSections(prev => { const n = new Set(prev); n.has(id) ? n.delete(id) : n.add(id); return n; });
@@ -470,7 +472,7 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
     setSkinTypes(new Set()); setSkinConcerns(new Set());
     setFinishes(new Set()); setCoverages(new Set()); setUndertones(new Set());
     setKeyIngredients(new Set()); setSearchText("");
-    setFragranceFamilies(new Set()); setFragranceGenders(new Set());
+    setFragranceFamilies(new Set()); setFragranceGenders(new Set()); setFilterSizes(new Set());
   }, []);
 
   const activeFilterCount = useMemo(() => {
@@ -478,14 +480,14 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
     if (category !== "all") n++;
     if (subcategory !== "all") n++;
     n += selectedBrands.size;
-    if (priceRange[0] > 0 || priceRange[1] < 200) n++;
+    if (priceRange[0] > 0 || priceRange[1] < 500) n++;
     if (filterVegan) n++;
     if (filterCrueltyFree) n++;
     if (filterSPF) n++;
     n += skinTypes.size + skinConcerns.size + finishes.size + coverages.size + undertones.size + keyIngredients.size;
-    n += fragranceFamilies.size + fragranceGenders.size;
+    n += fragranceFamilies.size + fragranceGenders.size + filterSizes.size;
     return n;
-  }, [category, subcategory, selectedBrands, priceRange, filterVegan, filterCrueltyFree, filterSPF, skinTypes, skinConcerns, finishes, coverages, undertones, keyIngredients, fragranceFamilies, fragranceGenders]);
+  }, [category, subcategory, selectedBrands, priceRange, filterVegan, filterCrueltyFree, filterSPF, skinTypes, skinConcerns, finishes, coverages, undertones, keyIngredients, fragranceFamilies, fragranceGenders, filterSizes]);
 
   const filteredProducts = useMemo(() => {
     let list = [...products];
@@ -522,6 +524,8 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
       list = list.filter(p => p.fragranceFamily && fragranceFamilies.has(p.fragranceFamily));
     if (fragranceGenders.size > 0)
       list = list.filter(p => p.gender && fragranceGenders.has(p.gender));
+    if (filterSizes.size > 0)
+      list = list.filter(p => p.sizes && p.sizes.some(s => filterSizes.has(s.ml)));
 
     if (searchText.trim()) {
       const q = searchText.trim().toLowerCase();
@@ -541,7 +545,7 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
     else if (sort === "top-rated")    list.sort((a, b) => b.rating - a.rating);
 
     return list;
-  }, [category, subcategory, selectedBrands, priceRange, sort, defaultFilter, filterVegan, filterCrueltyFree, filterSPF, skinTypes, skinConcerns, finishes, coverages, undertones, keyIngredients, searchText, fragranceFamilies, fragranceGenders]);
+  }, [category, subcategory, selectedBrands, priceRange, sort, defaultFilter, filterVegan, filterCrueltyFree, filterSPF, skinTypes, skinConcerns, finishes, coverages, undertones, keyIngredients, searchText, fragranceFamilies, fragranceGenders, filterSizes]);
 
   const pageCount        = Math.ceil(filteredProducts.length / PER_PAGE);
   const paginatedProducts = filteredProducts.slice((page - 1) * PER_PAGE, page * PER_PAGE);
@@ -606,7 +610,7 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
       {/* Price */}
       <FilterSection label="Price" open={openSections.has("price")} onToggle={() => toggleSection("price")}>
         <div style={{ paddingTop: "8px" }}>
-          <Slider value={priceRange} max={200} step={5} onValueChange={v => setPriceRange(v as [number, number])} />
+          <Slider value={priceRange} max={500} step={5} onValueChange={v => setPriceRange(v as [number, number])} />
           <div style={{ display: "flex", justifyContent: "space-between", marginTop: "12px" }}>
             <span style={{ fontSize: "13px", color: "#444" }}>${priceRange[0]}</span>
             <span style={{ fontSize: "13px", color: "#444" }}>${priceRange[1]}</span>
@@ -622,6 +626,29 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
           ))}
         </div>
       </FilterSection>
+
+      {/* ── PERFUME SIZE ─────────────────────────────────── */}
+      {category === "Perfume" && (
+        <FilterSection label="Size" open={openSections.has("perfSize")} onToggle={() => toggleSection("perfSize")}>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
+            {PERFUME_SIZES.map(ml => (
+              <button
+                key={ml}
+                onClick={() => setFilterSizes(prev => { const n = new Set(prev); n.has(ml) ? n.delete(ml) : n.add(ml); return n; })}
+                style={{
+                  padding: "4px 12px", fontSize: "12px", border: "1px solid",
+                  borderColor: filterSizes.has(ml) ? "#1a1a1a" : "#d1d1d1",
+                  background: filterSizes.has(ml) ? "#1a1a1a" : "transparent",
+                  color: filterSizes.has(ml) ? "#fff" : "#555",
+                  cursor: "pointer", transition: "all 0.15s",
+                }}
+              >
+                {ml}ml
+              </button>
+            ))}
+          </div>
+        </FilterSection>
+      )}
 
       {/* ── FRAGRANCE FAMILY — only shown for Perfume ────── */}
       {(category === "Perfume" || defaultFilter === "all") && (
@@ -949,13 +976,20 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
                   {b} <X style={{ width: "10px", height: "10px" }} />
                 </button>
               ))}
-              {(priceRange[0] > 0 || priceRange[1] < 200) && (
-                <button onClick={() => setPriceRange([0, 200])}
+              {(priceRange[0] > 0 || priceRange[1] < 500) && (
+                <button onClick={() => setPriceRange([0, 500])}
                   style={{ display: "flex", alignItems: "center", gap: "5px", padding: "5px 12px", border: "1px solid #1a1a1a", background: "#fff", fontSize: "12px", color: "#1a1a1a", cursor: "pointer" }}
                 >
                   ${priceRange[0]}–${priceRange[1]} <X style={{ width: "10px", height: "10px" }} />
                 </button>
               )}
+              {[...filterSizes].map(ml => (
+                <button key={ml} onClick={() => setFilterSizes(prev => { const n = new Set(prev); n.delete(ml); return n; })}
+                  style={{ display: "flex", alignItems: "center", gap: "5px", padding: "5px 12px", border: "1px solid #1a1a1a", background: "#fff", fontSize: "12px", color: "#1a1a1a", cursor: "pointer" }}
+                >
+                  {ml}ml <X style={{ width: "10px", height: "10px" }} />
+                </button>
+              ))}
               {filterVegan && (
                 <button onClick={() => setFilterVegan(false)}
                   style={{ display: "flex", alignItems: "center", gap: "5px", padding: "5px 12px", border: "1px solid #1a1a1a", background: "#fff", fontSize: "12px", color: "#1a1a1a", cursor: "pointer" }}
