@@ -1,9 +1,9 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useParams } from "wouter";
 import { products, getProductsByCategory } from "../data/products";
 import { useCart } from "../contexts/CartContext";
 import { useWishlist } from "../contexts/WishlistContext";
-import { Heart, Star, ChevronDown, ChevronUp, RotateCcw } from "lucide-react";
+import { Heart, Star, ChevronDown, ChevronUp, RotateCcw, ZoomIn, X, ChevronLeft, ChevronRight } from "lucide-react";
 import ProductCard from "../components/ProductCard";
 import { useToast } from "@/hooks/use-toast";
 
@@ -22,6 +22,8 @@ export default function ProductDetail() {
   const [selectedShade, setSelectedShade] = useState(product?.shades?.[0] ?? "");
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
   const [openTab, setOpenTab] = useState<Tab>("description");
+  const [zoomOpen, setZoomOpen] = useState(false);
+  const touchStartX = useRef<number | null>(null);
 
   if (!product) {
     return (
@@ -66,8 +68,101 @@ export default function ProductDetail() {
     { key: "reviews",     label: `Reviews (${product.reviews})`, content: undefined },
   ];
 
+  // Escape key closes zoom
+  useEffect(() => {
+    if (!zoomOpen) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setZoomOpen(false); };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [zoomOpen]);
+
   return (
     <div style={{ background: "#fff", minHeight: "100vh" }}>
+
+      {/* ── Zoom Overlay ─────────────────────────────────────────── */}
+      {zoomOpen && (
+        <div
+          onClick={() => setZoomOpen(false)}
+          style={{
+            position: "fixed", inset: 0, zIndex: 1000,
+            background: "rgba(0,0,0,0.92)",
+            display: "flex", alignItems: "center", justifyContent: "center",
+            cursor: "zoom-out",
+          }}
+        >
+          {/* Close */}
+          <button
+            onClick={() => setZoomOpen(false)}
+            style={{
+              position: "absolute", top: "20px", right: "20px",
+              background: "rgba(255,255,255,0.1)", border: "1px solid rgba(255,255,255,0.2)",
+              width: "44px", height: "44px", borderRadius: "50%",
+              color: "#fff", cursor: "pointer",
+              display: "flex", alignItems: "center", justifyContent: "center",
+            }}
+          >
+            <X style={{ width: "18px", height: "18px" }} />
+          </button>
+
+          {/* Prev */}
+          {gallery.length > 1 && (
+            <button
+              onClick={(e) => { e.stopPropagation(); setSelectedImageIndex(i => Math.max(i - 1, 0)); }}
+              disabled={selectedImageIndex === 0}
+              style={{
+                position: "absolute", left: "20px", top: "50%", transform: "translateY(-50%)",
+                width: "44px", height: "44px", borderRadius: "50%",
+                background: "rgba(255,255,255,0.1)", border: "1px solid rgba(255,255,255,0.2)",
+                color: "#fff", cursor: "pointer",
+                display: "flex", alignItems: "center", justifyContent: "center",
+                opacity: selectedImageIndex === 0 ? 0.3 : 1,
+              }}
+            >
+              <ChevronLeft style={{ width: "20px", height: "20px" }} />
+            </button>
+          )}
+
+          {/* Image */}
+          <img
+            src={gallery[selectedImageIndex]}
+            alt={product.name}
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              maxWidth: "90vw", maxHeight: "90vh",
+              objectFit: "contain",
+              cursor: "default",
+            }}
+            onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
+          />
+
+          {/* Next */}
+          {gallery.length > 1 && (
+            <button
+              onClick={(e) => { e.stopPropagation(); setSelectedImageIndex(i => Math.min(i + 1, gallery.length - 1)); }}
+              disabled={selectedImageIndex === gallery.length - 1}
+              style={{
+                position: "absolute", right: "20px", top: "50%", transform: "translateY(-50%)",
+                width: "44px", height: "44px", borderRadius: "50%",
+                background: "rgba(255,255,255,0.1)", border: "1px solid rgba(255,255,255,0.2)",
+                color: "#fff", cursor: "pointer",
+                display: "flex", alignItems: "center", justifyContent: "center",
+                opacity: selectedImageIndex === gallery.length - 1 ? 0.3 : 1,
+              }}
+            >
+              <ChevronRight style={{ width: "20px", height: "20px" }} />
+            </button>
+          )}
+
+          {/* Counter */}
+          <p style={{
+            position: "absolute", bottom: "20px", left: "50%", transform: "translateX(-50%)",
+            fontSize: "12px", color: "rgba(255,255,255,0.6)", margin: 0, letterSpacing: "0.1em",
+          }}>
+            {selectedImageIndex + 1} / {gallery.length}
+          </p>
+        </div>
+      )}
+
       <div style={{ maxWidth: "1100px", margin: "0 auto", padding: "90px 20px 60px" }}>
 
         {/* ── Breadcrumb — dynamic from product data ── */}
@@ -138,7 +233,19 @@ export default function ProductDetail() {
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-            }}>
+              cursor: "zoom-in",
+            }}
+              onClick={() => setZoomOpen(true)}
+              onTouchStart={(e) => { touchStartX.current = e.touches[0].clientX; }}
+              onTouchEnd={(e) => {
+                if (touchStartX.current === null) return;
+                const dx = e.changedTouches[0].clientX - touchStartX.current;
+                touchStartX.current = null;
+                if (Math.abs(dx) < 40) return;
+                if (dx < 0) setSelectedImageIndex(i => Math.min(i + 1, gallery.length - 1));
+                else setSelectedImageIndex(i => Math.max(i - 1, 0));
+              }}
+            >
               <img
                 src={gallery[selectedImageIndex]}
                 alt={product.name}
@@ -148,15 +255,28 @@ export default function ProductDetail() {
                   objectFit: "contain",
                   display: "block",
                   padding: "12px",
+                  transition: "transform 0.2s ease",
                 }}
                 onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
               />
 
+              {/* Zoom hint */}
+              <div style={{
+                position: "absolute", top: "10px", left: "10px",
+                width: "32px", height: "32px",
+                background: "rgba(255,255,255,0.9)",
+                border: "1px solid #e0e0e0", borderRadius: "50%",
+                display: "flex", alignItems: "center", justifyContent: "center",
+                pointerEvents: "none",
+              }}>
+                <ZoomIn style={{ width: "14px", height: "14px", color: "#555" }} />
+              </div>
+
               {/* Wishlist button */}
               <button
-                onClick={() => toggleWishlist(product)}
+                onClick={(e) => { e.stopPropagation(); toggleWishlist(product); }}
                 style={{
-                  position: "absolute", top: "12px", right: "12px",
+                  position: "absolute", top: "10px", right: "10px",
                   width: "38px", height: "38px",
                   background: "#fff", border: "none",
                   borderRadius: "50%", cursor: "pointer",
@@ -171,7 +291,41 @@ export default function ProductDetail() {
                 }} />
               </button>
 
-              {/* Image label badge */}
+              {/* Prev/Next arrows (when multiple images) */}
+              {gallery.length > 1 && (
+                <>
+                  <button
+                    onClick={(e) => { e.stopPropagation(); setSelectedImageIndex(i => Math.max(i - 1, 0)); }}
+                    disabled={selectedImageIndex === 0}
+                    style={{
+                      position: "absolute", left: "8px", top: "50%", transform: "translateY(-50%)",
+                      width: "32px", height: "32px", borderRadius: "50%",
+                      background: "rgba(255,255,255,0.9)", border: "1px solid #e0e0e0",
+                      display: "flex", alignItems: "center", justifyContent: "center",
+                      cursor: selectedImageIndex === 0 ? "default" : "pointer",
+                      opacity: selectedImageIndex === 0 ? 0.3 : 1,
+                    }}
+                  >
+                    <ChevronLeft style={{ width: "14px", height: "14px" }} />
+                  </button>
+                  <button
+                    onClick={(e) => { e.stopPropagation(); setSelectedImageIndex(i => Math.min(i + 1, gallery.length - 1)); }}
+                    disabled={selectedImageIndex === gallery.length - 1}
+                    style={{
+                      position: "absolute", right: "8px", top: "50%", transform: "translateY(-50%)",
+                      width: "32px", height: "32px", borderRadius: "50%",
+                      background: "rgba(255,255,255,0.9)", border: "1px solid #e0e0e0",
+                      display: "flex", alignItems: "center", justifyContent: "center",
+                      cursor: selectedImageIndex === gallery.length - 1 ? "default" : "pointer",
+                      opacity: selectedImageIndex === gallery.length - 1 ? 0.3 : 1,
+                    }}
+                  >
+                    <ChevronRight style={{ width: "14px", height: "14px" }} />
+                  </button>
+                </>
+              )}
+
+              {/* Image label + counter */}
               {gallery.length > 1 && (
                 <span style={{
                   position: "absolute", bottom: "10px", left: "10px",
@@ -179,8 +333,9 @@ export default function ProductDetail() {
                   textTransform: "uppercase", color: "#888",
                   background: "rgba(255,255,255,0.85)",
                   padding: "3px 8px", backdropFilter: "blur(4px)",
+                  pointerEvents: "none",
                 }}>
-                  {GALLERY_LABELS[selectedImageIndex] ?? `${selectedImageIndex + 1} / ${gallery.length}`}
+                  {GALLERY_LABELS[selectedImageIndex] ?? `${selectedImageIndex + 1}`} · {selectedImageIndex + 1}/{gallery.length}
                 </span>
               )}
             </div>

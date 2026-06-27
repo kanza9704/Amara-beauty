@@ -21,6 +21,7 @@ import Salon from "./pages/Salon";
 import Contact from "./pages/Contact";
 import BrandCollection from "./pages/BrandCollection";
 import Brands from "./pages/Brands";
+import Wishlist from "./pages/Wishlist";
 import Admin from "./pages/Admin";
 
 const queryClient = new QueryClient();
@@ -41,6 +42,7 @@ function StoreRouter() {
       <Route path="/contact" component={Contact} />
       <Route path="/cart" component={Cart} />
       <Route path="/checkout" component={Checkout} />
+      <Route path="/wishlist" component={Wishlist} />
       <Route component={NotFound} />
     </Switch>
   );

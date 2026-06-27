@@ -1,0 +1,109 @@
+# Fix Incorrect Product Images – Use Official Brand Photography Only
+
+Update the following products to use their official product photography. Do **not** use placeholder bottles, AI-generated renders, or generic cosmetic packaging.
+
+## 1. Huda Beauty GloWish Skin Tint
+
+**Current issue**
+
+* The PDP and product card show a dark foundation bottle that does not belong to Glowish.
+
+**Replace with**
+
+* The official **HUDA BEAUTY GloWish Multidew Skin Tint** packaging.
+* Clean frosted/light glass bottle.
+* Pipette/dropper cap.
+* Soft beige studio background.
+* Same presentation style used for **ILIA Super Serum Skin Tint SPF 30**.
+
+Update:
+
+* Hero image
+* Gallery thumbnails
+* Shop grid card
+* Search results card
+* Related products carousel
+
+---
+
+## 2. Fenty Beauty Stunna Lip Paint
+
+**Current issue**
+
+* Product shows a generic black dropper bottle.
+
+**Replace with**
+Official **Fenty Beauty Stunna Lip Paint Longwear Fluid Lip Color**
+
+Packaging must include:
+
+* Iconic hourglass glass vial
+* Metallic high-shine cap
+* Precision wand
+* Official Fenty product photography
+
+Update:
+
+* Hero image
+* Gallery
+* Shop grid
+* Related products
+
+---
+
+## 3. Huda Beauty #FauxFilter Luminous Matte Concealer
+
+**Current issue**
+
+* Product card shows a black dropper bottle with an abstract smear background.
+
+**Replace with**
+Official Sephora product photography showing:
+
+* Concealer tube
+* Wand applicator
+* White/light grey background
+* Official Huda Beauty studio image
+
+Update:
+
+* Product card
+* PDP hero
+* Gallery thumbnails
+* Search results
+
+---
+
+# Image Quality Rules
+
+Every product should contain:
+
+1. Hero image
+2. Alternate angle
+3. Texture swatch
+4. Open applicator (if applicable)
+5. Lifestyle image (if available)
+
+Images must:
+
+* Match official Sephora presentation.
+* Preserve transparent/white backgrounds.
+* Keep aspect ratio consistent.
+* Use object-fit: contain.
+* Never crop packaging.
+
+---
+
+# Acceptance Criteria
+
+✅ No placeholder bottles
+
+✅ No generic cosmetic renders
+
+✅ Only official brand photography
+
+✅ Shop page and PDP use the same images
+
+✅ All thumbnails correspond to the selected product
+
+Do not modify any layout or styling. Only replace incorrect images with the correct official product photography.

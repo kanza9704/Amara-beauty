@@ -25,7 +25,7 @@ const MEGA: Record<string, {
     ],
     columns: [
       {
-        heading: "Ansikte",
+        heading: "Face",
         links: [
           { label: "Primer & Setting Spray", href: "/shop?category=Makeup&subcategory=Primer" },
           { label: "Foundation",             href: "/shop?category=Makeup&subcategory=Foundation" },
@@ -37,7 +37,7 @@ const MEGA: Record<string, {
         ],
       },
       {
-        heading: "Läppar",
+        heading: "Lips",
         links: [
           { label: "Lip Gloss",        href: "/shop?category=Makeup&subcategory=Lip+Gloss" },
           { label: "Lipstick",         href: "/shop?category=Makeup&subcategory=Lipstick" },
@@ -47,22 +47,24 @@ const MEGA: Record<string, {
         ],
       },
       {
-        heading: "Ögon",
+        heading: "Eyes",
         links: [
           { label: "Eyeshadow Palettes", href: "/shop?category=Makeup&subcategory=Eyeshadow" },
           { label: "Eyeshadow",          href: "/shop?category=Makeup&subcategory=Eyeshadow" },
           { label: "Mascara",            href: "/shop?category=Makeup&subcategory=Mascara" },
           { label: "Eyeliner",           href: "/shop?category=Makeup&subcategory=Eyeliner" },
-          { label: "Brows",              href: "/shop?category=Makeup&subcategory=Brows" },
+          { label: "Brows",              href: "/shop?category=Makeup&subcategory=Brow" },
+          { label: "Lashes",             href: "/shop?category=Makeup&subcategory=Lashes" },
         ],
       },
       {
-        heading: "Varumärken",
+        heading: "Top Brands",
         links: [
           { label: "Fenty Beauty",      href: "/brand/fenty-beauty" },
           { label: "Charlotte Tilbury", href: "/brand/charlotte-tilbury" },
           { label: "Huda Beauty",       href: "/brand/huda-beauty" },
           { label: "Rare Beauty",       href: "/shop?brand=Rare+Beauty" },
+          { label: "NARS",              href: "/shop?brand=NARS" },
         ],
       },
     ],
@@ -111,7 +113,7 @@ const MEGA: Record<string, {
     ],
     columns: [
       {
-        heading: "För kvinnor",
+        heading: "Women's",
         links: [
           { label: "Eau de Parfum",  href: "/shop?category=Perfume&subcategory=Floral" },
           { label: "Eau de Toilette",href: "/shop?category=Perfume&subcategory=Fresh" },
@@ -121,33 +123,33 @@ const MEGA: Record<string, {
         ],
       },
       {
-        heading: "För män",
+        heading: "Men's",
         links: [
           { label: "Eau de Parfum",  href: "/shop?category=Perfume&subcategory=Woody" },
-          { label: "Eau de Toilette",href: "/shop?category=Perfume&subcategory=Citrus" },
+          { label: "Eau de Toilette",href: "/shop?category=Perfume&subcategory=Fresh" },
           { label: "Woody",          href: "/shop?category=Perfume&subcategory=Woody" },
-          { label: "Citrus",         href: "/shop?category=Perfume&subcategory=Citrus" },
+          { label: "Fresh",          href: "/shop?category=Perfume&subcategory=Fresh" },
           { label: "Aromatic",       href: "/shop?category=Perfume&subcategory=Aromatic" },
         ],
       },
       {
-        heading: "Doftkategori",
+        heading: "Fragrance Type",
         links: [
           { label: "Floral",   href: "/shop?category=Perfume&subcategory=Floral" },
-          { label: "Wood",     href: "/shop?category=Perfume&subcategory=Woody" },
-          { label: "Spicy",    href: "/shop?category=Perfume&subcategory=Gourmand" },
+          { label: "Woody",    href: "/shop?category=Perfume&subcategory=Woody" },
+          { label: "Gourmand", href: "/shop?category=Perfume&subcategory=Gourmand" },
           { label: "Fresh",    href: "/shop?category=Perfume&subcategory=Fresh" },
-          { label: "Citrus",   href: "/shop?category=Perfume&subcategory=Citrus" },
-          { label: "Aromatic", href: "/shop?category=Perfume&subcategory=Aromatic" },
+          { label: "Fruity",   href: "/shop?category=Perfume&subcategory=Fruity" },
         ],
       },
       {
-        heading: "Varumärken",
+        heading: "Top Brands",
         links: [
-          { label: "Dior",      href: "/shop?brand=Dior" },
-          { label: "YSL",       href: "/shop?brand=YSL" },
-          { label: "Chanel",    href: "/shop?brand=Chanel" },
-          { label: "Valentino", href: "/shop?brand=Valentino" },
+          { label: "Dior",    href: "/shop?brand=Dior" },
+          { label: "Chanel",  href: "/shop?brand=Chanel" },
+          { label: "YSL",     href: "/shop?brand=Yves+Saint+Laurent" },
+          { label: "Kayali",  href: "/shop?brand=Kayali" },
+          { label: "Mugler",  href: "/shop?brand=Mugler" },
         ],
       },
     ],
@@ -400,10 +402,10 @@ export default function Header() {
               </button>
             )}
 
-            <Link href="/cart" style={{ position: "relative", color: "#444", lineHeight: 0 }}>
+            <Link href="/wishlist" style={{ position: "relative", color: "#444", lineHeight: 0 }} aria-label="Wishlist">
               <Heart style={{ width: "19px", height: "19px" }} />
               {wishlistItems.length > 0 && (
-                <span style={{ position: "absolute", top: "-5px", right: "-5px", background: "#1a1a1a", color: "#fff", fontSize: "9px", fontWeight: 700, width: "14px", height: "14px", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <span style={{ position: "absolute", top: "-5px", right: "-5px", background: "#e63946", color: "#fff", fontSize: "9px", fontWeight: 700, width: "14px", height: "14px", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center" }}>
                   {wishlistItems.length}
                 </span>
               )}
