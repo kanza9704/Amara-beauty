@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#F5E4E4"/>
+      <stop offset="100%" stop-color="#EAD0D0"/>
+    </radialGradient>
+    <radialGradient id="swatch" cx="38%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#DC9090"/>
+      <stop offset="40%" stop-color="#C66060"/>
+      <stop offset="100%" stop-color="#A03838"/>
+    </radialGradient>
+    <filter id="sheen"><feGaussianBlur stdDeviation="4"/></filter>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <ellipse cx="400" cy="480" rx="290" ry="260" fill="url(#swatch)" opacity="0.94"/>
+  <ellipse cx="400" cy="480" rx="290" ry="260" fill="none" stroke="#A84040" stroke-width="1.5" opacity="0.4"/>
+  <ellipse cx="330" cy="380" rx="90" ry="50" fill="#F0B0B0" opacity="0.5" filter="url(#sheen)" transform="rotate(-20,330,380)"/>
+  <text x="400" y="840" font-family="Georgia, serif" font-size="28" fill="#782828" text-anchor="middle" letter-spacing="6" opacity="0.7">ENCOURAGE</text>
+  <text x="400" y="878" font-family="Georgia, serif" font-size="16" fill="#984040" text-anchor="middle" letter-spacing="3" opacity="0.5">deep coral red</text>
+</svg>

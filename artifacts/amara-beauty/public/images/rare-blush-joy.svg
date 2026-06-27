@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#F9EDE8"/>
+      <stop offset="100%" stop-color="#F0DDD7"/>
+    </radialGradient>
+    <radialGradient id="swatch" cx="38%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#F2C4BE"/>
+      <stop offset="40%" stop-color="#E8A0A0"/>
+      <stop offset="100%" stop-color="#C87878"/>
+    </radialGradient>
+    <filter id="blur1"><feGaussianBlur stdDeviation="18"/></filter>
+    <filter id="sheen"><feGaussianBlur stdDeviation="4"/></filter>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <ellipse cx="400" cy="480" rx="290" ry="260" fill="url(#swatch)" opacity="0.92"/>
+  <ellipse cx="400" cy="480" rx="290" ry="260" fill="none" stroke="#D08888" stroke-width="1.5" opacity="0.4"/>
+  <ellipse cx="330" cy="380" rx="90" ry="50" fill="#FADADC" opacity="0.55" filter="url(#sheen)" transform="rotate(-20,330,380)"/>
+  <ellipse cx="400" cy="480" rx="310" ry="280" fill="none" stroke="#C87878" stroke-width="0.5" opacity="0.2"/>
+  <text x="400" y="840" font-family="Georgia, serif" font-size="28" fill="#8B5050" text-anchor="middle" letter-spacing="6" opacity="0.7">JOY</text>
+  <text x="400" y="878" font-family="Georgia, serif" font-size="16" fill="#A06868" text-anchor="middle" letter-spacing="3" opacity="0.5">soft peachy pink</text>
+</svg>
