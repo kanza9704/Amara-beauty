@@ -1,0 +1,196 @@
+# Fix Shade Selection State Sync (Critical Bug)
+
+The shade selector UI is rendering correctly, but the product image state is not synchronized with the selected shade.
+
+This must behave exactly like Sephora.
+
+## Problem
+
+When clicking a shade bubble:
+
+* the active bubble changes
+* BUT the hero image stays the same
+
+This is incorrect.
+
+---
+
+## Required Behaviour
+
+When any shade is selected:
+
+1. Update the active shade state.
+2. Reset the gallery index to image 0.
+3. Replace the hero image with the hero image belonging to that shade.
+4. Replace the thumbnail gallery with the images belonging to that shade.
+5. Update the shade name.
+6. Update the shade description.
+7. Update the selected thumbnail border.
+8. Update the browser URL with the selected shade (without full page reload if routing supports it).
+
+---
+
+## Data Structure
+
+Each product with shades must store images per shade instead of sharing one gallery.
+
+Example:
+
+```ts
+interface ShadeVariant {
+  name: string;
+  color: string;
+  description: string;
+  images: string[];
+}
+
+interface Product {
+  ...
+  shades: ShadeVariant[];
+}
+```
+
+Example:
+
+```ts
+shades: [
+{
+name: "Fenty Glow",
+color: "#C78663",
+description: "Warm peachy nude",
+images: [
+"/images/fenty-glow-1.jpg",
+"/images/fenty-glow-2.jpg",
+"/images/fenty-glow-3.jpg",
+"/images/fenty-glow-4.jpg"
+]
+},
+{
+name: "Hot Chocolit",
+color: "#6B3E2D",
+description: "Rich chocolate brown",
+images: [
+"/images/hot-chocolit-1.jpg",
+"/images/hot-chocolit-2.jpg",
+"/images/hot-chocolit-3.jpg",
+"/images/hot-chocolit-4.jpg"
+]
+}
+]
+```
+
+---
+
+## React State
+
+```tsx
+const [selectedShade, setSelectedShade] = useState(product.shades[0]);
+
+const [selectedImageIndex, setSelectedImageIndex] = useState(0);
+
+const gallery = selectedShade.images;
+```
+
+---
+
+## Shade Click Handler
+
+```tsx
+const handleShadeSelect = (shade: ShadeVariant) => {
+setSelectedShade(shade);
+setSelectedImageIndex(0);
+};
+```
+
+---
+
+## Hero Image
+
+Never render:
+
+```tsx
+product.images[selectedImageIndex]
+```
+
+Instead render:
+
+```tsx
+selectedShade.images[selectedImageIndex]
+```
+
+---
+
+## Thumbnail Gallery
+
+Never render the global product gallery.
+
+Always render:
+
+```tsx
+selectedShade.images.map(...)
+```
+
+---
+
+## Thumbnail Click
+
+```tsx
+onClick={() => setSelectedImageIndex(index)}
+```
+
+---
+
+## Fix Initial Load
+
+On page load:
+
+The default selected shade must match the hero image.
+
+Do not allow:
+
+Active shade:
+Fenty Glow
+
+Hero:
+Red lipstick
+
+Correct behaviour:
+
+Active shade:
+Fenty Glow
+
+Hero:
+Fenty Glow hero image
+
+Gallery:
+Fenty Glow gallery
+
+---
+
+## Products That Must Be Verified
+
+* Fenty Gloss Bomb
+* Fenty Eaze Drop
+* Fenty Stunna Lip Paint
+* Rare Beauty Soft Pinch Blush
+* Huda FauxFilter Foundation
+* Huda Concealer
+* Charlotte Tilbury Hollywood Flawless Filter
+
+---
+
+## Acceptance Criteria
+
+✅ Clicking a shade instantly changes the hero image.
+
+✅ Clicking a shade changes the thumbnail gallery.
+
+✅ Thumbnail border resets to the first image.
+
+✅ Shade label updates.
+
+✅ No page refresh.
+
+✅ No stale images.
+
+✅ Behaviour matches Sephora product pages exactly.
