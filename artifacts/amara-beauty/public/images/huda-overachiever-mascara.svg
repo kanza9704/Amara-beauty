@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 900">
+  <defs>
+    <linearGradient id="tube" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#1a1a1a"/><stop offset="40%" stop-color="#2a2a2a"/><stop offset="100%" stop-color="#111"/></linearGradient>
+    <linearGradient id="cap" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#c8a840"/><stop offset="50%" stop-color="#e8c850"/><stop offset="100%" stop-color="#a88830"/></linearGradient>
+    <radialGradient id="bg"><stop offset="0%" stop-color="#f8f4f0"/><stop offset="100%" stop-color="#ede8e4"/></radialGradient>
+  </defs>
+  <rect width="400" height="900" fill="url(#bg)"/>
+  <rect x="145" y="60" width="110" height="240" rx="18" fill="url(#cap)"/>
+  <rect x="155" y="300" width="90" height="460" rx="10" fill="url(#tube)"/>
+  <rect x="160" y="304" width="25" height="450" rx="4" fill="white" opacity=".08"/>
+  <rect x="155" y="740" width="90" height="24" fill="#c8a840" opacity=".6"/>
+  <text x="200" y="820" font-family="Georgia,serif" font-size="15" fill="#333" text-anchor="middle" letter-spacing="3" opacity=".8">HUDA BEAUTY</text>
+  <text x="200" y="846" font-family="Georgia,serif" font-size="10" fill="#666" text-anchor="middle" letter-spacing="2" opacity=".6">OVERACHIEVER MASCARA</text>
+</svg>

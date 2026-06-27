@@ -418,7 +418,7 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
   const [mobileSidebar,   setMobileSidebar]    = useState(false);
   const [page,            setPage]             = useState(1);
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
-  const [searchText, setSearchText] = useState("");
+  const [searchText, setSearchText] = useState(() => searchParams.get("q") || "");
 
   // ── New filter states ──────────────────────────────────────────────────
   const [filterVegan,        setFilterVegan]       = useState(false);
@@ -435,16 +435,18 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
     const cat = searchParams.get("category") || "all";
     const sub = searchParams.get("subcategory") || "all";
     const br  = searchParams.get("brand") || "";
+    const q   = searchParams.get("q") || "";
     setCategory(cat);
     setSubcategory(sub);
     setSelectedBrands(br ? new Set([br]) : new Set());
+    setSearchText(q);
   }, [searchParams]);
 
   const brands = getBrands();
 
   // Reset page whenever any filter changes
   useEffect(() => { setPage(1); },
-    [category, subcategory, selectedBrands, priceRange, sort, filterVegan, filterCrueltyFree, filterSPF, skinTypes, skinConcerns, finishes, coverages, undertones, keyIngredients]);
+    [category, subcategory, selectedBrands, priceRange, sort, filterVegan, filterCrueltyFree, filterSPF, skinTypes, skinConcerns, finishes, coverages, undertones, keyIngredients, searchText]);
 
   const toggleSection   = useCallback((id: string) => {
     setOpenSections(prev => { const n = new Set(prev); n.has(id) ? n.delete(id) : n.add(id); return n; });

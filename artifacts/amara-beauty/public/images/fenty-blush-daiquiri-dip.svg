@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000">
+  <defs>
+    <radialGradient id="bg"><stop offset="0%" stop-color="#fceff1"/><stop offset="100%" stop-color="#fbe8eb"/></radialGradient>
+    <radialGradient id="sw" cx="38%" cy="35%" r="65%"><stop offset="0%" stop-color="#eea4af"/><stop offset="45%" stop-color="#E88090"/><stop offset="100%" stop-color="#a75c68"/></radialGradient>
+    <filter id="sh"><feGaussianBlur stdDeviation="5"/></filter>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <ellipse cx="400" cy="475" rx="295" ry="268" fill="url(#sw)" opacity=".93"/>
+  <ellipse cx="335" cy="372" rx="95" ry="52" fill="#f2b5bf" opacity=".5" filter="url(#sh)" transform="rotate(-18,335,372)"/>
+  <text x="400" y="838" font-family="Georgia,serif" font-size="24" fill="#a25a65" text-anchor="middle" letter-spacing="3" opacity=".8">Daiquiri Dip</text>
+  <text x="400" y="876" font-family="Georgia,serif" font-size="14" fill="#a25a65" text-anchor="middle" letter-spacing="2" opacity=".6">soft bubblegum pink</text>
+</svg>

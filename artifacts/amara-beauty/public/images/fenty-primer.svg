@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 900">
+  <defs>
+    <linearGradient id="bottle" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#d4ccc8"/><stop offset="30%" stop-color="#f0ede8"/><stop offset="100%" stop-color="#c8c0bc"/></linearGradient>
+    <linearGradient id="cap" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#1a1a1a"/><stop offset="50%" stop-color="#2a2a2a"/><stop offset="100%" stop-color="#111"/></linearGradient>
+    <radialGradient id="bg"><stop offset="0%" stop-color="#f8f4f0"/><stop offset="100%" stop-color="#ede8e4"/></radialGradient>
+  </defs>
+  <rect width="400" height="900" fill="url(#bg)"/>
+  <rect x="140" y="40" width="120" height="60" rx="8" fill="url(#cap)"/>
+  <rect x="155" y="95" width="90" height="20" rx="4" fill="#888"/>
+  <rect x="140" y="110" width="120" height="540" rx="20" fill="url(#bottle)"/>
+  <rect x="148" y="118" width="28" height="520" rx="6" fill="white" opacity=".3"/>
+  <rect x="140" y="590" width="120" height="36" fill="#d4a840" opacity=".8"/>
+  <text x="200" y="613" font-family="Georgia,serif" font-size="11" fill="white" text-anchor="middle" letter-spacing="2">PRIMER</text>
+  <text x="200" y="800" font-family="Georgia,serif" font-size="15" fill="#333" text-anchor="middle" letter-spacing="3" opacity=".8">FENTY BEAUTY</text>
+  <text x="200" y="826" font-family="Georgia,serif" font-size="10" fill="#666" text-anchor="middle" letter-spacing="2" opacity=".6">PRO FILT'R INSTANT RETOUCH PRI</text>
+</svg>
