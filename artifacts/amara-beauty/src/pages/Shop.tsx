@@ -418,6 +418,7 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
   const [mobileSidebar,   setMobileSidebar]    = useState(false);
   const [page,            setPage]             = useState(1);
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
+  const [searchText, setSearchText] = useState("");
 
   // ── New filter states ──────────────────────────────────────────────────
   const [filterVegan,        setFilterVegan]       = useState(false);
@@ -461,7 +462,7 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
     setFilterVegan(false); setFilterCrueltyFree(false); setFilterSPF(false);
     setSkinTypes(new Set()); setSkinConcerns(new Set());
     setFinishes(new Set()); setCoverages(new Set()); setUndertones(new Set());
-    setKeyIngredients(new Set());
+    setKeyIngredients(new Set()); setSearchText("");
   }, []);
 
   const activeFilterCount = useMemo(() => {
@@ -508,6 +509,17 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
     if (keyIngredients.size > 0)
       list = list.filter(p => p.keyIngredients?.some(i => keyIngredients.has(i)));
 
+    if (searchText.trim()) {
+      const q = searchText.trim().toLowerCase();
+      list = list.filter(p =>
+        p.name.toLowerCase().includes(q) ||
+        p.brand.toLowerCase().includes(q) ||
+        p.subcategory?.toLowerCase().includes(q) ||
+        p.description?.toLowerCase().includes(q) ||
+        p.tags?.some(t => t.toLowerCase().includes(q))
+      );
+    }
+
     if (sort === "price-low")    list.sort((a, b) => a.price - b.price);
     else if (sort === "price-high")   list.sort((a, b) => b.price - a.price);
     else if (sort === "newest")       list.sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0));
@@ -515,7 +527,7 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
     else if (sort === "top-rated")    list.sort((a, b) => b.rating - a.rating);
 
     return list;
-  }, [category, subcategory, selectedBrands, priceRange, sort, defaultFilter, filterVegan, filterCrueltyFree, filterSPF, skinTypes, skinConcerns, finishes, coverages, undertones, keyIngredients]);
+  }, [category, subcategory, selectedBrands, priceRange, sort, defaultFilter, filterVegan, filterCrueltyFree, filterSPF, skinTypes, skinConcerns, finishes, coverages, undertones, keyIngredients, searchText]);
 
   const pageCount        = Math.ceil(filteredProducts.length / PER_PAGE);
   const paginatedProducts = filteredProducts.slice((page - 1) * PER_PAGE, page * PER_PAGE);
@@ -783,7 +795,7 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
             display: "flex", alignItems: "center", justifyContent: "space-between",
             padding: "20px 0", borderBottom: "1px solid #e5e5e5", gap: "12px", flexWrap: "wrap",
           }}>
-            <div style={{ display: "flex", alignItems: "center", gap: "20px" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "20px", flexWrap: "wrap", flex: 1, minWidth: 0 }}>
               {/* Toggle filter button */}
               <button
                 onClick={() => setSidebarOpen(!sidebarOpen)}
@@ -793,6 +805,7 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
                   padding: "0 16px", height: "44px", cursor: "pointer",
                   fontSize: "11px", fontWeight: 700, color: "#1a1a1a",
                   letterSpacing: "0.08em", textTransform: "uppercase",
+                  flexShrink: 0,
                 }}
                 className="hidden md:flex"
               >
@@ -809,10 +822,48 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
                 )}
               </button>
 
+              {/* Search input */}
+              <div style={{ position: "relative", flex: 1, maxWidth: "340px", minWidth: "160px" }}>
+                <svg
+                  style={{ position: "absolute", left: "12px", top: "50%", transform: "translateY(-50%)", width: "14px", height: "14px", color: "#aaa", pointerEvents: "none" }}
+                  viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2"
+                >
+                  <circle cx="8.5" cy="8.5" r="5.5" />
+                  <path d="M13 13l3 3" strokeLinecap="round" />
+                </svg>
+                <input
+                  type="text"
+                  placeholder="Search products..."
+                  value={searchText}
+                  onChange={e => { setSearchText(e.target.value); setPage(1); }}
+                  style={{
+                    width: "100%", height: "44px",
+                    paddingLeft: "36px", paddingRight: searchText ? "32px" : "12px",
+                    border: "1px solid #d9d9d9", background: "#fff",
+                    fontSize: "13px", color: "#1a1a1a",
+                    outline: "none", boxSizing: "border-box",
+                  }}
+                  onFocus={e => { e.currentTarget.style.borderColor = "#1a1a1a"; }}
+                  onBlur={e => { e.currentTarget.style.borderColor = "#d9d9d9"; }}
+                />
+                {searchText && (
+                  <button
+                    onClick={() => { setSearchText(""); setPage(1); }}
+                    style={{
+                      position: "absolute", right: "8px", top: "50%", transform: "translateY(-50%)",
+                      background: "none", border: "none", cursor: "pointer", padding: "4px",
+                      display: "flex", alignItems: "center",
+                    }}
+                  >
+                    <X style={{ width: "13px", height: "13px", color: "#888" }} />
+                  </button>
+                )}
+              </div>
+
               {/* Product count */}
-              <span style={{ fontSize: "26px", fontWeight: 700, color: "#1a1a1a", lineHeight: 1 }}>
+              <span style={{ fontSize: "24px", fontWeight: 700, color: "#1a1a1a", lineHeight: 1, flexShrink: 0 }}>
                 {filteredProducts.length}
-                <span style={{ fontSize: "14px", fontWeight: 400, color: "#888", marginLeft: "8px" }}>
+                <span style={{ fontSize: "13px", fontWeight: 400, color: "#888", marginLeft: "6px" }}>
                   Products
                 </span>
               </span>

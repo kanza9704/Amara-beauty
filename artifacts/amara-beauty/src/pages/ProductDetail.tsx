@@ -7,7 +7,7 @@ import { Heart, Star, ChevronDown, ChevronUp, RotateCcw, ZoomIn, X, ChevronLeft,
 import ProductCard from "../components/ProductCard";
 import { useToast } from "@/hooks/use-toast";
 
-type Tab = "description" | "howToUse" | "ingredients" | "reviews";
+type Tab = "description" | "howToUse" | "ingredients" | "benefits" | "shipping" | "reviews";
 
 const GALLERY_LABELS = ["Bottle", "Packaging", "Swatches", "Texture", "Angle", "Lifestyle"];
 
@@ -85,11 +85,13 @@ export default function ProductDetail() {
   const shadeDesc = product.shadeDescriptions?.[selectedShade];
   const shadeCount = product.shades?.length ?? 0;
 
-  const tabs: { key: Tab; label: string; content: string | undefined }[] = [
-    { key: "description", label: "Details",      content: product.description },
-    { key: "howToUse",    label: "How to Use",   content: product.howToUse },
-    { key: "ingredients", label: "Ingredients",  content: product.ingredients },
-    { key: "reviews",     label: `Reviews (${product.reviews})`, content: undefined },
+  const tabs: { key: Tab; label: string; content?: string; listContent?: string[] }[] = [
+    { key: "description", label: "Details",       content: product.description },
+    { key: "howToUse",    label: "How to Use",    content: product.howToUse },
+    { key: "ingredients", label: "Ingredients",   content: product.ingredients },
+    { key: "benefits",    label: "Benefits",      listContent: product.benefits },
+    { key: "shipping",    label: "Shipping",      content: product.shippingInfo },
+    { key: "reviews",     label: `Reviews (${product.reviews})` },
   ];
 
   // Escape key closes zoom
@@ -540,9 +542,9 @@ export default function ProductDetail() {
 
         {/* ── Accordion Tabs ───────────────────────────────── */}
         <div style={{ marginTop: "56px", borderTop: "1px solid #e5e5e5" }}>
-          {tabs.map(({ key, label, content }) => {
+          {tabs.map(({ key, label, content, listContent }) => {
             const isOpen = openTab === key;
-            const hasContent = key === "reviews" || !!content;
+            const hasContent = key === "reviews" || !!content || (listContent && listContent.length > 0);
             if (!hasContent) return null;
             return (
               <div key={key} style={{ borderBottom: "1px solid #e5e5e5" }}>
@@ -577,6 +579,19 @@ export default function ProductDetail() {
                         <span style={{ fontSize: "15px", fontWeight: 700, color: "#1a1a1a" }}>{product.rating} / 5</span>
                         <span style={{ fontSize: "13px", color: "#888" }}>Based on {product.reviews} reviews</span>
                       </div>
+                    ) : key === "benefits" && listContent && listContent.length > 0 ? (
+                      <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: "10px" }}>
+                        {listContent.map((benefit, i) => (
+                          <li key={i} style={{ display: "flex", alignItems: "flex-start", gap: "10px", fontSize: "14px", color: "#555", lineHeight: 1.6 }}>
+                            <span style={{
+                              flexShrink: 0, marginTop: "5px",
+                              width: "6px", height: "6px", borderRadius: "50%",
+                              background: "#c9a84c", display: "inline-block",
+                            }} />
+                            {benefit}
+                          </li>
+                        ))}
+                      </ul>
                     ) : (
                       <p style={{ fontSize: "14px", lineHeight: 1.75, color: "#555", margin: 0 }}>{content}</p>
                     )}
