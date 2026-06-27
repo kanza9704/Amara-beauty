@@ -193,7 +193,7 @@ export const products: Product[] = [
   { id: "fenty-5",  name: "Snap Shadows Mix & Match Eyeshadow Palette", brand: "Fenty Beauty", category: "Makeup", subcategory: "Eyeshadow", price: 36.0, rating: 4.8, reviews: 760,  image: "/images/huda-easy-bake-official.jpg", isNew: true, description: "Six versatile eyeshadow shades in a click-shut, stackable compact. Matte to shimmer in one swipe." },
   { id: "fenty-6",  name: "Killawatt Freestyle Highlighter", brand: "Fenty Beauty", category: "Makeup", subcategory: "Highlighter", price: 36.0, rating: 4.9, reviews: 2100, image: "/images/fenty-gloss-bomb-official.png", isBestSeller: true, description: "A buttery, blendable glow that delivers an otherworldly luminous sheen.", shades: ["Trophy Wife","Lightning Dust","Moscow Mule"] },
   { id: "fenty-7",  name: "Pro Filt'r Instant Retouch Primer", brand: "Fenty Beauty", category: "Makeup", subcategory: "Primer",    price: 32.0, rating: 4.7, reviews: 1050, image: "/images/ct-hollywood-flawless-filter.jpg",    description: "Silicone-free primer that minimises the look of pores and evens skin texture." },
-  { id: "fenty-8",  name: "Match Stix Matte Skinstick", brand: "Fenty Beauty", category: "Makeup", subcategory: "Concealer", price: 28.0, rating: 4.6, reviews: 680,  image: "/images/huda-fauxfilter-official.jpg", description: "Creamy, blendable stick concealer in a magnetic closure for on-the-go touch-ups.", shades: ["Vanilla","Almond","Truffle","Mahogany"] },
+  { id: "fenty-8",  name: "Match Stix Matte Skinstick", brand: "Fenty Beauty", category: "Makeup", subcategory: "Concealer", price: 28.0, rating: 4.6, reviews: 680,  image: "/images/fenty-match-stix-official.jpg", description: "Creamy, blendable stick concealer in a magnetic closure for on-the-go touch-ups.", shades: ["Vanilla","Almond","Truffle","Mahogany"] },
   { id: "fenty-9",  name: "Cheeks Out Freestyle Cream Blush", brand: "Fenty Beauty", category: "Makeup", subcategory: "Blush",     price: 26.0, rating: 4.8, reviews: 520,  image: "/images/rare-beauty-soft-pinch-blush.jpg",     isNew: true, description: "Buildable, blendable cream blush for a natural flush of colour.", shades: ["Crushcrush Clementine","Daiquiri Dip","Strawberry Drip"] },
   { id: "fenty-10", name: "Sun Stalkr Instant Warmth Bronzer", brand: "Fenty Beauty", category: "Makeup", subcategory: "Bronzer",   price: 36.0, rating: 4.7, reviews: 430,  image: "/images/huda-easy-bake-official.jpg",   description: "Pigment-rich powder bronzer gives a sun-kissed glow.", shades: ["Bajan Gyal","Hot Bikini","Private Island"] },
   { id: "fenty-11", name: "Invisimatte Blotting Paper", brand: "Fenty Beauty", category: "Makeup", subcategory: "Powder",    price: 16.0, rating: 4.6, reviews: 890,  image: "/images/huda-easy-bake-official.jpg",    description: "Individually wrapped, biodegradable blotting papers that instantly matte shine." },
@@ -215,11 +215,11 @@ export const products: Product[] = [
 
   // ── COSRX ─────────────────────────────────────────────────────────────────
   { id: "cosrx-1", name: "Advanced Snail 96 Mucin Power Essence", brand: "COSRX", category: "Skincare", subcategory: "Essences",     price: 25.0, rating: 4.9, reviews: 3200, image: "/images/cosrx-snail-96-packshot.jpg", isBestSeller: true, description: "96% snail secretion filtrate essence that intensely hydrates, soothes and repairs the skin barrier overnight." },
-  { id: "cosrx-2", name: "AHA/BHA Clarifying Treatment Toner",   brand: "COSRX", category: "Skincare", subcategory: "Toners",       price: 20.0, rating: 4.7, reviews: 1540, image: "/images/cosrx-propolis-toner-official.jpg",          description: "Gentle exfoliating toner with AHA & BHA acids to visibly refine pores and brighten dull skin." },
+  { id: "cosrx-2", name: "AHA/BHA Clarifying Treatment Toner",   brand: "COSRX", category: "Skincare", subcategory: "Toners",       price: 20.0, rating: 4.7, reviews: 1540, image: "/images/cosrx-aha-bha-toner-official.jpg",          description: "Gentle exfoliating toner with AHA & BHA acids to visibly refine pores and brighten dull skin." },
   { id: "cosrx-3", name: "Low pH Good Morning Gel Cleanser",     brand: "COSRX", category: "Skincare", subcategory: "Cleansers",    price: 14.0, rating: 4.9, reviews: 4500, image: "/images/cosrx-cleanser-official.jpg",       isBestSeller: true, description: "Mild, low-pH gel cleanser with tea tree oil that removes impurities without stripping the skin's natural moisture." },
   { id: "cosrx-4", name: "Advanced Snail 92 All In One Cream",   brand: "COSRX", category: "Skincare", subcategory: "Moisturizers", price: 22.0, rating: 4.8, reviews: 2800, image: "/images/cosrx-snail-cream-official.png",    isBestSeller: true, description: "92% snail secretion filtrate in a lightweight, soothing all-in-one cream that repairs and deeply moisturises skin." },
   { id: "cosrx-5", name: "The Niacinamide 15 Serum",             brand: "COSRX", category: "Skincare", subcategory: "Serums",       price: 24.0, rating: 4.7, reviews: 920,  image: "/images/cosrx-snail-96-packshot.jpg", isNew: true, description: "15% niacinamide serum that visibly minimises pores, controls excess sebum and brightens uneven skin tone." },
-  { id: "cosrx-6", name: "Full Fit Propolis Synergy Toner",      brand: "COSRX", category: "Skincare", subcategory: "Toners",       price: 28.0, rating: 4.6, reviews: 760,  image: "/images/cosrx-propolis-toner-official.jpg",          description: "72.6% black propolis extract toner that deeply nourishes, protects and adds a radiant glow." },
+  { id: "cosrx-6", name: "Full Fit Propolis Synergy Toner",      brand: "COSRX", category: "Skincare", subcategory: "Toners",       price: 28.0, rating: 4.6, reviews: 760,  image: "/images/cosrx-propolis-toner-v2-official.jpg",          description: "72.6% black propolis extract toner that deeply nourishes, protects and adds a radiant glow." },
   { id: "cosrx-7", name: "Aloe Soothing Sun Cream SPF50+",       brand: "COSRX", category: "Skincare", subcategory: "Sunscreens",   price: 18.0, rating: 4.7, reviews: 1200, image: "/images/boj-relief-sun-official.png",      description: "Lightweight SPF50+ PA+++ sun cream with aloe vera leaf extract for soothing, non-greasy UV protection — perfect under makeup." },
   { id: "cosrx-8", name: "Pure Fit Cica Cleanser",               brand: "COSRX", category: "Skincare", subcategory: "Cleansers",    price: 16.0, rating: 4.8, reviews: 1100, image: "/images/cosrx-cleanser-official.jpg",       isNew: true, description: "Centella asiatica gel cleanser that calms redness, nourishes and soothes sensitive and acne-prone skin." },
 
@@ -727,7 +727,7 @@ export const products: Product[] = [
     price: 128.0,
     rating: 4.8,
     reviews: 3600,
-    image: "/images/chanel-chance-official.jpg",
+    image: "/images/lancome-la-vie-est-belle-v2.jpg",
     description: "A joyful, luminous floral-gourmand fragrance. A sparkling iris heart blooms above a rich jasmine and orange blossom accord, resting on warm praline and sandalwood. Life is beautiful.",
   },
   {
@@ -754,7 +754,7 @@ export const products: Product[] = [
     price: 115.0,
     rating: 4.9,
     reviews: 5100,
-    image: "/images/ysl-black-opium-official.jpg",
+    image: "/images/ysl-black-opium-v2-official.jpg",
     isBestSeller: true,
     description: "An addictive, bold gourmand fragrance. The edgy, seductive blend opens with vibrant coffee and pear, blooms into floral jasmine and then melts into warm vanilla and white musk. The ultimate evening scent.",
   },
