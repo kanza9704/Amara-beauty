@@ -5,6 +5,7 @@ export interface Product {
   category: "Makeup" | "Skincare" | "Perfume" | "Body Care";
   subcategory: string;
   price: number;
+  originalPrice?: number;
   rating: number;
   reviews: number;
   image: string;
@@ -19,6 +20,15 @@ export interface Product {
   images?: string[];
   shadeImages?: Record<string, string[]>;
   tags?: string[];
+  vegan?: boolean;
+  crueltyFree?: boolean;
+  hasSPF?: boolean;
+  finish?: "Matte" | "Dewy" | "Natural" | "Satin" | "Luminous" | "Shimmer" | "Glitter";
+  coverage?: "Sheer" | "Light" | "Medium" | "Full";
+  undertone?: "Warm" | "Cool" | "Neutral" | "Universal";
+  skinType?: Array<"Dry" | "Oily" | "Combination" | "Normal" | "Sensitive" | "All Skin Types">;
+  skinConcern?: Array<"Acne" | "Dark Spots" | "Aging" | "Hydration" | "Redness" | "Uneven Texture" | "Pores" | "Brightening">;
+  keyIngredients?: string[];
 }
 
 export const products: Product[] = [

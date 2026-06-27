@@ -1,0 +1,193 @@
+Build and finish the Amara Beauty ecommerce website to production quality.
+
+Do not redesign the branding. Keep the Amara Beauty logo, colors, and identity, but make the user experience equal to Sephora.
+
+GENERAL
+
+* Fix all UI inconsistencies.
+* Remove placeholder content.
+* Use official product photography only.
+* Make every page fully responsive.
+* No broken links.
+* No duplicated products.
+* Optimize performance and lazy-load images.
+
+HOME PAGE
+
+* Editorial hero slider with autoplay.
+* Featured Brands section.
+* Best Sellers carousel.
+* New Arrivals carousel.
+* Korean Skincare collection.
+* Makeup collection.
+* Fragrance collection.
+* Body Care collection.
+* Beauty Services section.
+* Testimonials.
+* Newsletter.
+* Instagram gallery.
+* Trust badges.
+* Footer with all links.
+
+MEGA MENU
+Create a full-width Sephora-style mega menu.
+
+MAKEUP
+
+* Face
+* Eyes
+* Lips
+* Brushes
+* Tools
+* New
+* Best Sellers
+
+SKINCARE
+
+* Cleansers
+* Toners
+* Serums
+* Moisturizers
+* SPF
+* Masks
+
+FRAGRANCE
+
+* Women's
+* Men's
+* Unisex
+* Gift Sets
+
+BODY CARE
+
+* Lotion
+* Body Wash
+* Scrubs
+* Oils
+
+HAIR CARE
+
+* Shampoo
+* Conditioner
+* Treatments
+* Styling
+
+BRANDS
+Display every available brand.
+
+SHOP PAGE
+
+* Sticky filter sidebar.
+* Accordion filters.
+* Product count.
+* Sort dropdown.
+* Active filter chips.
+* 4-column desktop grid.
+* Mobile drawer filters.
+
+PRODUCT CARDS
+
+* Official brand image.
+* Hover image swap.
+* Wishlist button.
+* Rating.
+* Review count.
+* Price.
+* Discount price.
+* NEW badge.
+* BESTSELLER badge.
+* Add to Bag animation.
+
+PRODUCT DETAIL PAGE
+
+* Large image gallery.
+* Thumbnail navigation.
+* Zoom.
+* Shade selector.
+* Shade changes product images.
+* Shade descriptions.
+* Texture gallery.
+* Swatch gallery.
+* Ingredients.
+* Benefits.
+* Reviews.
+* Questions.
+* Related products.
+* Recently viewed.
+
+PRODUCT IMAGES
+Replace every placeholder with official product photography.
+
+Each product should contain:
+
+* Hero image
+* Packaging image
+* Texture image
+* Swatch image
+* Lifestyle image
+* Ingredient image (where available)
+
+BRANDS TO COMPLETE
+
+* Fenty Beauty
+* Charlotte Tilbury
+* Huda Beauty
+* Rare Beauty
+* Dior Beauty
+* Chanel Beauty
+* YSL Beauty
+* Kayali
+* COSRX
+* Beauty of Joseon
+* Anua
+* Biodance
+* Aestura
+* Sol de Janeiro
+* Laneige
+* Dr.Jart+
+* TIRTIR
+* Medicube
+* SKIN1004
+* Round Lab
+* Mixsoon
+
+SEARCH
+
+* Instant search.
+* Brand search.
+* Product search.
+* Category search.
+
+WISHLIST
+
+* Save products.
+* Remove products.
+* Wishlist page.
+
+CART
+
+* Slide cart.
+* Quantity controls.
+* Shipping progress.
+* Promo code.
+* Recommended products.
+
+CHECKOUT
+
+* Shipping address.
+* Delivery methods.
+* Payment methods.
+* Order summary.
+* Confirmation page.
+
+ACCOUNT
+
+* Login.
+* Register.
+* Order history.
+* Saved addresses.
+* Wishlist.
+* Profile.
+
+FINAL GOAL
+The website should feel as polished as Sephora, Space NK, or Cult Beauty while keeping the Amara Beauty brand identity. Every page should look complete, professional, and ready for production.
