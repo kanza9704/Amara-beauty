@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600"><defs>
+  <radialGradient id="dl" cx="50%" cy="50%" r="65%"><stop offset="0%" stop-color="#3A1C20"/><stop offset="100%" stop-color="#14080A"/></radialGradient>
+</defs>
+<rect width="400" height="600" fill="url(#dl)"/>
+<ellipse cx="80" cy="100" rx="50" ry="28" fill="#8B2038" opacity="0.55" transform="rotate(-20,80,100)"/>
+<ellipse cx="330" cy="500" rx="54" ry="30" fill="#7A1828" opacity="0.45" transform="rotate(20,330,500)"/>
+<ellipse cx="340" cy="120" rx="44" ry="24" fill="#9B2840" opacity="0.4" transform="rotate(10,340,120)"/>
+<image href="/images/miss-dior-official.jpg" x="120" y="100" width="160" height="360" preserveAspectRatio="xMidYMid meet" style="display:none"/>
+<text x="200" y="300" text-anchor="middle" font-family="Georgia,serif" font-size="16" fill="rgba(255,200,210,0.7)" font-style="italic">Miss Dior</text>
+<text x="200" y="328" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="rgba(255,180,190,0.5)" letter-spacing="3">DIOR</text>
+</svg>

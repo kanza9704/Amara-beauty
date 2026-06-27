@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600"><defs>
+  <linearGradient id="lib" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#FFF6F8"/><stop offset="100%" stop-color="#F0DDE8"/></linearGradient>
+  <linearGradient id="lig" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E8C0C8"/><stop offset="100%" stop-color="#C098A8"/></linearGradient>
+</defs>
+<rect width="400" height="600" fill="#F0EEE8"/>
+<!-- Iconic rectangular flat bottle with faceted front -->
+<rect x="145" y="100" width="110" height="330" rx="3" fill="url(#lib)" filter="drop-shadow(3px 8px 14px rgba(0,0,0,0.14))"/>
+<rect x="150" y="107" width="16" height="316" rx="2" fill="rgba(255,255,255,0.44)"/>
+<rect x="145" y="84" width="110" height="18" rx="2" fill="url(#lig)"/>
+<rect x="167" y="50" width="66" height="36" rx="14" fill="url(#lib)"/>
+<ellipse cx="200" cy="40" rx="30" ry="22" fill="url(#lig)"/>
+<text x="200" y="260" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#6A3848" letter-spacing="3">LANCÔME</text>
+<text x="200" y="282" text-anchor="middle" font-family="Georgia,serif" font-size="14" fill="#8A5868" font-style="italic">Idôle</text>
+<text x="200" y="302" text-anchor="middle" font-family="Georgia,serif" font-size="7" fill="#A07888" font-style="italic">Eau de Parfum</text>
+<ellipse cx="200" cy="432" rx="48" ry="6" fill="rgba(0,0,0,0.09)"/>
+</svg>

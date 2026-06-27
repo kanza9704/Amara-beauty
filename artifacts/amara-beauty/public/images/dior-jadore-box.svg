@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600"><rect width="400" height="600" fill="#FAF8F6"/>
+<rect x="100" y="110" width="200" height="280" rx="2" fill="#FAF5EC" stroke="#C9A030" stroke-width="1"/>
+<rect x="100" y="110" width="200" height="8" fill="#C9A030"/>
+<rect x="100" y="382" width="200" height="8" fill="#C9A030"/>
+<text x="200" y="252" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#8B6820" letter-spacing="4">DIOR</text>
+<text x="200" y="282" text-anchor="middle" font-family="Georgia,serif" font-size="16" fill="#A08030" letter-spacing="1" font-style="italic">J'adore</text>
+<line x1="130" y1="298" x2="270" y2="298" stroke="#C9A030" stroke-width="0.8"/>
+<text x="200" y="318" text-anchor="middle" font-family="Georgia,serif" font-size="7.5" fill="#B09840" font-style="italic">Eau de Parfum · 50 ml</text>
+<ellipse cx="200" cy="420" rx="78" ry="8" fill="rgba(0,0,0,0.07)"/>
+</svg>

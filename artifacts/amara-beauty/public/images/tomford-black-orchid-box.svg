@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600"><rect width="400" height="600" fill="#FAF8F6"/>
+<rect x="100" y="110" width="200" height="290" rx="2" fill="#0A0508" filter="drop-shadow(3px 8px 16px rgba(0,0,0,0.25))"/>
+<rect x="100" y="110" width="200" height="10" fill="#C9A848"/>
+<rect x="100" y="390" width="200" height="10" fill="#C9A848"/>
+<text x="200" y="252" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="rgba(201,168,76,0.9)" letter-spacing="4">TOM FORD</text>
+<line x1="120" y1="266" x2="280" y2="266" stroke="#C9A84C" stroke-width="0.8" opacity="0.6"/>
+<text x="200" y="290" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="rgba(255,255,255,0.7)" letter-spacing="2.5">BLACK ORCHID</text>
+<text x="200" y="314" text-anchor="middle" font-family="Georgia,serif" font-size="7.5" fill="rgba(201,168,76,0.6)" font-style="italic">Eau de Parfum</text>
+<ellipse cx="200" cy="428" rx="78" ry="8" fill="rgba(0,0,0,0.1)"/>
+</svg>

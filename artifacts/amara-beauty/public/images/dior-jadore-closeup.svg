@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600"><defs>
+  <linearGradient id="jg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F0C850"/><stop offset="100%" stop-color="#906010"/></linearGradient>
+  <linearGradient id="jb2" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#FFF9EC"/><stop offset="100%" stop-color="#F0DCA8"/></linearGradient>
+</defs>
+<rect width="400" height="600" fill="#F0EEE8"/>
+<ellipse cx="200" cy="200" rx="100" ry="60" fill="url(#jg2)"/>
+<ellipse cx="168" cy="188" rx="22" ry="36" fill="rgba(255,255,255,0.2)"/>
+<circle cx="200" cy="300" r="60" fill="none" stroke="url(#jg2)" stroke-width="5"/>
+<circle cx="200" cy="300" r="36" fill="url(#jg2)" opacity="0.7"/>
+<text x="200" y="308" text-anchor="middle" font-family="Georgia,serif" font-size="14" fill="rgba(255,255,255,0.9)">DIOR</text>
+<rect x="80" y="380" width="240" height="180" fill="url(#jb2)"/>
+<rect x="92" y="390" width="28" height="160" fill="rgba(255,255,255,0.4)"/>
+<text x="200" y="474" text-anchor="middle" font-family="Georgia,serif" font-size="16" fill="#8B6820" font-style="italic">J'adore</text>
+</svg>

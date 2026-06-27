@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600"><defs>
+  <linearGradient id="vc2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E8C878"/><stop offset="100%" stop-color="#A88030"/></linearGradient>
+</defs>
+<rect width="400" height="600" fill="#F0EEE8"/>
+<!-- Zoomed cap/neck area -->
+<rect x="80" y="60" width="240" height="140" rx="6" fill="url(#vc2)"/>
+<rect x="90" y="68" width="34" height="124" rx="4" fill="rgba(255,255,255,0.22)"/>
+<rect x="100" y="200" width="200" height="60" rx="4" fill="#FFF3E6"/>
+<rect x="106" y="206" width="26" height="48" rx="3" fill="rgba(255,255,255,0.35)"/>
+<text x="200" y="238" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#8B6030" letter-spacing="3">VALENTINO</text>
+<rect x="80" y="260" width="240" height="200" rx="3" fill="#FFF3E6"/>
+<rect x="88" y="268" width="30" height="184" rx="2" fill="rgba(255,255,255,0.3)"/>
+<text x="200" y="360" text-anchor="middle" font-family="Georgia,serif" font-size="8" fill="#A08050" letter-spacing="2.5">DONNA</text>
+<text x="200" y="380" text-anchor="middle" font-family="Georgia,serif" font-size="8" fill="#A08050" letter-spacing="2.5">BORN IN ROMA</text>
+</svg>

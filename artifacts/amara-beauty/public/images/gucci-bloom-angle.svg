@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600"><defs>
+  <linearGradient id="gb" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#FFF8F8"/><stop offset="100%" stop-color="#F8E8E8"/></linearGradient>
+</defs>
+<rect width="400" height="600" fill="#F0EEE8"/>
+<rect x="150" y="120" width="100" height="300" rx="3" fill="url(#gb)" filter="drop-shadow(3px 8px 14px rgba(0,0,0,0.13))"/>
+<rect x="155" y="127" width="14" height="286" rx="2" fill="rgba(255,255,255,0.45)"/>
+<rect x="150" y="105" width="100" height="17" rx="2" fill="#D4A0B0"/>
+<rect x="168" y="72" width="64" height="35" rx="2" fill="url(#gb)"/>
+<rect x="162" y="30" width="76" height="44" rx="4" fill="#D4A0B0"/>
+<text x="200" y="270" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#6A4850" letter-spacing="3">GUCCI</text>
+<text x="200" y="292" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#8A6870" letter-spacing="2" font-style="italic">Bloom</text>
+<ellipse cx="200" cy="422" rx="44" ry="6" fill="rgba(0,0,0,0.09)"/>
+</svg>

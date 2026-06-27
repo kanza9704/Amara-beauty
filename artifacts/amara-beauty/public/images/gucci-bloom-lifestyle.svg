@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600"><defs>
+  <radialGradient id="gl" cx="50%" cy="50%" r="65%"><stop offset="0%" stop-color="#3A1C20"/><stop offset="100%" stop-color="#14080A"/></radialGradient>
+</defs>
+<rect width="400" height="600" fill="url(#gl)"/>
+<ellipse cx="80" cy="90" rx="55" ry="30" fill="#8B2848" opacity="0.5" transform="rotate(-20,80,90)"/>
+<ellipse cx="330" cy="500" rx="54" ry="30" fill="#6A1830" opacity="0.4" transform="rotate(20,330,500)"/>
+<ellipse cx="340" cy="110" rx="45" ry="24" fill="#7A2038" opacity="0.35"/>
+<rect x="152" y="115" width="96" height="290" rx="2" fill="#FFF8F8" opacity="0.93"/>
+<rect x="157" y="122" width="14" height="276" rx="2" fill="rgba(255,255,255,0.42)"/>
+<rect x="152" y="100" width="96" height="17" rx="2" fill="#D4A0B0"/>
+<rect x="170" y="68" width="60" height="34" rx="2" fill="#FFF8F8"/>
+<rect x="164" y="28" width="72" height="42" rx="3" fill="#D4A0B0"/>
+<text x="200" y="258" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#6A4850" letter-spacing="3">GUCCI</text>
+<text x="200" y="278" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#8A6870" font-style="italic">Bloom</text>
+<ellipse cx="200" cy="408" rx="42" ry="5" fill="rgba(0,0,0,0.35)"/>
+</svg>

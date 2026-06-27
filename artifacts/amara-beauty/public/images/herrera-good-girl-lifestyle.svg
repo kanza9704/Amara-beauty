@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600"><defs>
+  <radialGradient id="hl" cx="50%" cy="40%" r="65%">
+    <stop offset="0%" stop-color="#2A1E30"/><stop offset="100%" stop-color="#0A0810"/>
+  </radialGradient>
+</defs>
+<rect width="400" height="600" fill="url(#hl)"/>
+<!-- Rose elements -->
+<ellipse cx="60" cy="100" rx="50" ry="30" fill="#8B0030" opacity="0.5" transform="rotate(-20,60,100)"/>
+<ellipse cx="340" cy="500" rx="55" ry="32" fill="#6B0025" opacity="0.4" transform="rotate(25,340,500)"/>
+<ellipse cx="350" cy="140" rx="40" ry="22" fill="#9B1035" opacity="0.35"/>
+<!-- Bottle -->
+<rect x="170" y="75" width="60" height="248" rx="5" fill="#1A1820" opacity="0.95"/>
+<rect x="175" y="82" width="9" height="234" rx="3" fill="rgba(255,255,255,0.1)"/>
+<rect x="170" y="63" width="60" height="14" rx="2" fill="#C9A848"/>
+<rect x="174" y="26" width="52" height="39" rx="4" fill="#C9A848"/>
+<path d="M170,323 L170,350 Q170,364 180,364 L280,364 Q296,364 296,350 L296,338 Q296,323 280,323 Z" fill="#1A1820"/>
+<path d="M224,364 L296,364 L296,414 Q296,419 290,419 L230,419 Z" fill="#1A1820"/>
+<rect x="229" y="415" width="64" height="7" rx="2" fill="#C9A848"/>
+<text x="200" y="196" text-anchor="middle" font-family="Georgia,serif" font-size="8.5" fill="rgba(255,255,255,0.7)" letter-spacing="2">CAROLINA HERRERA</text>
+<text x="200" y="214" text-anchor="middle" font-family="Georgia,serif" font-size="7" fill="rgba(201,168,76,0.8)" letter-spacing="2">GOOD GIRL</text>
+<ellipse cx="200" cy="422" rx="64" ry="8" fill="rgba(0,0,0,0.35)"/>
+</svg>

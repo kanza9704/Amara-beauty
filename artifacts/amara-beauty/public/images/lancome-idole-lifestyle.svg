@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600"><defs>
+  <radialGradient id="ll" cx="50%" cy="50%" r="65%"><stop offset="0%" stop-color="#2A1420"/><stop offset="100%" stop-color="#0E060C"/></radialGradient>
+  <linearGradient id="lib2" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#FFF6F8"/><stop offset="100%" stop-color="#F0DDE8"/></linearGradient>
+</defs>
+<rect width="400" height="600" fill="url(#ll)"/>
+<ellipse cx="80" cy="90" rx="50" ry="28" fill="#8B2848" opacity="0.5" transform="rotate(-20,80,90)"/>
+<ellipse cx="340" cy="510" rx="54" ry="30" fill="#6A1830" opacity="0.4" transform="rotate(20,340,510)"/>
+<rect x="147" y="96" width="106" height="318" rx="2" fill="url(#lib2)" opacity="0.94"/>
+<rect x="152" y="103" width="15" height="304" rx="2" fill="rgba(255,255,255,0.42)"/>
+<rect x="147" y="80" width="106" height="18" rx="2" fill="#C098A8"/>
+<rect x="169" y="46" width="62" height="36" rx="14" fill="url(#lib2)"/>
+<ellipse cx="200" cy="36" rx="28" ry="20" fill="#C098A8"/>
+<text x="200" y="252" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#6A3848" letter-spacing="3">LANCÔME</text>
+<text x="200" y="274" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#8A5868" font-style="italic">Idôle</text>
+<ellipse cx="200" cy="418" rx="46" ry="6" fill="rgba(0,0,0,0.35)"/>
+</svg>

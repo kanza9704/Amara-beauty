@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600"><defs>
+  <linearGradient id="lig2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E8C0C8"/><stop offset="100%" stop-color="#C098A8"/></linearGradient>
+</defs>
+<rect width="400" height="600" fill="#F0EEE8"/>
+<ellipse cx="200" cy="180" rx="105" ry="66" fill="url(#lig2)"/>
+<ellipse cx="165" cy="162" rx="22" ry="42" fill="rgba(255,255,255,0.22)"/>
+<text x="200" y="190" text-anchor="middle" font-family="Georgia,serif" font-size="12" fill="rgba(255,255,255,0.9)" letter-spacing="3">LANCÔME</text>
+<rect x="90" y="270" width="220" height="280" rx="2" fill="#FFF6F8"/>
+<rect x="100" y="280" width="26" height="260" rx="2" fill="rgba(255,255,255,0.45)"/>
+<text x="200" y="416" text-anchor="middle" font-family="Georgia,serif" font-size="20" fill="#8A5868" font-style="italic">Idôle</text>
+<text x="200" y="444" text-anchor="middle" font-family="Georgia,serif" font-size="8" fill="#A07888" font-style="italic">Eau de Parfum</text>
+</svg>

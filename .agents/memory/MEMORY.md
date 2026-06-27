@@ -6,3 +6,4 @@
 - [Shade SVG system](shade-svgs.md) — 139 SVG swatch files in public/images/ generated programmatically; blob shape with radialGradient + shade label; used as shadeImages heroes in products.ts
 - [ShadeImages coverage](shade-images.md) — All 28 products that had shades-but-no-shadeImages now patched; palettes use eyeshadow-pan SVG hero; single-shade products (mascara, primer) use product-type SVG hero
 - [Shop search URL param](shop-search.md) — Shop.tsx reads ?q= from URL searchParams; searchText resets page to 1; brand/category/subcategory also URL-synced
+- [Perfume section](perfume-section.md) — 17 products across 12 brands with full fragrance data; sizes array drives PDP size selector; hasContent check must include key==="fragrance" for Fragrance Notes tab to render; SVG scripts must run with node --input-type=commonjs

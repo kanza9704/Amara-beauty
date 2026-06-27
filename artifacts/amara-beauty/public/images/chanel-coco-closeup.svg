@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600"><defs>
+  <linearGradient id="cg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#D8C870"/><stop offset="100%" stop-color="#A09030"/></linearGradient>
+</defs>
+<rect width="400" height="600" fill="#F0EEE8"/>
+<rect x="80" y="60" width="240" height="130" rx="3" fill="url(#cg2)"/>
+<rect x="92" y="70" width="32" height="110" rx="3" fill="rgba(255,255,255,0.18)"/>
+<text x="200" y="136" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="rgba(255,255,255,0.9)" letter-spacing="4">CHANEL</text>
+<rect x="100" y="190" width="200" height="320" rx="2" fill="#FEFCF6"/>
+<rect x="110" y="200" width="24" height="300" rx="2" fill="rgba(255,255,255,0.45)"/>
+<text x="200" y="350" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#5A4820" letter-spacing="3">CHANEL</text>
+<text x="200" y="374" text-anchor="middle" font-family="Georgia,serif" font-size="8" fill="#7A6830" font-style="italic">Coco Mademoiselle</text>
+</svg>

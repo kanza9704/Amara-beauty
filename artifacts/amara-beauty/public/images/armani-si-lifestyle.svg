@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600"><defs>
+  <radialGradient id="al" cx="50%" cy="40%" r="65%"><stop offset="0%" stop-color="#3A2420"/><stop offset="100%" stop-color="#140C0A"/></radialGradient>
+  <radialGradient id="ab3" cx="38%" cy="35%" r="70%"><stop offset="0%" stop-color="#FFF0E8"/><stop offset="100%" stop-color="#D4A098"/></radialGradient>
+</defs>
+<rect width="400" height="600" fill="url(#al)"/>
+<ellipse cx="80" cy="80" rx="55" ry="32" fill="#7B2838" opacity="0.45" transform="rotate(-15,80,80)"/>
+<ellipse cx="330" cy="520" rx="60" ry="35" fill="#6A2030" opacity="0.4" transform="rotate(20,330,520)"/>
+<ellipse cx="320" cy="90" rx="45" ry="26" fill="#8B3040" opacity="0.35" transform="rotate(10,320,90)"/>
+<ellipse cx="200" cy="290" rx="82" ry="155" fill="url(#ab3)" opacity="0.94"/>
+<ellipse cx="148" cy="270" rx="17" ry="94" fill="rgba(255,255,255,0.4)"/>
+<rect x="154" y="200" width="92" height="11" rx="2" fill="#C9A848"/>
+<rect x="172" y="146" width="56" height="56" rx="28" fill="#C49880"/>
+<ellipse cx="200" cy="110" rx="32" ry="26" fill="#C9A848"/>
+<text x="200" y="278" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#6A4038" letter-spacing="4">ARMANI</text>
+<text x="200" y="300" text-anchor="middle" font-family="Georgia,serif" font-size="18" fill="#6A4038">Sì</text>
+<ellipse cx="200" cy="448" rx="70" ry="7" fill="rgba(0,0,0,0.35)"/>
+</svg>

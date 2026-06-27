@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600"><rect width="400" height="600" fill="#FAF8F6"/>
+<rect x="100" y="110" width="200" height="280" rx="2" fill="#FFF0F2" stroke="#D4A0B0" stroke-width="1.5"/>
+<rect x="100" y="110" width="200" height="8" fill="#D4A0B0"/>
+<rect x="100" y="382" width="200" height="8" fill="#D4A0B0"/>
+<text x="200" y="250" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#6A4850" letter-spacing="4">GUCCI</text>
+<line x1="128" y1="264" x2="272" y2="264" stroke="#D4A0B0" stroke-width="1"/>
+<text x="200" y="292" text-anchor="middle" font-family="Georgia,serif" font-size="14" fill="#8A6870" font-style="italic" letter-spacing="1">Bloom</text>
+<text x="200" y="318" text-anchor="middle" font-family="Georgia,serif" font-size="7.5" fill="#A08090" font-style="italic">Eau de Parfum</text>
+<ellipse cx="200" cy="420" rx="78" ry="8" fill="rgba(0,0,0,0.07)"/>
+</svg>

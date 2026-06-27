@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600"><rect width="400" height="600" fill="#F0EEE8"/>
+<ellipse cx="200" cy="160" rx="100" ry="80" fill="#D4E8C0"/>
+<ellipse cx="168" cy="138" rx="22" ry="46" fill="rgba(255,255,255,0.25)"/>
+<ellipse cx="200" cy="370" rx="110" ry="170" fill="#F0F8F0"/>
+<ellipse cx="154" cy="350" rx="22" ry="100" fill="rgba(255,255,255,0.4)"/>
+<text x="200" y="370" text-anchor="middle" font-family="Georgia,serif" font-size="12" fill="#4A6830" letter-spacing="3">KAYALI</text>
+<text x="200" y="398" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#4A6830" font-style="italic">Eden</text>
+</svg>

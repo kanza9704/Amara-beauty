@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600"><defs>
+  <linearGradient id="hg2" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#E0C070"/><stop offset="100%" stop-color="#A07828"/>
+  </linearGradient>
+</defs>
+<rect width="400" height="600" fill="#F0EEE8"/>
+<!-- Zoomed cap + collar -->
+<rect x="100" y="60" width="200" height="120" rx="6" fill="url(#hg2)"/>
+<rect x="110" y="70" width="28" height="100" rx="4" fill="rgba(255,255,255,0.18)"/>
+<text x="200" y="130" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="rgba(255,255,255,0.9)" letter-spacing="3">CAROLINA HERRERA</text>
+<!-- Neck / body top -->
+<rect x="140" y="180" width="120" height="280" rx="4" fill="#1A1820"/>
+<rect x="148" y="188" width="16" height="264" rx="3" fill="rgba(255,255,255,0.1)"/>
+<text x="200" y="320" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="rgba(255,255,255,0.7)" letter-spacing="3">GOOD GIRL</text>
+<text x="200" y="342" text-anchor="middle" font-family="Georgia,serif" font-size="7" fill="rgba(201,168,76,0.8)" font-style="italic">Eau de Parfum</text>
+</svg>

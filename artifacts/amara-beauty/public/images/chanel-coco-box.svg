@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600"><rect width="400" height="600" fill="#FAF8F6"/>
+<rect x="100" y="110" width="200" height="280" rx="1" fill="#FAF8F0" stroke="#D4C870" stroke-width="1"/>
+<rect x="100" y="110" width="200" height="8" fill="#1A1A18"/>
+<rect x="100" y="382" width="200" height="8" fill="#1A1A18"/>
+<text x="200" y="248" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#1A1A18" letter-spacing="5">CHANEL</text>
+<line x1="128" y1="262" x2="272" y2="262" stroke="#C9A030" stroke-width="0.8"/>
+<text x="200" y="288" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#5A4820" font-style="italic" letter-spacing="1">Coco Mademoiselle</text>
+<text x="200" y="312" text-anchor="middle" font-family="Georgia,serif" font-size="7.5" fill="#8A7830" font-style="italic">Eau de Parfum</text>
+<ellipse cx="200" cy="420" rx="78" ry="8" fill="rgba(0,0,0,0.07)"/>
+</svg>

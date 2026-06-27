@@ -17,7 +17,9 @@ const CATEGORIES = ["Makeup", "Skincare", "Perfume", "Body Care"];
 
 const MAKEUP_SUBCATS   = ["Foundation","Concealer","Powder","Primer","Setting Spray","Blush","Bronzer","Highlighter","Contour","Lipstick","Lip Gloss","Lip Liner","Lip Oil","Eyeshadow","Eyeliner","Mascara","Brow","Lashes"];
 const SKINCARE_SUBCATS = ["Cleansers","Toners","Serums","Essences","Moisturizers","Sunscreens","Sheet Masks","Eye Cream"];
-const PERFUME_SUBCATS  = ["Fruity","Floral","Gourmand","Woody","Fresh"];
+const PERFUME_SUBCATS  = ["Fruity","Floral","Gourmand","Woody","Fresh","Chypre"];
+const FRAGRANCE_FAMILIES = ["Floral","Fruity","Gourmand","Woody","Fresh","Chypre","Oriental"];
+const FRAGRANCE_GENDERS  = ["Feminine","Masculine","Unisex"];
 const BODY_SUBCATS     = ["Body Lotion","Body Milk","Body SPF","Body Scrub","Body Oil"];
 
 const SUBCATS_BY_CAT: Record<string, string[]> = {
@@ -430,6 +432,9 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
   const [coverages,          setCoverages]         = useState<Set<string>>(new Set());
   const [undertones,         setUndertones]        = useState<Set<string>>(new Set());
   const [keyIngredients,     setKeyIngredients]    = useState<Set<string>>(new Set());
+  // ── Fragrance-specific filter states ─────────────────────────────────
+  const [fragranceFamilies,  setFragranceFamilies] = useState<Set<string>>(new Set());
+  const [fragranceGenders,   setFragranceGenders]  = useState<Set<string>>(new Set());
 
   useEffect(() => {
     const cat = searchParams.get("category") || "all";
@@ -446,7 +451,7 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
 
   // Reset page whenever any filter changes
   useEffect(() => { setPage(1); },
-    [category, subcategory, selectedBrands, priceRange, sort, filterVegan, filterCrueltyFree, filterSPF, skinTypes, skinConcerns, finishes, coverages, undertones, keyIngredients, searchText]);
+    [category, subcategory, selectedBrands, priceRange, sort, filterVegan, filterCrueltyFree, filterSPF, skinTypes, skinConcerns, finishes, coverages, undertones, keyIngredients, searchText, fragranceFamilies, fragranceGenders]);
 
   const toggleSection   = useCallback((id: string) => {
     setOpenSections(prev => { const n = new Set(prev); n.has(id) ? n.delete(id) : n.add(id); return n; });
@@ -465,6 +470,7 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
     setSkinTypes(new Set()); setSkinConcerns(new Set());
     setFinishes(new Set()); setCoverages(new Set()); setUndertones(new Set());
     setKeyIngredients(new Set()); setSearchText("");
+    setFragranceFamilies(new Set()); setFragranceGenders(new Set());
   }, []);
 
   const activeFilterCount = useMemo(() => {
@@ -477,8 +483,9 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
     if (filterCrueltyFree) n++;
     if (filterSPF) n++;
     n += skinTypes.size + skinConcerns.size + finishes.size + coverages.size + undertones.size + keyIngredients.size;
+    n += fragranceFamilies.size + fragranceGenders.size;
     return n;
-  }, [category, subcategory, selectedBrands, priceRange, filterVegan, filterCrueltyFree, filterSPF, skinTypes, skinConcerns, finishes, coverages, undertones, keyIngredients]);
+  }, [category, subcategory, selectedBrands, priceRange, filterVegan, filterCrueltyFree, filterSPF, skinTypes, skinConcerns, finishes, coverages, undertones, keyIngredients, fragranceFamilies, fragranceGenders]);
 
   const filteredProducts = useMemo(() => {
     let list = [...products];
@@ -511,6 +518,11 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
     if (keyIngredients.size > 0)
       list = list.filter(p => p.keyIngredients?.some(i => keyIngredients.has(i)));
 
+    if (fragranceFamilies.size > 0)
+      list = list.filter(p => p.fragranceFamily && fragranceFamilies.has(p.fragranceFamily));
+    if (fragranceGenders.size > 0)
+      list = list.filter(p => p.gender && fragranceGenders.has(p.gender));
+
     if (searchText.trim()) {
       const q = searchText.trim().toLowerCase();
       list = list.filter(p =>
@@ -529,7 +541,7 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
     else if (sort === "top-rated")    list.sort((a, b) => b.rating - a.rating);
 
     return list;
-  }, [category, subcategory, selectedBrands, priceRange, sort, defaultFilter, filterVegan, filterCrueltyFree, filterSPF, skinTypes, skinConcerns, finishes, coverages, undertones, keyIngredients, searchText]);
+  }, [category, subcategory, selectedBrands, priceRange, sort, defaultFilter, filterVegan, filterCrueltyFree, filterSPF, skinTypes, skinConcerns, finishes, coverages, undertones, keyIngredients, searchText, fragranceFamilies, fragranceGenders]);
 
   const pageCount        = Math.ceil(filteredProducts.length / PER_PAGE);
   const paginatedProducts = filteredProducts.slice((page - 1) * PER_PAGE, page * PER_PAGE);
@@ -610,6 +622,26 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
           ))}
         </div>
       </FilterSection>
+
+      {/* ── FRAGRANCE FAMILY — only shown for Perfume ────── */}
+      {(category === "Perfume" || defaultFilter === "all") && (
+        <FilterSection label="Fragrance Family" open={openSections.has("fragranceFamily")} onToggle={() => toggleSection("fragranceFamily")}>
+          <div style={{ display: "flex", flexWrap: "wrap" }}>
+            {FRAGRANCE_FAMILIES.map(f => (
+              <ToggleChip key={f} label={f} active={fragranceFamilies.has(f)} onChange={() => toggleSet(setFragranceFamilies, f)} />
+            ))}
+          </div>
+        </FilterSection>
+      )}
+
+      {/* ── FRAGRANCE GENDER ─────────────────────────────── */}
+      {(category === "Perfume" || defaultFilter === "all") && (
+        <FilterSection label="Fragrance Gender" open={openSections.has("fragranceGender")} onToggle={() => toggleSection("fragranceGender")}>
+          {FRAGRANCE_GENDERS.map(g => (
+            <CheckItem key={g} label={g} checked={fragranceGenders.has(g)} onChange={() => toggleSet(setFragranceGenders, g)} />
+          ))}
+        </FilterSection>
+      )}
 
       {/* ── ETHICAL ──────────────────────────────────────── */}
       <FilterSection label="Ethical" open={openSections.has("ethical")} onToggle={() => toggleSection("ethical")}>

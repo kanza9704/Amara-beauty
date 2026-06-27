@@ -7,9 +7,9 @@ import { Heart, Star, ChevronDown, ChevronUp, RotateCcw, ZoomIn, X, ChevronLeft,
 import ProductCard from "../components/ProductCard";
 import { useToast } from "@/hooks/use-toast";
 
-type Tab = "description" | "howToUse" | "ingredients" | "benefits" | "shipping" | "reviews";
+type Tab = "description" | "howToUse" | "ingredients" | "benefits" | "fragrance" | "shipping" | "reviews";
 
-const GALLERY_LABELS = ["Bottle", "Packaging", "Swatches", "Texture", "Angle", "Lifestyle"];
+const GALLERY_LABELS = ["Bottle", "Angle", "Close-up", "Lifestyle", "Packaging"];
 
 export default function ProductDetail() {
   const { id } = useParams();
@@ -24,11 +24,15 @@ export default function ProductDetail() {
   const [openTab, setOpenTab] = useState<Tab>("description");
   const [zoomOpen, setZoomOpen] = useState(false);
   const touchStartX = useRef<number | null>(null);
+  const [selectedSize, setSelectedSize] = useState<{ ml: number; price: number } | null>(
+    product?.sizes?.[1] ?? product?.sizes?.[0] ?? null
+  );
 
-  // Reset shade + image index whenever the product changes (router reuses this component)
+  // Reset shade + image index + size whenever the product changes (router reuses this component)
   useEffect(() => {
     setSelectedShade(product?.shades?.[0] ?? "");
     setSelectedImageIndex(0);
+    setSelectedSize(product?.sizes?.[1] ?? product?.sizes?.[0] ?? null);
   }, [product?.id]);
 
   // Dynamic SEO — title, meta description, Open Graph, canonical, Schema.org
@@ -156,9 +160,12 @@ export default function ProductDetail() {
   const shadeDesc = product.shadeDescriptions?.[selectedShade];
   const shadeCount = product.shades?.length ?? 0;
 
+  const hasFragranceData = !!(product.topNotes || product.heartNotes || product.baseNotes);
+
   const tabs: { key: Tab; label: string; content?: string; listContent?: string[] }[] = [
     { key: "description", label: "Details",       content: product.description },
     { key: "howToUse",    label: "How to Use",    content: product.howToUse },
+    ...(hasFragranceData ? [{ key: "fragrance" as Tab, label: "Fragrance Notes" }] : []),
     { key: "ingredients", label: "Ingredients",   content: product.ingredients },
     { key: "benefits",    label: "Benefits",      listContent: product.benefits },
     { key: "shipping",    label: "Shipping",      content: product.shippingInfo },
@@ -481,7 +488,7 @@ export default function ProductDetail() {
             {/* Price */}
             <div>
               <p style={{ fontSize: "20px", fontWeight: 700, color: "#1a1a1a", margin: "0 0 2px 0" }}>
-                ${product.price.toFixed(2)}
+                ${(selectedSize?.price ?? product.price).toFixed(2)}
               </p>
               <p style={{ fontSize: "12px", color: "#888", margin: 0 }}>Price includes VAT</p>
             </div>
@@ -542,6 +549,39 @@ export default function ProductDetail() {
                         }}>
                           {shade}
                         </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {/* Size selector — Perfume */}
+            {product.sizes && product.sizes.length > 0 && (
+              <div style={{ marginTop: "8px" }}>
+                <p style={{ fontSize: "13px", fontWeight: 600, color: "#1a1a1a", margin: "0 0 10px 0", letterSpacing: "0.04em" }}>
+                  SIZE: <span style={{ color: "#555", fontWeight: 400 }}>{selectedSize ? `${selectedSize.ml} ml` : "Select"}</span>
+                </p>
+                <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+                  {product.sizes.map((size) => {
+                    const active = selectedSize?.ml === size.ml;
+                    return (
+                      <button
+                        key={size.ml}
+                        onClick={() => setSelectedSize(size)}
+                        style={{
+                          padding: "9px 16px",
+                          border: `1.5px solid ${active ? "#1a1a1a" : "#ccc"}`,
+                          background: active ? "#1a1a1a" : "#fff",
+                          color: active ? "#fff" : "#333",
+                          fontSize: "13px", fontWeight: 600,
+                          cursor: "pointer", borderRadius: "2px",
+                          transition: "all 0.15s",
+                          display: "flex", flexDirection: "column", alignItems: "center", gap: "2px",
+                        }}
+                      >
+                        <span>{size.ml} ml</span>
+                        <span style={{ fontSize: "11px", fontWeight: 400, opacity: 0.8 }}>${size.price}</span>
                       </button>
                     );
                   })}
@@ -615,7 +655,7 @@ export default function ProductDetail() {
         <div style={{ marginTop: "56px", borderTop: "1px solid #e5e5e5" }}>
           {tabs.map(({ key, label, content, listContent }) => {
             const isOpen = openTab === key;
-            const hasContent = key === "reviews" || !!content || (listContent && listContent.length > 0);
+            const hasContent = key === "reviews" || (key === "fragrance" && hasFragranceData) || !!content || (listContent && listContent.length > 0);
             if (!hasContent) return null;
             return (
               <div key={key} style={{ borderBottom: "1px solid #e5e5e5" }}>
@@ -649,6 +689,69 @@ export default function ProductDetail() {
                         </div>
                         <span style={{ fontSize: "15px", fontWeight: 700, color: "#1a1a1a" }}>{product.rating} / 5</span>
                         <span style={{ fontSize: "13px", color: "#888" }}>Based on {product.reviews} reviews</span>
+                      </div>
+                    ) : key === "fragrance" ? (
+                      <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
+                        {/* Notes Pyramid */}
+                        {(product.topNotes || product.heartNotes || product.baseNotes) && (
+                          <div>
+                            <p style={{ fontSize: "12px", fontWeight: 700, letterSpacing: "0.08em", color: "#888", margin: "0 0 16px 0", textTransform: "uppercase" }}>Fragrance Pyramid</p>
+                            <div style={{ display: "flex", flexDirection: "column", gap: "0" }}>
+                              {[
+                                { label: "Top Notes", notes: product.topNotes, bg: "#F8F4E8", accent: "#C9A84C", icon: "▲" },
+                                { label: "Heart Notes", notes: product.heartNotes, bg: "#F4F0E8", accent: "#A08030", icon: "●" },
+                                { label: "Base Notes", notes: product.baseNotes, bg: "#EEE8DC", accent: "#7A5820", icon: "▼" },
+                              ].map(({ label, notes, bg, accent, icon }) => notes && notes.length > 0 && (
+                                <div key={label} style={{ background: bg, padding: "14px 18px", borderBottom: "1px solid rgba(0,0,0,0.06)" }}>
+                                  <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "8px" }}>
+                                    <span style={{ color: accent, fontSize: "10px" }}>{icon}</span>
+                                    <span style={{ fontSize: "11px", fontWeight: 700, letterSpacing: "0.08em", color: accent, textTransform: "uppercase" }}>{label}</span>
+                                  </div>
+                                  <div style={{ display: "flex", gap: "6px", flexWrap: "wrap" }}>
+                                    {notes.map(n => (
+                                      <span key={n} style={{ fontSize: "12px", color: "#555", background: "rgba(255,255,255,0.7)", padding: "3px 10px", borderRadius: "20px" }}>{n}</span>
+                                    ))}
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+                        {/* Fragrance Profile Grid */}
+                        <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: "1px", background: "#e5e5e5" }}>
+                          {[
+                            { label: "Family",    value: product.fragranceFamily },
+                            { label: "Gender",    value: product.gender },
+                            { label: "Longevity", value: product.longevity },
+                            { label: "Sillage",   value: product.sillage },
+                          ].filter(r => r.value).map(({ label, value }) => (
+                            <div key={label} style={{ background: "#fff", padding: "14px 18px" }}>
+                              <p style={{ fontSize: "11px", fontWeight: 700, letterSpacing: "0.08em", color: "#888", margin: "0 0 4px 0", textTransform: "uppercase" }}>{label}</p>
+                              <p style={{ fontSize: "14px", color: "#1a1a1a", margin: 0, fontWeight: 500 }}>{value}</p>
+                            </div>
+                          ))}
+                        </div>
+                        {/* Occasion + Season tags */}
+                        {(product.occasion || product.season) && (
+                          <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+                            {product.occasion && (
+                              <div>
+                                <p style={{ fontSize: "11px", fontWeight: 700, letterSpacing: "0.08em", color: "#888", margin: "0 0 8px 0", textTransform: "uppercase" }}>Occasion</p>
+                                <div style={{ display: "flex", gap: "6px", flexWrap: "wrap" }}>
+                                  {product.occasion.map(o => <span key={o} style={{ fontSize: "12px", color: "#555", border: "1px solid #e5e5e5", padding: "4px 12px", borderRadius: "20px" }}>{o}</span>)}
+                                </div>
+                              </div>
+                            )}
+                            {product.season && (
+                              <div>
+                                <p style={{ fontSize: "11px", fontWeight: 700, letterSpacing: "0.08em", color: "#888", margin: "0 0 8px 0", textTransform: "uppercase" }}>Best Season</p>
+                                <div style={{ display: "flex", gap: "6px", flexWrap: "wrap" }}>
+                                  {product.season.map(s => <span key={s} style={{ fontSize: "12px", color: "#555", border: "1px solid #e5e5e5", padding: "4px 12px", borderRadius: "20px" }}>{s}</span>)}
+                                </div>
+                              </div>
+                            )}
+                          </div>
+                        )}
                       </div>
                     ) : key === "benefits" && listContent && listContent.length > 0 ? (
                       <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: "10px" }}>

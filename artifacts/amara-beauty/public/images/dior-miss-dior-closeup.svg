@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600"><rect width="400" height="600" fill="#F0EEE8"/>
+<rect x="100" y="80" width="200" height="80" rx="4" fill="#E8A0B0"/>
+<rect x="112" y="90" width="26" height="60" rx="3" fill="rgba(255,255,255,0.25)"/>
+<text x="200" y="128" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="rgba(255,255,255,0.9)" letter-spacing="3">DIOR</text>
+<rect x="120" y="160" width="160" height="340" rx="3" fill="#FFF0F4"/>
+<rect x="128" y="168" width="22" height="324" rx="2" fill="rgba(255,255,255,0.45)"/>
+<text x="200" y="340" text-anchor="middle" font-family="Georgia,serif" font-size="14" fill="#8B4050" font-style="italic">Miss Dior</text>
+<text x="200" y="364" text-anchor="middle" font-family="Georgia,serif" font-size="7.5" fill="#B08090" font-style="italic">Eau de Parfum</text>
+</svg>

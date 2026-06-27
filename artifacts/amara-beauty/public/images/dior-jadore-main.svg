@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600"><defs>
+    <linearGradient id="jb" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFF9EC"/><stop offset="45%" stop-color="#FFF3D4"/><stop offset="100%" stop-color="#F0DCA8"/>
+    </linearGradient>
+    <linearGradient id="jg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F0C850"/><stop offset="50%" stop-color="#C9A030"/><stop offset="100%" stop-color="#906010"/>
+    </linearGradient>
+    <filter id="sh"><feDropShadow dx="3" dy="8" stdDeviation="14" flood-opacity="0.16"/></filter>
+  </defs>
+  <rect width="400" height="600" fill="#FAF8F6"/>
+  <!-- Amphora/vase shape — wider at top, tapers to narrow waist, wide base -->
+  <path d="M155,130 Q140,160 135,220 Q130,270 145,310 Q165,360 165,400 Q165,420 155,435 L245,435 Q235,420 235,400 Q235,360 255,310 Q270,270 265,220 Q260,160 245,130 Z" fill="url(#jb)" filter="url(#sh)"/>
+  <!-- Left sheen -->
+  <path d="M162,138 Q150,165 147,220 Q144,268 157,306 Q162,320 163,370 L170,370 Q169,320 162,306 Q150,270 153,222 Q155,170 165,142 Z" fill="rgba(255,255,255,0.42)"/>
+  <!-- Gold collar ring at top -->
+  <rect x="148" y="116" width="104" height="16" rx="3" fill="url(#jg)"/>
+  <!-- Slim neck -->
+  <rect x="174" y="72" width="52" height="46" rx="24" fill="url(#jb)"/>
+  <rect x="179" y="80" width="9" height="30" rx="4" fill="rgba(255,255,255,0.38)"/>
+  <!-- Medallion ring at neck -->
+  <circle cx="200" cy="95" r="16" fill="none" stroke="url(#jg)" stroke-width="3"/>
+  <circle cx="200" cy="95" r="10" fill="url(#jg)" opacity="0.5"/>
+  <!-- Cap -->
+  <ellipse cx="200" cy="56" rx="32" ry="20" fill="url(#jg)"/>
+  <ellipse cx="188" cy="50" rx="8" ry="8" fill="rgba(255,255,255,0.2)"/>
+  <!-- Brand text -->
+  <text x="200" y="280" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#8B6820" letter-spacing="3">DIOR</text>
+  <text x="200" y="300" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#A08030" letter-spacing="2" font-style="italic">J'adore</text>
+  <text x="200" y="318" text-anchor="middle" font-family="Georgia,serif" font-size="7" fill="#B09840" font-style="italic">Eau de Parfum</text>
+  <!-- Base reflection -->
+  <ellipse cx="200" cy="446" rx="48" ry="6" fill="rgba(0,0,0,0.1)"/>
+  </svg>
