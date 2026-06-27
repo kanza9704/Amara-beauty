@@ -25,6 +25,71 @@ export default function ProductDetail() {
   const [zoomOpen, setZoomOpen] = useState(false);
   const touchStartX = useRef<number | null>(null);
 
+  // Dynamic SEO — title, meta description, Open Graph, canonical, Schema.org
+  useEffect(() => {
+    if (!product) return;
+
+    const title = `${product.name} — ${product.brand} | Amara Beauty`;
+    const desc = `${product.description?.slice(0, 155) ?? `${product.name} by ${product.brand}`}`;
+    const imgUrl = product.image.startsWith("/") ? `${window.location.origin}${product.image}` : product.image;
+    const canonical = `${window.location.origin}/product/${product.id}`;
+
+    document.title = title;
+
+    const setMeta = (selector: string, attr: string, value: string) => {
+      let el = document.querySelector(selector) as HTMLMetaElement | null;
+      if (!el) { el = document.createElement("meta"); document.head.appendChild(el); }
+      el.setAttribute(attr, value);
+    };
+
+    setMeta('meta[name="description"]',           "content", desc);
+    setMeta('meta[property="og:title"]',           "property", "og:title");
+    (document.querySelector('meta[property="og:title"]') as HTMLMetaElement | null)?.setAttribute("content", title);
+    setMeta('meta[property="og:description"]',     "property", "og:description");
+    (document.querySelector('meta[property="og:description"]') as HTMLMetaElement | null)?.setAttribute("content", desc);
+    setMeta('meta[property="og:image"]',           "property", "og:image");
+    (document.querySelector('meta[property="og:image"]') as HTMLMetaElement | null)?.setAttribute("content", imgUrl);
+    setMeta('meta[property="og:type"]',            "property", "og:type");
+    (document.querySelector('meta[property="og:type"]') as HTMLMetaElement | null)?.setAttribute("content", "product");
+
+    let canonical_el = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+    if (!canonical_el) { canonical_el = document.createElement("link"); canonical_el.setAttribute("rel", "canonical"); document.head.appendChild(canonical_el); }
+    canonical_el.setAttribute("href", canonical);
+
+    const schemaId = "pdp-schema-org";
+    let schema = document.getElementById(schemaId);
+    if (!schema) { schema = document.createElement("script"); schema.id = schemaId; (schema as HTMLScriptElement).type = "application/ld+json"; document.head.appendChild(schema); }
+    schema.textContent = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Product",
+      name: product.name,
+      description: product.description ?? "",
+      image: imgUrl,
+      brand: { "@type": "Brand", name: product.brand },
+      offers: {
+        "@type": "Offer",
+        price: product.price.toFixed(2),
+        priceCurrency: "USD",
+        availability: "https://schema.org/InStock",
+        url: canonical,
+      },
+      aggregateRating: {
+        "@type": "AggregateRating",
+        ratingValue: product.rating,
+        reviewCount: product.reviews ?? 0,
+      },
+    });
+
+    return () => {
+      document.title = "Amara Beauty — Luxury Korean Skincare & Makeup for East Africa";
+      (document.querySelector('meta[property="og:type"]') as HTMLMetaElement | null)?.setAttribute("content", "website");
+      const s = document.getElementById(schemaId);
+      if (s) s.remove();
+      const c = document.querySelector('link[rel="canonical"]');
+      if (c) c.remove();
+    };
+  }, [product?.id]);
+
   // Track recently viewed
   useEffect(() => {
     if (!product) return;
