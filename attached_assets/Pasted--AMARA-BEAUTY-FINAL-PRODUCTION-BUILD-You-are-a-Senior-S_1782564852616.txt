@@ -1,0 +1,520 @@
+# AMARA BEAUTY — FINAL PRODUCTION BUILD
+
+You are a Senior Staff React, TypeScript, Tailwind CSS and UI Engineer.
+
+Your task is to complete the Amara Beauty ecommerce website to true production quality.
+
+The website should feel comparable to Sephora, Space NK and Cult Beauty while preserving the Amara Beauty brand identity.
+
+DO NOT redesign the brand.
+
+DO NOT create placeholder data.
+
+DO NOT use AI-generated cosmetic bottles.
+
+DO NOT use duplicate product images.
+
+Only use authentic product information and high-quality official-style product photography where available.
+
+---
+
+GLOBAL QUALITY
+
+• Fix every TypeScript warning.
+• Fix every React warning.
+• Fix every console error.
+• Fix every broken image.
+• Fix every missing thumbnail.
+• Remove placeholder products.
+• Remove placeholder descriptions.
+• Remove duplicate cards.
+• Remove duplicate galleries.
+
+Every page must be fully responsive.
+
+---
+
+HOME PAGE
+
+Create a luxury editorial homepage.
+
+Sections:
+
+• Hero Carousel
+• Featured Brands
+• Best Sellers
+• New Arrivals
+• Makeup Collection
+• Korean Skincare
+• Fragrance Collection
+• Body Care Collection
+• Trending Products
+• Beauty Services
+• Testimonials
+• Instagram Gallery
+• Newsletter
+• Trust Bar
+• Footer
+
+Hero:
+
+• Auto slide
+• Navigation arrows
+• Indicators
+• Responsive
+• Editorial photography
+
+---
+
+MEGA MENU
+
+Desktop:
+
+MAKEUP
+SKINCARE
+FRAGRANCE
+BODY CARE
+HAIR CARE
+BRANDS
+
+Each mega menu contains:
+
+Featured collections
+
+Featured products
+
+Popular brands
+
+Promotional banner
+
+---
+
+SHOP PAGE
+
+Desktop:
+
+25% filter sidebar
+
+75% product grid
+
+Filters:
+
+Category
+
+Brand
+
+Price
+
+Rating
+
+Availability
+
+Skin Type
+
+Skin Concern
+
+Coverage
+
+Finish
+
+Formula
+
+Ingredients
+
+Benefits
+
+SPF
+
+Cruelty Free
+
+Vegan
+
+Sort:
+
+Recommended
+
+Newest
+
+Best Sellers
+
+Highest Rated
+
+Price Low
+
+Price High
+
+Search:
+
+Instant filtering
+
+Brand
+
+Category
+
+Description
+
+Tags
+
+Product name
+
+---
+
+PRODUCT CARDS
+
+Official product photography only.
+
+Each card contains:
+
+Wishlist
+
+Badge
+
+Hover image swap
+
+Rating
+
+Reviews
+
+Brand
+
+Product name
+
+Description
+
+Price
+
+Sale price
+
+Quick View
+
+Add To Bag animation
+
+---
+
+PRODUCT DETAIL PAGE
+
+Gallery:
+
+Hero
+
+Packaging
+
+Texture
+
+Swatches
+
+Lifestyle
+
+Ingredients
+
+Video (if available)
+
+Gallery updates when shade changes.
+
+Image zoom.
+
+Fullscreen gallery.
+
+Sticky Add To Bag.
+
+Wishlist.
+
+Share.
+
+Recently Viewed.
+
+Related Products.
+
+Frequently Bought Together.
+
+Tabs:
+
+Description
+
+Benefits
+
+Ingredients
+
+How To Use
+
+Shipping
+
+Reviews
+
+Questions
+
+Hide empty tabs.
+
+---
+
+SHADE SYSTEM
+
+Every shade product must contain:
+
+Real shade names.
+
+Real shade colors.
+
+Real shade descriptions.
+
+Changing shade updates:
+
+Hero image
+
+Gallery
+
+Shade label
+
+Selected swatch
+
+URL parameter
+
+---
+
+PRODUCT DATA
+
+Every product must include:
+
+Brand
+
+Category
+
+Subcategory
+
+Price
+
+Sale Price
+
+Rating
+
+Review Count
+
+SKU
+
+Barcode
+
+Description
+
+Benefits
+
+Ingredients
+
+How To Use
+
+Shipping
+
+Warnings
+
+Images
+
+Gallery
+
+Related Products
+
+Tags
+
+Search Keywords
+
+Stock Status
+
+---
+
+IMAGES
+
+Replace every incorrect product image.
+
+Remove:
+
+AI bottles
+
+Generic bottles
+
+Placeholder renders
+
+Wrong brand packaging
+
+Duplicate photography
+
+Every product should contain:
+
+Hero image
+
+Front angle
+
+Back angle
+
+Texture
+
+Swatch
+
+Lifestyle
+
+Packaging
+
+Open applicator
+
+Use official product photography whenever available.
+
+---
+
+SEARCH
+
+Instant search.
+
+Search by:
+
+Brand
+
+Category
+
+Product
+
+Shade
+
+Ingredient
+
+Concern
+
+Collection
+
+Recent searches.
+
+Trending searches.
+
+---
+
+WISHLIST
+
+Wishlist page.
+
+Save products.
+
+Remove products.
+
+Move to cart.
+
+---
+
+CART
+
+Slide cart.
+
+Quantity controls.
+
+Shipping progress.
+
+Promo codes.
+
+Recommended products.
+
+Recently viewed.
+
+---
+
+CHECKOUT
+
+Shipping
+
+Billing
+
+Payment
+
+Order Summary
+
+Confirmation
+
+Responsive.
+
+---
+
+ACCOUNT
+
+Register
+
+Login
+
+Forgot password
+
+Wishlist
+
+Orders
+
+Addresses
+
+Profile
+
+---
+
+404 PAGE
+
+Luxury branded 404 page.
+
+Button:
+
+Continue Shopping
+
+---
+
+PERFORMANCE
+
+Lazy loading.
+
+Image optimization.
+
+Skeleton loading.
+
+Fast navigation.
+
+Responsive images.
+
+---
+
+ACCESSIBILITY
+
+Keyboard navigation.
+
+ARIA labels.
+
+Alt text.
+
+Focus states.
+
+Contrast compliance.
+
+---
+
+FINAL QA
+
+Before completion verify:
+
+✓ No placeholder image exists.
+
+✓ No duplicate product image exists.
+
+✓ No broken links.
+
+✓ No broken gallery.
+
+✓ No empty product tabs.
+
+✓ No React errors.
+
+✓ No TypeScript errors.
+
+✓ No console errors.
+
+✓ Every shade updates correctly.
+
+✓ Search works.
+
+✓ Filters work.
+
+✓ Wishlist works.
+
+✓ Cart works.
+
+✓ Mobile works.
+
+✓ Desktop works.
+
+The final result must look polished, consistent, trustworthy and ready for production while maintaining the Amara Beauty identity.
