@@ -11,9 +11,9 @@ interface ProductCardProps {
 }
 
 function getBadge(product: Product): { label: string; bg: string } | null {
-  if (product.isNew && product.isBestSeller) return { label: "Hot on Social", bg: "#000" };
-  if (product.isNew) return { label: "New", bg: "#000" };
-  if (product.isBestSeller) return { label: "Bestseller", bg: "#000" };
+  if (product.isNew && product.isBestSeller) return { label: "Nyheter", bg: "#1a1a1a" };
+  if (product.isNew) return { label: "Nyheter", bg: "#1a1a1a" };
+  if (product.isBestSeller) return { label: "Exklusivt i appen", bg: "#1a1a1a" };
   return null;
 }
 
@@ -56,14 +56,17 @@ export default function ProductCard({ product }: ProductCardProps) {
           background: "#f5f5f5", aspectRatio: "3/4",
         }}
       >
-        {/* Badge — top left */}
+        {/* Badge — top left, small black rectangle */}
         {badge && (
           <span style={{
-            position: "absolute", top: "12px", left: "12px", zIndex: 2,
+            position: "absolute", top: "10px", left: "10px", zIndex: 2,
             background: badge.bg, color: "#fff",
-            fontSize: "11px", fontWeight: 700,
-            padding: "5px 8px", letterSpacing: "0.04em", textTransform: "uppercase",
-            borderRadius: "2px",
+            fontSize: "10px", fontWeight: 700,
+            padding: "4px 7px",
+            letterSpacing: "0.03em",
+            textTransform: "uppercase",
+            lineHeight: 1.2,
+            whiteSpace: "nowrap",
           }}>
             {badge.label}
           </span>
@@ -88,7 +91,7 @@ export default function ProductCard({ product }: ProductCardProps) {
           }} />
         </button>
 
-        {/* Product image — 30% padding = reduced size + breathing room */}
+        {/* Product image */}
         <img
           src={product.image}
           alt={product.name}
@@ -110,33 +113,37 @@ export default function ProductCard({ product }: ProductCardProps) {
           }}
         />
 
-        {/* Add to Bag — slides up on hover */}
+        {/* Add to Bag — grey Sephora-style, slides up on hover */}
         <button
           onClick={handleAddToCart}
           style={{
             position: "absolute", bottom: 0, left: 0, right: 0,
             height: "48px",
-            background: "#000", color: "#fff",
+            background: "#e8e8e8",
+            color: "#1a1a1a",
             border: "none", cursor: "pointer",
             fontSize: "12px", fontWeight: 700,
-            letterSpacing: "0.08em", textTransform: "uppercase",
+            letterSpacing: "0.06em", textTransform: "uppercase",
             display: "flex", alignItems: "center", justifyContent: "center", gap: "8px",
             transform: hovered ? "translateY(0)" : "translateY(100%)",
             transition: "transform 0.22s ease",
           }}
+          onMouseEnter={(e) => { (e.currentTarget as HTMLButtonElement).style.background = "#d0d0d0"; }}
+          onMouseLeave={(e) => { (e.currentTarget as HTMLButtonElement).style.background = "#e8e8e8"; }}
         >
           <ShoppingBag style={{ width: "14px", height: "14px" }} />
-          Add to Bag
+          Lägg till i varukorgen
         </button>
       </Link>
 
       {/* Product info */}
-      <div style={{ padding: "16px 12px 16px" }}>
-        {/* Brand — bold black, Sephora spec */}
+      <div style={{ padding: "14px 0 16px" }}>
+        {/* Brand — bold uppercase charcoal */}
         <p style={{
-          fontSize: "12px", fontWeight: 700,
-          color: "#000", letterSpacing: ".03em",
-          textTransform: "uppercase", margin: "0 0 5px",
+          fontSize: "11px", fontWeight: 700,
+          color: "#1a1a1a", letterSpacing: "0.05em",
+          textTransform: "uppercase", margin: "0 0 4px",
+          lineHeight: 1.2,
         }}>
           {product.brand}
         </p>
@@ -144,8 +151,8 @@ export default function ProductCard({ product }: ProductCardProps) {
         {/* Name */}
         <Link href={`/product/${product.id}`} style={{ textDecoration: "none" }}>
           <p style={{
-            fontSize: "14px", fontWeight: 600, color: "#1a1a1a",
-            margin: "0 0 4px", lineHeight: 1.35,
+            fontSize: "13px", fontWeight: 400, color: "#3a3a3a",
+            margin: "0 0 3px", lineHeight: 1.4,
             display: "-webkit-box", WebkitLineClamp: 2,
             WebkitBoxOrient: "vertical", overflow: "hidden",
           }}>
@@ -155,7 +162,7 @@ export default function ProductCard({ product }: ProductCardProps) {
 
         {/* Subcategory descriptor */}
         {product.subcategory && (
-          <p style={{ fontSize: "12px", color: "#888", margin: "0 0 9px", lineHeight: 1.3 }}>
+          <p style={{ fontSize: "12px", color: "#999", margin: "0 0 8px", lineHeight: 1.3 }}>
             {product.subcategory}
           </p>
         )}
@@ -169,15 +176,20 @@ export default function ProductCard({ product }: ProductCardProps) {
               lineHeight: 1,
             }}>★</span>
           ))}
-          <span style={{ fontSize: "11px", color: "#999", marginLeft: "3px" }}>
+          <span style={{ fontSize: "11px", color: "#aaa", marginLeft: "3px" }}>
             ({product.reviews?.toLocaleString()})
           </span>
         </div>
 
-        {/* Price — strong per spec */}
-        <p style={{ fontSize: "16px", fontWeight: 700, color: "#000", margin: 0 }}>
-          ${product.price.toFixed(2)}
-        </p>
+        {/* Price — deep red/burgundy, Sephora SE spec */}
+        <div>
+          <p style={{ fontSize: "15px", fontWeight: 700, color: "#b12704", margin: "0 0 2px" }}>
+            ${product.price.toFixed(2)}
+          </p>
+          <p style={{ fontSize: "11px", color: "#888", margin: 0, letterSpacing: "0.01em" }}>
+            Lägsta pris
+          </p>
+        </div>
       </div>
     </div>
   );

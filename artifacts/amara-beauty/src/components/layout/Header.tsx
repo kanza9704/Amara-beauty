@@ -13,43 +13,51 @@ import { AnimatePresence, motion } from "framer-motion";
 // ── Mega menu data ──────────────────────────────────────────────────────────
 
 const MEGA: Record<string, {
+  quickLinks?: { label: string; href: string }[];
   columns: { heading: string; links: { label: string; href: string }[] }[];
   banner: { headline: string; sub: string; href: string; bg: string };
 }> = {
   Makeup: {
+    quickLinks: [
+      { label: "New Arrivals",         href: "/new-arrivals" },
+      { label: "Minis",                href: "/shop?category=Makeup&format=Mini" },
+      { label: "Skincare meets Makeup",href: "/shop?subcategory=Skincare+meets+Makeup" },
+    ],
     columns: [
       {
-        heading: "Face",
+        heading: "Ansikte",
         links: [
-          { label: "Foundation",  href: "/shop?category=Makeup&subcategory=Foundation" },
-          { label: "Concealer",   href: "/shop?category=Makeup&subcategory=Concealer" },
-          { label: "Powder",      href: "/shop?category=Makeup&subcategory=Powder" },
-          { label: "Primer",      href: "/shop?category=Makeup&subcategory=Primer" },
-          { label: "Bronzer",     href: "/shop?category=Makeup&subcategory=Bronzer" },
-          { label: "Highlighter", href: "/shop?category=Makeup&subcategory=Highlighter" },
-          { label: "Blush",       href: "/shop?category=Makeup&subcategory=Blush" },
+          { label: "Primer & Setting Spray", href: "/shop?category=Makeup&subcategory=Primer" },
+          { label: "Foundation",             href: "/shop?category=Makeup&subcategory=Foundation" },
+          { label: "Concealer",              href: "/shop?category=Makeup&subcategory=Concealer" },
+          { label: "Powder",                 href: "/shop?category=Makeup&subcategory=Powder" },
+          { label: "Blush",                  href: "/shop?category=Makeup&subcategory=Blush" },
+          { label: "Contour & Bronzer",      href: "/shop?category=Makeup&subcategory=Bronzer" },
+          { label: "Highlighter",            href: "/shop?category=Makeup&subcategory=Highlighter" },
         ],
       },
       {
-        heading: "Eyes",
+        heading: "Läppar",
         links: [
-          { label: "Mascara",   href: "/shop?category=Makeup&subcategory=Mascara" },
-          { label: "Eyeliner",  href: "/shop?category=Makeup&subcategory=Eyeliner" },
-          { label: "Eyeshadow", href: "/shop?category=Makeup&subcategory=Eyeshadow" },
-          { label: "Brows",     href: "/shop?category=Makeup&subcategory=Brows" },
+          { label: "Lip Gloss",        href: "/shop?category=Makeup&subcategory=Lip+Gloss" },
+          { label: "Lipstick",         href: "/shop?category=Makeup&subcategory=Lipstick" },
+          { label: "Liquid Lipstick",  href: "/shop?category=Makeup&subcategory=Lipstick" },
+          { label: "Lip Liner",        href: "/shop?category=Makeup&subcategory=Lip+Liner" },
+          { label: "Lip Oil",          href: "/shop?category=Makeup&subcategory=Lip+Oil" },
         ],
       },
       {
-        heading: "Lips",
+        heading: "Ögon",
         links: [
-          { label: "Lipstick",  href: "/shop?category=Makeup&subcategory=Lipstick" },
-          { label: "Lip Gloss", href: "/shop?category=Makeup&subcategory=Lip+Gloss" },
-          { label: "Lip Liner", href: "/shop?category=Makeup&subcategory=Lip+Liner" },
-          { label: "Lip Oil",   href: "/shop?category=Makeup&subcategory=Lip+Oil" },
+          { label: "Eyeshadow Palettes", href: "/shop?category=Makeup&subcategory=Eyeshadow" },
+          { label: "Eyeshadow",          href: "/shop?category=Makeup&subcategory=Eyeshadow" },
+          { label: "Mascara",            href: "/shop?category=Makeup&subcategory=Mascara" },
+          { label: "Eyeliner",           href: "/shop?category=Makeup&subcategory=Eyeliner" },
+          { label: "Brows",              href: "/shop?category=Makeup&subcategory=Brows" },
         ],
       },
       {
-        heading: "Featured Brands",
+        heading: "Varumärken",
         links: [
           { label: "Fenty Beauty",      href: "/brand/fenty-beauty" },
           { label: "Charlotte Tilbury", href: "/brand/charlotte-tilbury" },
@@ -96,26 +104,45 @@ const MEGA: Record<string, {
     banner: { headline: "Glass Skin\nStarts Here", sub: "Korean skincare essentials", href: "/shop?category=Skincare", bg: "#eef4f0" },
   },
   Fragrance: {
+    quickLinks: [
+      { label: "New Arrivals",          href: "/new-arrivals" },
+      { label: "Minis",                 href: "/shop?category=Perfume&format=Mini" },
+      { label: "Skincare meets Makeup", href: "/shop?subcategory=Skincare+meets+Makeup" },
+    ],
     columns: [
       {
-        heading: "For Her",
+        heading: "För kvinnor",
         links: [
-          { label: "Floral",   href: "/shop?category=Perfume&subcategory=Floral" },
-          { label: "Fruity",   href: "/shop?category=Perfume&subcategory=Fruity" },
-          { label: "Gourmand", href: "/shop?category=Perfume&subcategory=Gourmand" },
-          { label: "Fresh",    href: "/shop?category=Perfume&subcategory=Fresh" },
+          { label: "Eau de Parfum",  href: "/shop?category=Perfume&subcategory=Floral" },
+          { label: "Eau de Toilette",href: "/shop?category=Perfume&subcategory=Fresh" },
+          { label: "Floral",         href: "/shop?category=Perfume&subcategory=Floral" },
+          { label: "Fruity",         href: "/shop?category=Perfume&subcategory=Fruity" },
+          { label: "Gourmand",       href: "/shop?category=Perfume&subcategory=Gourmand" },
         ],
       },
       {
-        heading: "For Him",
+        heading: "För män",
         links: [
-          { label: "Woody",    href: "/shop?category=Perfume&subcategory=Woody" },
+          { label: "Eau de Parfum",  href: "/shop?category=Perfume&subcategory=Woody" },
+          { label: "Eau de Toilette",href: "/shop?category=Perfume&subcategory=Citrus" },
+          { label: "Woody",          href: "/shop?category=Perfume&subcategory=Woody" },
+          { label: "Citrus",         href: "/shop?category=Perfume&subcategory=Citrus" },
+          { label: "Aromatic",       href: "/shop?category=Perfume&subcategory=Aromatic" },
+        ],
+      },
+      {
+        heading: "Doftkategori",
+        links: [
+          { label: "Floral",   href: "/shop?category=Perfume&subcategory=Floral" },
+          { label: "Wood",     href: "/shop?category=Perfume&subcategory=Woody" },
+          { label: "Spicy",    href: "/shop?category=Perfume&subcategory=Gourmand" },
+          { label: "Fresh",    href: "/shop?category=Perfume&subcategory=Fresh" },
           { label: "Citrus",   href: "/shop?category=Perfume&subcategory=Citrus" },
           { label: "Aromatic", href: "/shop?category=Perfume&subcategory=Aromatic" },
         ],
       },
       {
-        heading: "Featured Brands",
+        heading: "Varumärken",
         links: [
           { label: "Dior",      href: "/shop?brand=Dior" },
           { label: "YSL",       href: "/shop?brand=YSL" },
@@ -414,6 +441,30 @@ export default function Header() {
               }}
             >
               <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "40px 32px", display: "flex", gap: "8px", alignItems: "flex-start" }}>
+
+                {/* Quick links — permanent left column */}
+                {currentMenu.quickLinks && (
+                  <div style={{ minWidth: "148px", paddingRight: "28px", borderRight: "1px solid #ebebeb", marginRight: "16px", flexShrink: 0 }}>
+                    <p style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.16em", textTransform: "uppercase", color: "#bbb", margin: "0 0 16px" }}>
+                      Snabblänkar
+                    </p>
+                    <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "11px" }}>
+                      {currentMenu.quickLinks.map((link) => (
+                        <li key={link.label}>
+                          <Link
+                            href={link.href}
+                            onClick={() => setActiveMenu(null)}
+                            style={{ fontSize: "14px", fontWeight: 600, color: "#1a1a1a", textDecoration: "none" }}
+                            onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.textDecoration = "underline"; }}
+                            onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.textDecoration = "none"; }}
+                          >
+                            {link.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
 
                 {/* Columns */}
                 {currentMenu.columns.map((col, ci) => (
