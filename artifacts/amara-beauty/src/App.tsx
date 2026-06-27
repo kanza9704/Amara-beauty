@@ -6,6 +6,7 @@ import { CartProvider } from "./contexts/CartContext";
 import { WishlistProvider } from "./contexts/WishlistContext";
 import { AuthProvider } from "./contexts/AuthContext";
 import AuthModal from "./components/auth/AuthModal";
+import CartDrawer from "./components/CartDrawer";
 import Layout from "./components/layout/Layout";
 import NotFound from "@/pages/not-found";
 
@@ -65,6 +66,7 @@ function App() {
                   </Route>
                 </Switch>
               </WouterRouter>
+              <CartDrawer />
               <Toaster />
               <AuthModal />
             </TooltipProvider>

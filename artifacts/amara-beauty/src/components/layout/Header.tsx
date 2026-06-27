@@ -230,7 +230,7 @@ export default function Header() {
   const menuTimeout    = useRef<ReturnType<typeof setTimeout> | null>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
 
-  const { totalItems }              = useCart();
+  const { totalItems, openCart }    = useCart();
   const { items: wishlistItems }    = useWishlist();
   const { user, openAuthModal, logout } = useAuth();
 
@@ -411,14 +411,14 @@ export default function Header() {
               )}
             </Link>
 
-            <Link href="/cart" style={{ position: "relative", color: "#444", lineHeight: 0 }}>
+            <button onClick={openCart} style={{ position: "relative", color: "#444", lineHeight: 0, background: "none", border: "none", cursor: "pointer", padding: 0 }}>
               <ShoppingBag style={{ width: "19px", height: "19px" }} />
               {totalItems > 0 && (
                 <span style={{ position: "absolute", top: "-5px", right: "-5px", background: "#1a1a1a", color: "#fff", fontSize: "9px", fontWeight: 700, width: "14px", height: "14px", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center" }}>
                   {totalItems}
                 </span>
               )}
-            </Link>
+            </button>
           </div>
         </div>
 

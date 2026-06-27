@@ -1,6 +1,6 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useMemo } from "react";
 import { useParams } from "wouter";
-import { products, getProductsByCategory } from "../data/products";
+import { products, getProductsByCategory, Product } from "../data/products";
 import { useCart } from "../contexts/CartContext";
 import { useWishlist } from "../contexts/WishlistContext";
 import { Heart, Star, ChevronDown, ChevronUp, RotateCcw, ZoomIn, X, ChevronLeft, ChevronRight } from "lucide-react";
@@ -24,6 +24,30 @@ export default function ProductDetail() {
   const [openTab, setOpenTab] = useState<Tab>("description");
   const [zoomOpen, setZoomOpen] = useState(false);
   const touchStartX = useRef<number | null>(null);
+
+  // Track recently viewed
+  useEffect(() => {
+    if (!product) return;
+    const key = "amara_recently_viewed";
+    try {
+      const stored: string[] = JSON.parse(localStorage.getItem(key) || "[]");
+      const updated = [product.id, ...stored.filter(id => id !== product.id)].slice(0, 12);
+      localStorage.setItem(key, JSON.stringify(updated));
+    } catch {}
+  }, [product?.id]);
+
+  const recentlyViewed = useMemo((): Product[] => {
+    try {
+      const stored: string[] = JSON.parse(localStorage.getItem("amara_recently_viewed") || "[]");
+      return stored
+        .filter(id => id !== product?.id)
+        .map(id => products.find(p => p.id === id))
+        .filter((p): p is Product => Boolean(p))
+        .slice(0, 4);
+    } catch {
+      return [];
+    }
+  }, [product?.id]);
 
   if (!product) {
     return (
@@ -574,6 +598,23 @@ export default function ProductDetail() {
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {relatedProducts.map((p) => (
+                <ProductCard key={p.id} product={p} />
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* ── Recently Viewed ──────────────────────────────── */}
+        {recentlyViewed.length > 0 && (
+          <div style={{ marginTop: "80px", paddingTop: "56px", borderTop: "1px solid #e5e5e5" }}>
+            <h2 style={{
+              fontSize: "20px", fontWeight: 400, color: "#1a1a1a",
+              marginBottom: "28px", textAlign: "center", letterSpacing: "0.02em",
+            }}>
+              Recently Viewed
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {recentlyViewed.map((p) => (
                 <ProductCard key={p.id} product={p} />
               ))}
             </div>

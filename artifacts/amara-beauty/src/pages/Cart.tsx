@@ -1,20 +1,57 @@
+import { useState } from "react";
 import { Link } from "wouter";
 import { useCart } from "../contexts/CartContext";
-import { Minus, Plus, X, ArrowRight } from "lucide-react";
+import { getBestSellers } from "../data/products";
+import { Minus, Plus, X, ArrowRight, Tag, Check, ShoppingBag } from "lucide-react";
+
+const FREE_SHIPPING_THRESHOLD = 75;
+const PROMO_CODES: Record<string, number> = {
+  AMARA10: 10,
+  BEAUTY15: 15,
+  WELCOME20: 20,
+};
 
 export default function Cart() {
   const { items, updateQuantity, removeFromCart, totalPrice } = useCart();
 
+  const [promoCode, setPromoCode] = useState("");
+  const [appliedPromo, setAppliedPromo] = useState<{ code: string; discount: number } | null>(null);
+  const [promoError, setPromoError] = useState("");
+
+  const handleApplyPromo = () => {
+    const upper = promoCode.trim().toUpperCase();
+    if (PROMO_CODES[upper]) {
+      setAppliedPromo({ code: upper, discount: PROMO_CODES[upper] });
+      setPromoError("");
+    } else {
+      setPromoError("Invalid promo code. Try AMARA10.");
+      setAppliedPromo(null);
+    }
+  };
+
+  const discountAmount = appliedPromo ? (totalPrice * appliedPromo.discount) / 100 : 0;
+  const finalTotal = totalPrice - discountAmount;
+  const shippingProgress = Math.min((finalTotal / FREE_SHIPPING_THRESHOLD) * 100, 100);
+  const amountToFree = Math.max(FREE_SHIPPING_THRESHOLD - finalTotal, 0);
+
+  const cartProductIds = new Set(items.map(i => i.product.id));
+  const crossSell = getBestSellers().filter(p => !cartProductIds.has(p.id)).slice(0, 4);
+
   if (items.length === 0) {
     return (
       <div className="container mx-auto px-4 py-40 text-center flex flex-col items-center">
-        <h1 className="text-4xl font-serif text-foreground mb-6">Your Cart is Empty</h1>
-        <p className="text-muted-foreground mb-8">Discover luxury beauty essentials to add to your collection.</p>
-        <Link 
-          href="/shop" 
-          className="bg-primary text-primary-foreground px-8 py-4 uppercase tracking-widest font-semibold text-sm hover:bg-primary/90 transition-colors inline-block"
+        <div className="w-20 h-20 rounded-full bg-muted flex items-center justify-center mb-6">
+          <ShoppingBag className="w-8 h-8 text-muted-foreground" />
+        </div>
+        <h1 className="text-4xl font-serif text-foreground mb-4">Your Cart is Empty</h1>
+        <p className="text-muted-foreground mb-8 max-w-sm">
+          Discover luxury beauty essentials curated for you. Your perfect routine awaits.
+        </p>
+        <Link
+          href="/shop"
+          className="bg-primary text-primary-foreground px-10 py-4 uppercase tracking-widest font-semibold text-sm hover:bg-primary/90 transition-colors inline-block"
         >
-          Return to Shop
+          Start Shopping
         </Link>
       </div>
     );
@@ -22,85 +59,210 @@ export default function Cart() {
 
   return (
     <div className="container mx-auto px-4 py-32">
-      <h1 className="text-4xl font-serif text-foreground mb-12">Your Cart</h1>
+      <h1 className="text-4xl font-serif text-foreground mb-2">Your Bag</h1>
+      <p className="text-sm text-muted-foreground mb-10">
+        {items.reduce((s, i) => s + i.quantity, 0)} item{items.reduce((s, i) => s + i.quantity, 0) !== 1 ? "s" : ""}
+      </p>
 
       <div className="flex flex-col lg:flex-row gap-12">
-        <div className="flex-1 flex flex-col gap-6">
-          {items.map((item) => (
-            <div key={item.product.id} className="flex gap-4 md:gap-6 border border-border bg-card p-4">
-              <Link href={`/product/${item.product.id}`} className="w-24 h-32 md:w-32 md:h-40 bg-muted flex-shrink-0">
-                <img 
-                  src={item.product.image} 
-                  alt={item.product.name} 
-                  className="w-full h-full object-cover"
+        {/* ── Left: items ────────────────────────── */}
+        <div className="flex-1 flex flex-col gap-0">
+          {items.map((item, idx) => (
+            <div
+              key={item.product.id}
+              className="flex gap-4 md:gap-6 py-6"
+              style={{ borderTop: idx === 0 ? "1px solid #e5e5e5" : undefined, borderBottom: "1px solid #e5e5e5" }}
+            >
+              <Link href={`/product/${item.product.id}`} className="w-24 h-32 md:w-28 md:h-36 bg-[#f8f8f8] flex-shrink-0">
+                <img
+                  src={item.product.image}
+                  alt={item.product.name}
+                  className="w-full h-full object-contain p-2"
                   onError={(e) => { (e.target as HTMLImageElement).src = "/images/product-1.png"; }}
                 />
               </Link>
-              
-              <div className="flex flex-col justify-between flex-1 py-2">
+
+              <div className="flex flex-col justify-between flex-1 py-1">
                 <div className="flex justify-between items-start gap-4">
                   <div>
-                    <span className="text-xs text-primary font-bold uppercase tracking-widest block mb-1">
+                    <span className="text-xs text-muted-foreground font-bold uppercase tracking-widest block mb-1">
                       {item.product.brand}
                     </span>
-                    <Link href={`/product/${item.product.id}`} className="text-lg font-serif text-foreground hover:text-primary transition-colors line-clamp-2">
+                    <Link href={`/product/${item.product.id}`} className="text-base md:text-lg font-serif text-foreground hover:text-primary transition-colors line-clamp-2">
                       {item.product.name}
                     </Link>
+                    {item.product.category && (
+                      <span className="text-xs text-muted-foreground mt-1 block">{item.product.category}</span>
+                    )}
                   </div>
-                  <button 
+                  <button
                     onClick={() => removeFromCart(item.product.id)}
-                    className="text-muted-foreground hover:text-destructive transition-colors"
+                    className="text-muted-foreground hover:text-destructive transition-colors flex-shrink-0"
+                    aria-label="Remove item"
                   >
-                    <X className="w-5 h-5" />
+                    <X className="w-4 h-4" />
                   </button>
                 </div>
 
-                <div className="flex justify-between items-end">
-                  <div className="flex items-center border border-border bg-background w-28 h-10">
-                    <button onClick={() => updateQuantity(item.product.id, item.quantity - 1)} className="flex-1 flex justify-center text-foreground hover:text-primary transition-colors">
+                <div className="flex justify-between items-end mt-4">
+                  <div className="flex items-center border border-border bg-background">
+                    <button
+                      onClick={() => updateQuantity(item.product.id, item.quantity - 1)}
+                      className="w-9 h-9 flex justify-center items-center text-foreground hover:text-primary transition-colors"
+                    >
                       <Minus className="w-3 h-3" />
                     </button>
                     <span className="w-8 text-center text-sm font-medium text-foreground">{item.quantity}</span>
-                    <button onClick={() => updateQuantity(item.product.id, item.quantity + 1)} className="flex-1 flex justify-center text-foreground hover:text-primary transition-colors">
+                    <button
+                      onClick={() => updateQuantity(item.product.id, item.quantity + 1)}
+                      className="w-9 h-9 flex justify-center items-center text-foreground hover:text-primary transition-colors"
+                    >
                       <Plus className="w-3 h-3" />
                     </button>
                   </div>
-                  <span className="text-lg font-medium text-foreground">${(item.product.price * item.quantity).toFixed(2)}</span>
+                  <span className="text-lg font-semibold text-foreground">
+                    ${(item.product.price * item.quantity).toFixed(2)}
+                  </span>
                 </div>
               </div>
             </div>
           ))}
         </div>
 
+        {/* ── Right: order summary ──────────────── */}
         <div className="lg:w-96 flex-shrink-0">
           <div className="bg-card border border-border p-6 sticky top-24">
-            <h2 className="text-xl font-serif text-foreground mb-6 pb-4 border-b border-border">Order Summary</h2>
-            
-            <div className="flex flex-col gap-4 text-sm text-muted-foreground mb-6">
+
+            {/* Shipping progress */}
+            <div className="mb-6 pb-6 border-b border-border">
+              {amountToFree <= 0 ? (
+                <p className="text-xs font-semibold text-green-700 text-center mb-3">
+                  🎉 You've unlocked free shipping!
+                </p>
+              ) : (
+                <p className="text-xs text-muted-foreground text-center mb-3">
+                  <span className="font-semibold text-foreground">${amountToFree.toFixed(2)}</span> away from free shipping
+                </p>
+              )}
+              <div className="h-1.5 bg-muted rounded-full overflow-hidden">
+                <div
+                  className="h-full bg-foreground rounded-full transition-all duration-500"
+                  style={{ width: `${shippingProgress}%` }}
+                />
+              </div>
+            </div>
+
+            <h2 className="text-xl font-serif text-foreground mb-5">Order Summary</h2>
+
+            {/* Promo code */}
+            <div className="mb-5">
+              {appliedPromo ? (
+                <div className="flex items-center gap-2 p-3 bg-green-50 border border-green-200 rounded-sm">
+                  <Check className="w-3.5 h-3.5 text-green-600 flex-shrink-0" />
+                  <span className="text-xs text-green-700 font-semibold">
+                    {appliedPromo.code} — {appliedPromo.discount}% off applied
+                  </span>
+                  <button
+                    onClick={() => { setAppliedPromo(null); setPromoCode(""); }}
+                    className="ml-auto text-muted-foreground hover:text-foreground"
+                  >
+                    <X className="w-3 h-3" />
+                  </button>
+                </div>
+              ) : (
+                <div>
+                  <div className="flex border border-border">
+                    <div className="flex items-center pl-3 flex-shrink-0">
+                      <Tag className="w-3.5 h-3.5 text-muted-foreground" />
+                    </div>
+                    <input
+                      type="text"
+                      placeholder="Promo code"
+                      value={promoCode}
+                      onChange={(e) => { setPromoCode(e.target.value); setPromoError(""); }}
+                      onKeyDown={(e) => e.key === "Enter" && handleApplyPromo()}
+                      className="flex-1 px-2 py-2.5 text-sm bg-transparent outline-none text-foreground placeholder:text-muted-foreground uppercase tracking-wider"
+                    />
+                    <button
+                      onClick={handleApplyPromo}
+                      className="px-4 bg-foreground text-background text-xs font-bold tracking-widest uppercase flex-shrink-0 hover:bg-foreground/90 transition-colors"
+                    >
+                      Apply
+                    </button>
+                  </div>
+                  {promoError && (
+                    <p className="text-xs text-destructive mt-1.5">{promoError}</p>
+                  )}
+                </div>
+              )}
+            </div>
+
+            {/* Totals */}
+            <div className="flex flex-col gap-3 text-sm text-muted-foreground mb-5">
               <div className="flex justify-between">
                 <span>Subtotal</span>
                 <span className="text-foreground">${totalPrice.toFixed(2)}</span>
               </div>
+              {appliedPromo && (
+                <div className="flex justify-between text-green-600">
+                  <span>Discount ({appliedPromo.discount}%)</span>
+                  <span>−${discountAmount.toFixed(2)}</span>
+                </div>
+              )}
               <div className="flex justify-between">
                 <span>Shipping</span>
-                <span>Calculated at checkout</span>
+                <span className={amountToFree <= 0 ? "text-green-600 font-medium" : ""}>
+                  {amountToFree <= 0 ? "Free" : "Calculated at checkout"}
+                </span>
               </div>
             </div>
 
-            <div className="flex justify-between items-center border-t border-border pt-4 mb-8">
-              <span className="text-lg text-foreground font-medium">Total</span>
-              <span className="text-2xl text-foreground font-serif">${totalPrice.toFixed(2)}</span>
+            <div className="flex justify-between items-center border-t border-border pt-4 mb-6">
+              <span className="text-base font-semibold text-foreground">Estimated Total</span>
+              <span className="text-2xl text-foreground font-serif">${finalTotal.toFixed(2)}</span>
             </div>
 
-            <Link 
-              href="/checkout" 
-              className="w-full bg-primary text-primary-foreground h-14 flex items-center justify-center uppercase tracking-widest font-semibold hover:bg-primary/90 transition-colors gap-2"
+            <Link
+              href="/checkout"
+              className="w-full bg-primary text-primary-foreground h-14 flex items-center justify-center uppercase tracking-widest font-semibold hover:bg-primary/90 transition-colors gap-2 text-sm"
             >
               Proceed to Checkout <ArrowRight className="w-4 h-4" />
             </Link>
+
+            <p className="text-xs text-muted-foreground text-center mt-4">
+              Secure payments · Free 7-day returns
+            </p>
           </div>
         </div>
       </div>
+
+      {/* ── You May Also Like ─────────────────────── */}
+      {crossSell.length > 0 && (
+        <div className="mt-20 pt-14 border-t border-border">
+          <h2 className="text-2xl font-serif text-foreground text-center mb-8">You May Also Like</h2>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+            {crossSell.map(p => (
+              <Link
+                key={p.id}
+                href={`/product/${p.id}`}
+                className="group block text-left"
+              >
+                <div className="bg-[#f8f8f8] aspect-[3/4] mb-3 overflow-hidden">
+                  <img
+                    src={p.image}
+                    alt={p.name}
+                    className="w-full h-full object-contain p-4 group-hover:scale-105 transition-transform duration-300"
+                    onError={(e) => { (e.target as HTMLImageElement).src = "/images/product-1.png"; }}
+                  />
+                </div>
+                <p className="text-xs text-muted-foreground font-bold uppercase tracking-wider mb-1">{p.brand}</p>
+                <p className="text-sm text-foreground font-medium line-clamp-2 mb-1">{p.name}</p>
+                <p className="text-sm font-semibold text-foreground">${p.price}</p>
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -1,0 +1,5 @@
+- [Cart drawer pattern](cart-drawer.md) — CartContext owns isCartOpen/openCart/closeCart; addToCart auto-opens drawer; CartDrawer mounted in App.tsx inside CartProvider
+- [Promo codes](promo-codes.md) — Valid frontend codes: AMARA10 (10%), BEAUTY15 (15%), WELCOME20 (20%); implemented in CartDrawer + Cart page
+- [Image rule](image-rule.md) — Amazon CDN (m.media-amazon.com) is blocked; all product images must use local /images/* files under public/images/
+- [Brand page route](brand-routes.md) — Brand pages use /brand/:brandSlug (NOT /brands/:slug); BRAND_INFO map in BrandCollection.tsx covers 15 brands
+- [Recently viewed](recently-viewed.md) — Stored as JSON array of product IDs in localStorage key "amara_recently_viewed"; tracked on PDP mount, shown below related products
