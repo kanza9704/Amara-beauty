@@ -1,0 +1,163 @@
+# Fix Incorrect Product Images — Final Image QA Patch
+
+Update `src/data/products.ts`.
+
+Do not change layout or CSS.
+
+Only fix incorrect product image mappings.
+
+## 1. Huda Beauty GloWish Multidew Skin Tint
+
+Find product:
+
+`GloWish Multidew Skin Tint`
+
+Current issue:
+
+* It shows a black/gold foundation bottle.
+* This is wrong.
+
+Replace all image references with Glowish-specific images only.
+
+Use:
+
+* `/images/huda-glowish-skin-tint.jpg`
+* `/images/huda-glowish-skin-tint-2.jpg`
+* `/images/huda-glowish-skin-tint-swatch.jpg`
+* `/images/huda-glowish-skin-tint-model.jpg`
+
+If these files do not exist, create clean product-specific SVG placeholders named exactly:
+
+* `/images/huda-glowish-skin-tint.svg`
+* `/images/huda-glowish-skin-tint-2.svg`
+* `/images/huda-glowish-skin-tint-swatch.svg`
+* `/images/huda-glowish-skin-tint-model.svg`
+
+The hero must not use:
+
+* black bottle
+* marble background
+* foundation pump bottle
+* generic luxury bottle
+
+---
+
+## 2. Perfume Product Cards
+
+Fix product card hero images for these perfumes.
+
+Grid cards must use clean bottle packshots, not lifestyle images or generic SVGs.
+
+### Dior J'adore
+
+Use:
+`/images/dior-jadore-bottle.jpg`
+
+If unavailable, create:
+`/images/dior-jadore-bottle.svg`
+
+### Gucci Bloom
+
+Use:
+`/images/gucci-bloom-bottle.jpg`
+
+If unavailable, create:
+`/images/gucci-bloom-bottle.svg`
+
+### Valentino Born In Roma
+
+Use:
+`/images/valentino-born-in-roma-bottle.jpg`
+
+If unavailable, create:
+`/images/valentino-born-in-roma-bottle.svg`
+
+### Chanel Chance
+
+Use:
+`/images/chanel-chance-bottle.jpg`
+
+Do not use shopping bag image as the primary grid card.
+
+### Lancôme La Vie Est Belle
+
+Use:
+`/images/lancome-la-vie-est-belle-bottle.jpg`
+
+Do not use lifestyle flower image as the primary grid card.
+
+### Miss Dior
+
+Keep the correct bottle image but improve product card by ensuring:
+
+```tsx
+object-fit: contain;
+object-position: center;
+padding: 24px;
+```
+
+---
+
+## 3. Product Data Rules
+
+For every perfume:
+
+`image` must be the clean bottle packshot.
+
+`images[]` may include:
+
+1. bottle packshot
+2. second angle
+3. box / packaging
+4. lifestyle image
+5. notes / ingredients image
+
+Never use lifestyle image as the first image unless no bottle image exists.
+
+---
+
+## 4. Patch Pattern
+
+For each affected product, update like this:
+
+```ts
+{
+  ...product,
+  image: "/images/product-bottle-packshot.jpg",
+  images: [
+    "/images/product-bottle-packshot.jpg",
+    "/images/product-angle.jpg",
+    "/images/product-box.jpg",
+    "/images/product-lifestyle.jpg"
+  ]
+}
+```
+
+---
+
+## 5. Final Verification
+
+After patching, run:
+
+```bash
+npm run check
+```
+
+Then verify:
+
+* `/shop?category=Perfume&subcategory=Floral`
+* `/shop?category=Makeup&subcategory=Foundation`
+* Huda GloWish PDP
+* Dior J'adore PDP
+* Gucci Bloom PDP
+* Valentino PDP
+* Chanel Chance PDP
+* Lancôme La Vie Est Belle PDP
+
+Acceptance criteria:
+
+* No black bottle appears on Huda GloWish.
+* Perfume grid uses bottle packshots.
+* No generic lifestyle image is used as primary card image.
+* No broken images.
+* TypeScript 0 errors.

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600">
+  <defs>
+    <linearGradient id="jb2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFF9EC"/><stop offset="45%" stop-color="#FFF3D4"/><stop offset="100%" stop-color="#F0DCA8"/>
+    </linearGradient>
+    <linearGradient id="jg2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F0C850"/><stop offset="50%" stop-color="#C9A030"/><stop offset="100%" stop-color="#906010"/>
+    </linearGradient>
+    <linearGradient id="jl2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F5D060"/><stop offset="100%" stop-color="#B89020"/>
+    </linearGradient>
+    <filter id="sh3"><feDropShadow dx="4" dy="10" stdDeviation="16" flood-opacity="0.15"/></filter>
+  </defs>
+  <rect width="400" height="600" fill="#FAF8F6"/>
+
+  <!-- Amphora bottle body — iconic J'adore silhouette -->
+  <path d="M152,128 Q136,162 132,224 Q128,276 144,316 Q162,364 162,404 Q162,424 150,440 L250,440 Q238,424 238,404 Q238,364 256,316 Q272,276 268,224 Q264,162 248,128 Z" fill="url(#jb2)" filter="url(#sh3)"/>
+
+  <!-- Left sheen -->
+  <path d="M160,138 Q148,168 145,224 Q142,272 155,310 Q160,325 161,375 L169,375 Q168,325 161,310 Q148,274 151,226 Q153,172 163,144 Z" fill="rgba(255,255,255,0.45)"/>
+  <!-- Right sheen subtle -->
+  <path d="M238,142 Q248,172 250,226 Q252,272 242,312 Q238,328 238,376 L244,376 Q244,326 247,312 Q257,270 255,226 Q252,170 242,145 Z" fill="rgba(255,255,255,0.12)"/>
+
+  <!-- Gold collar band at waist of bottle -->
+  <rect x="144" y="113" width="112" height="18" rx="4" fill="url(#jg2)"/>
+  <!-- Gold lower accent band -->
+  <rect x="155" y="390" width="90" height="8" rx="2" fill="url(#jg2)" opacity="0.5"/>
+
+  <!-- Slim neck -->
+  <rect x="172" y="68" width="56" height="48" rx="26" fill="url(#jb2)"/>
+  <rect x="177" y="76" width="10" height="32" rx="4" fill="rgba(255,255,255,0.4)"/>
+
+  <!-- Medallion ring on neck -->
+  <circle cx="200" cy="93" r="18" fill="none" stroke="url(#jg2)" stroke-width="3.5"/>
+  <circle cx="200" cy="93" r="11" fill="url(#jl2)" opacity="0.55"/>
+
+  <!-- Gold spray cap -->
+  <ellipse cx="200" cy="51" rx="35" ry="21" fill="url(#jg2)"/>
+  <ellipse cx="186" cy="45" rx="10" ry="8" fill="rgba(255,255,255,0.22)"/>
+  <!-- Spray nozzle -->
+  <rect x="218" y="44" width="20" height="5" rx="2.5" fill="url(#jg2)"/>
+
+  <!-- Engraving lines on bottle -->
+  <line x1="170" y1="170" x2="230" y2="170" stroke="rgba(200,160,60,0.2)" stroke-width="0.5"/>
+  <line x1="170" y1="178" x2="230" y2="178" stroke="rgba(200,160,60,0.2)" stroke-width="0.5"/>
+
+  <!-- Brand text on bottle -->
+  <text x="200" y="276" text-anchor="middle" font-family="Georgia,serif" font-size="12" fill="#8B6820" letter-spacing="4">DIOR</text>
+  <line x1="172" y1="284" x2="228" y2="284" stroke="#C9A030" stroke-width="0.6" opacity="0.4"/>
+  <text x="200" y="302" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#A08030" letter-spacing="2" font-style="italic">J'adore</text>
+  <text x="200" y="320" text-anchor="middle" font-family="Georgia,serif" font-size="7.5" fill="#B09840" font-style="italic">Eau de Parfum</text>
+
+  <!-- Base reflection -->
+  <ellipse cx="200" cy="448" rx="52" ry="6" fill="rgba(0,0,0,0.1)"/>
+</svg>

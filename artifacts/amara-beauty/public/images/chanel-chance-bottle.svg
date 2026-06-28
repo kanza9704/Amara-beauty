@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600">
+  <defs>
+    <linearGradient id="ccbg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FDFBF9"/><stop offset="100%" stop-color="#F5F0EC"/>
+    </linearGradient>
+    <linearGradient id="ccb" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FCF5F0"/><stop offset="40%" stop-color="#FFFBF8"/><stop offset="100%" stop-color="#F5EDE5"/>
+    </linearGradient>
+    <linearGradient id="ccg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E8C890"/><stop offset="100%" stop-color="#C8A860"/>
+    </linearGradient>
+    <radialGradient id="ccr" cx="38%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFF8F4"/><stop offset="50%" stop-color="#FCF0E8"/><stop offset="100%" stop-color="#F0E0D4"/>
+    </radialGradient>
+    <filter id="sh6"><feDropShadow dx="3" dy="10" stdDeviation="18" flood-opacity="0.13"/></filter>
+  </defs>
+  <rect width="400" height="600" fill="url(#ccbg)"/>
+
+  <!-- Chance Eau Tendre: iconic round SPHERICAL bottle on flat base -->
+  <!-- The bottle is a perfect sphere/cylinder with rounded top -->
+
+  <!-- Flat square base platform -->
+  <rect x="162" y="382" width="76" height="32" rx="1" fill="url(#ccb)" filter="url(#sh6)"/>
+  <rect x="162" y="382" width="76" height="6" rx="1" fill="url(#ccg)" opacity="0.7"/>
+
+  <!-- Round bottle body — the iconic Chanel Chance sphere -->
+  <circle cx="200" cy="270" r="112" fill="url(#ccr)" filter="url(#sh6)"/>
+  <!-- Glass shine/reflection -->
+  <ellipse cx="168" cy="218" rx="38" ry="28" fill="rgba(255,255,255,0.52)" transform="rotate(-20,168,218)"/>
+  <ellipse cx="155" cy="200" rx="14" ry="10" fill="rgba(255,255,255,0.35)" transform="rotate(-25,155,200)"/>
+
+  <!-- Subtle pink tint on Eau Tendre version (lighter, pink-rose) -->
+  <circle cx="200" cy="270" r="112" fill="rgba(255,220,210,0.07)"/>
+
+  <!-- Gold neck piece at top of sphere -->
+  <ellipse cx="200" cy="162" rx="28" ry="12" fill="url(#ccg)"/>
+  <!-- Neck cylinder -->
+  <rect x="184" y="128" width="32" height="38" rx="14" fill="url(#ccb)"/>
+  <rect x="189" y="134" width="8" height="26" rx="3" fill="rgba(255,255,255,0.38)"/>
+
+  <!-- Cap — rectangular black/transparent cap -->
+  <rect x="178" y="86" width="44" height="46" rx="4" fill="#2A2420"/>
+  <rect x="183" y="91" width="10" height="36" rx="3" fill="rgba(255,255,255,0.1)"/>
+  <!-- White CC on cap -->
+  <text x="200" y="117" text-anchor="middle" font-family="Georgia,serif" font-size="12" fill="rgba(255,255,255,0.5)">CC</text>
+
+  <!-- Connection from sphere to base — short neck -->
+  <rect x="188" y="376" width="24" height="16" rx="2" fill="url(#ccb)"/>
+  <rect x="191" y="379" width="6" height="10" rx="1" fill="rgba(255,255,255,0.3)"/>
+
+  <!-- Brand text on bottle sphere -->
+  <text x="200" y="262" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#3A2818" letter-spacing="4">CHANEL</text>
+  <line x1="172" y1="270" x2="228" y2="270" stroke="#C8A860" stroke-width="0.5" opacity="0.5"/>
+  <text x="200" y="288" text-anchor="middle" font-family="Georgia,serif" font-size="10.5" fill="#4A3828" letter-spacing="1.5">CHANCE</text>
+  <text x="200" y="306" text-anchor="middle" font-family="Georgia,serif" font-size="7.5" fill="#705848" font-style="italic">Eau Tendre · Eau de Parfum</text>
+
+  <!-- Bottom base label -->
+  <text x="200" y="404" text-anchor="middle" font-family="Georgia,serif" font-size="6.5" fill="#9A7858">50 ml · 1.7 FL.OZ.</text>
+
+  <ellipse cx="200" cy="422" rx="48" ry="6" fill="rgba(0,0,0,0.08)"/>
+</svg>
