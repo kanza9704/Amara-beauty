@@ -1,44 +1,63 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600">
   <defs>
-    <linearGradient id="bgS" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#FDFAF7"/><stop offset="100%" stop-color="#F5EDE5"/>
+    <linearGradient id="swbg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FDF6F0"/><stop offset="100%" stop-color="#F0E5D8"/>
+    </linearGradient>
+    <!-- Skin tones for the arm/wrist -->
+    <linearGradient id="arm" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#D4A880"/><stop offset="50%" stop-color="#C89060"/><stop offset="100%" stop-color="#B87850"/>
     </linearGradient>
   </defs>
-  <rect width="400" height="600" fill="url(#bgS)"/>
 
-  <!-- Heading -->
-  <text x="200" y="72" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#8B5E3C" letter-spacing="4">HUDA BEAUTY · GLOWISH</text>
-  <text x="200" y="92" text-anchor="middle" font-family="Georgia,serif" font-size="8" fill="#B09070" letter-spacing="2">MULTIDEW SKIN TINT — SHADE SWATCHES</text>
-  <line x1="60" y1="104" x2="340" y2="104" stroke="#D4956A" stroke-width="0.5" opacity="0.4"/>
+  <rect width="400" height="600" fill="url(#swbg)"/>
 
-  <!-- 7 shade swatches in two rows -->
-  <!-- Row 1: shades 1–4 -->
-  <ellipse cx="88"  cy="200" rx="38" ry="38" fill="#F5E8D8"/>
-  <ellipse cx="168" cy="200" rx="38" ry="38" fill="#EDD8B8"/>
-  <ellipse cx="248" cy="200" rx="38" ry="38" fill="#D8B888"/>
-  <ellipse cx="328" cy="200" rx="38" ry="38" fill="#C49870"/>
-  <!-- Shine overlays -->
-  <ellipse cx="80"  cy="190" rx="12" ry="8"  fill="rgba(255,255,255,0.35)" transform="rotate(-25,80,190)"/>
-  <ellipse cx="160" cy="190" rx="12" ry="8"  fill="rgba(255,255,255,0.35)" transform="rotate(-25,160,190)"/>
-  <ellipse cx="240" cy="190" rx="12" ry="8"  fill="rgba(255,255,255,0.35)" transform="rotate(-25,240,190)"/>
-  <ellipse cx="320" cy="190" rx="12" ry="8"  fill="rgba(255,255,255,0.35)" transform="rotate(-25,320,190)"/>
-  <!-- Labels -->
-  <text x="88"  y="252" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#8B6040">1 Fair</text>
-  <text x="168" y="252" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#8B6040">2 Light</text>
-  <text x="248" y="252" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#8B6040">3 Med Light</text>
-  <text x="328" y="252" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#8B6040">4 Medium</text>
+  <!-- Header -->
+  <text x="200" y="55" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#5A7060" letter-spacing="4">HUDA BEAUTY</text>
+  <text x="200" y="74" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#3A5848" font-style="italic" letter-spacing="0.5">GloWish Multidew</text>
+  <text x="200" y="92" text-anchor="middle" font-family="Georgia,serif" font-size="8" fill="#6A8878" letter-spacing="2">SHADE RANGE · 30 SHADES</text>
+  <line x1="60" y1="102" x2="340" y2="102" stroke="#A0C0A8" stroke-width="0.5" opacity="0.5"/>
 
-  <!-- Row 2: shades 5–7 -->
-  <ellipse cx="128" cy="360" rx="38" ry="38" fill="#A87850"/>
-  <ellipse cx="208" cy="360" rx="38" ry="38" fill="#8B5838"/>
-  <ellipse cx="288" cy="360" rx="38" ry="38" fill="#5E3820"/>
-  <ellipse cx="120" cy="350" rx="12" ry="8" fill="rgba(255,255,255,0.3)" transform="rotate(-25,120,350)"/>
-  <ellipse cx="200" cy="350" rx="12" ry="8" fill="rgba(255,255,255,0.3)" transform="rotate(-25,200,350)"/>
-  <ellipse cx="280" cy="350" rx="12" ry="8" fill="rgba(255,255,255,0.3)" transform="rotate(-25,280,350)"/>
-  <text x="128" y="412" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#8B6040">5 Tan</text>
-  <text x="208" y="412" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#7B5030">6 Deep</text>
-  <text x="288" y="412" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#6B4020">7 Rich</text>
+  <!-- Wrist/arm shape — curved oval -->
+  <ellipse cx="200" cy="280" rx="148" ry="100" fill="url(#arm)"/>
+  <!-- Arm sheen highlight -->
+  <ellipse cx="162" cy="240" rx="48" ry="28" fill="rgba(255,245,235,0.35)" transform="rotate(-20,162,240)"/>
 
-  <!-- Footer note -->
-  <text x="200" y="520" text-anchor="middle" font-family="Georgia,serif" font-size="7.5" fill="#C0A080" letter-spacing="1.5">Dewy glass-skin finish · SPF 30 · Buildable</text>
+  <!-- 7 skin-tint swatch stripes on arm — diagonal swipes -->
+  <!-- Shade 1 Fair -->
+  <rect x="95" y="215" width="28" height="10" rx="5" fill="#F5E8D8" transform="rotate(-8,95,215)"/>
+  <!-- Shade 2 Light -->
+  <rect x="118" y="225" width="28" height="10" rx="5" fill="#EDD8B8" transform="rotate(-8,118,225)"/>
+  <!-- Shade 3 Medium Light -->
+  <rect x="141" y="234" width="28" height="10" rx="5" fill="#D8B888" transform="rotate(-8,141,234)"/>
+  <!-- Shade 4 Medium -->
+  <rect x="164" y="242" width="28" height="10" rx="5" fill="#C49870" transform="rotate(-8,164,242)"/>
+  <!-- Shade 5 Tan -->
+  <rect x="187" y="250" width="28" height="10" rx="5" fill="#A87850" transform="rotate(-8,187,250)"/>
+  <!-- Shade 6 Deep -->
+  <rect x="210" y="258" width="28" height="10" rx="5" fill="#8B5838" transform="rotate(-8,210,258)"/>
+  <!-- Shade 7 Rich -->
+  <rect x="233" y="265" width="28" height="10" rx="5" fill="#5E3820" transform="rotate(-8,233,265)"/>
+
+  <!-- Swatch highlight (dewy shine on each) -->
+  <rect x="97" y="213" width="12" height="4" rx="2" fill="rgba(255,255,255,0.55)" transform="rotate(-8,97,213)"/>
+  <rect x="120" y="223" width="12" height="4" rx="2" fill="rgba(255,255,255,0.5)" transform="rotate(-8,120,223)"/>
+  <rect x="143" y="232" width="12" height="4" rx="2" fill="rgba(255,255,255,0.45)" transform="rotate(-8,143,232)"/>
+  <rect x="166" y="240" width="12" height="4" rx="2" fill="rgba(255,255,255,0.4)" transform="rotate(-8,166,240)"/>
+  <rect x="189" y="248" width="12" height="4" rx="2" fill="rgba(255,255,255,0.38)" transform="rotate(-8,189,248)"/>
+  <rect x="212" y="256" width="12" height="4" rx="2" fill="rgba(255,255,255,0.35)" transform="rotate(-8,212,256)"/>
+  <rect x="235" y="263" width="12" height="4" rx="2" fill="rgba(255,255,255,0.3)" transform="rotate(-8,235,263)"/>
+
+  <!-- Shade names below -->
+  <text x="108" y="380" text-anchor="middle" font-family="Georgia,serif" font-size="8" fill="#7A6050">1 Fair</text>
+  <text x="131" y="388" text-anchor="middle" font-family="Georgia,serif" font-size="8" fill="#7A6050">2 Light</text>
+  <text x="154" y="396" text-anchor="middle" font-family="Georgia,serif" font-size="8" fill="#7A6050">3 Med</text>
+  <text x="177" y="404" text-anchor="middle" font-family="Georgia,serif" font-size="8" fill="#7A6050">4 Med</text>
+  <text x="200" y="412" text-anchor="middle" font-family="Georgia,serif" font-size="8" fill="#7A6050">5 Tan</text>
+  <text x="223" y="418" text-anchor="middle" font-family="Georgia,serif" font-size="8" fill="#7A6050">6 Deep</text>
+  <text x="246" y="424" text-anchor="middle" font-family="Georgia,serif" font-size="8" fill="#7A6050">7 Rich</text>
+
+  <!-- Footer tagline -->
+  <line x1="60" y1="490" x2="340" y2="490" stroke="#A0C0A8" stroke-width="0.5" opacity="0.4"/>
+  <text x="200" y="510" text-anchor="middle" font-family="Georgia,serif" font-size="8" fill="#7A9888" letter-spacing="2">Dewy glass-skin · SPF 30</text>
+  <text x="200" y="528" text-anchor="middle" font-family="Georgia,serif" font-size="7.5" fill="#8AA898" letter-spacing="1.5">Niacinamide · Hyaluronic Acid</text>
 </svg>

@@ -1,40 +1,66 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600">
   <defs>
-    <linearGradient id="bgM" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#FDF5EF"/><stop offset="100%" stop-color="#F0E4D8"/>
+    <linearGradient id="mbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF2EC"/><stop offset="100%" stop-color="#EDE0D2"/>
     </linearGradient>
-    <radialGradient id="glow" cx="50%" cy="40%" r="55%">
-      <stop offset="0%" stop-color="#FFEEDD" stop-opacity="0.6"/><stop offset="100%" stop-color="transparent"/>
+    <!-- Skin — warm medium tone -->
+    <radialGradient id="skin" cx="50%" cy="42%" r="55%">
+      <stop offset="0%"   stop-color="#E0B890"/>
+      <stop offset="60%"  stop-color="#C89870"/>
+      <stop offset="100%" stop-color="#B07848"/>
+    </radialGradient>
+    <!-- Glow overlay -->
+    <radialGradient id="glow" cx="46%" cy="36%" r="48%">
+      <stop offset="0%"   stop-color="#FFF8F0" stop-opacity="0.52"/>
+      <stop offset="100%" stop-color="transparent"/>
     </radialGradient>
   </defs>
-  <rect width="400" height="600" fill="url(#bgM)"/>
-  <rect width="400" height="600" fill="url(#glow)"/>
 
-  <!-- Stylised close-up: glowing cheek with dewy skin texture -->
-  <!-- Abstract face: cheek, nose tip, partial lips suggestion -->
-  <!-- Warm medium skin tone face oval -->
-  <ellipse cx="200" cy="310" rx="155" ry="200" fill="#C49870" opacity="0.9"/>
-  <!-- Glow highlight on cheekbone -->
-  <ellipse cx="148" cy="255" rx="72" ry="42" fill="rgba(255,240,220,0.55)" transform="rotate(-18,148,255)"/>
-  <!-- Second highlight, nose bridge -->
-  <ellipse cx="200" cy="228" rx="18" ry="32" fill="rgba(255,248,236,0.4)"/>
+  <rect width="400" height="600" fill="url(#mbg)"/>
 
-  <!-- Dewiness dots — highlights -->
-  <circle cx="145" cy="248" r="6" fill="rgba(255,255,255,0.65)"/>
-  <circle cx="162" cy="235" r="4" fill="rgba(255,255,255,0.45)"/>
-  <circle cx="132" cy="262" r="3" fill="rgba(255,255,255,0.35)"/>
+  <!-- ── Close-up dewy skin lifestyle image ── -->
+  <!-- Face silhouette — partial view, tilted slightly -->
+  <ellipse cx="205" cy="318" rx="162" ry="210" fill="url(#skin)"/>
+  <!-- Secondary skin plane for chin/jaw area -->
+  <ellipse cx="195" cy="400" rx="130" ry="90" fill="#C48C68" opacity="0.6"/>
 
-  <!-- Lips suggestion -->
-  <ellipse cx="200" cy="410" rx="42" ry="16" fill="#C07060" opacity="0.7"/>
-  <ellipse cx="200" cy="406" rx="38" ry="8" fill="#D48070" opacity="0.5"/>
+  <!-- Glow overlay on cheekbone -->
+  <ellipse cx="205" cy="318" rx="162" ry="210" fill="url(#glow)"/>
 
-  <!-- Product name overlay -->
-  <rect x="60" y="78" width="280" height="64" rx="4" fill="rgba(253,245,239,0.88)"/>
-  <text x="200" y="104" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#8B5E3C" letter-spacing="4">HUDA BEAUTY</text>
-  <text x="200" y="124" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#6B4028" letter-spacing="1" font-style="italic">GloWish Multidew</text>
+  <!-- Cheek highlight — dewy luminous zone -->
+  <ellipse cx="155" cy="272" rx="66" ry="38" fill="rgba(255,248,238,0.52)" transform="rotate(-22,155,272)"/>
+  <!-- Second highlight — nasal bridge -->
+  <ellipse cx="205" cy="235" rx="16" ry="30" fill="rgba(255,252,244,0.38)"/>
 
-  <!-- Tagline at bottom -->
-  <rect x="60" y="506" width="280" height="42" rx="4" fill="rgba(253,245,239,0.85)"/>
-  <text x="200" y="524" text-anchor="middle" font-family="Georgia,serif" font-size="8" fill="#A07050" letter-spacing="2">Glass-skin finish · Natural glow</text>
-  <text x="200" y="540" text-anchor="middle" font-family="Georgia,serif" font-size="7.5" fill="#B09070" letter-spacing="1.5">SPF 30 · Niacinamide · Hyaluronic Acid</text>
+  <!-- Specular dewy dots on skin (glass-skin finish) -->
+  <circle cx="148" cy="260" r="7"   fill="rgba(255,255,255,0.68)"/>
+  <circle cx="162" cy="248" r="4.5" fill="rgba(255,255,255,0.52)"/>
+  <circle cx="138" cy="272" r="3"   fill="rgba(255,255,255,0.4)"/>
+  <circle cx="172" cy="264" r="2.5" fill="rgba(255,255,255,0.35)"/>
+  <circle cx="200" cy="228" r="3.5" fill="rgba(255,255,255,0.3)"/>
+
+  <!-- Eye suggestion — barely visible, minimal -->
+  <ellipse cx="168" cy="230" rx="24" ry="10" fill="rgba(60,30,15,0.55)"/>
+  <ellipse cx="168" cy="228" rx="20" ry="7"  fill="rgba(40,18,8,0.7)"/>
+  <ellipse cx="162" cy="226" rx="5" ry="4"   fill="rgba(255,255,255,0.25)"/>
+  <!-- Lash line -->
+  <path d="M148,224 Q168,218 188,222" stroke="rgba(30,12,4,0.6)" stroke-width="1.5" fill="none"/>
+
+  <!-- Lip suggestion — coral-nude -->
+  <ellipse cx="195" cy="390" rx="40" ry="14" fill="#C07868" opacity="0.75"/>
+  <ellipse cx="195" cy="386" rx="34" ry="7"  fill="#D08878" opacity="0.55"/>
+  <!-- Lip highlight -->
+  <ellipse cx="188" cy="385" rx="10" ry="4"  fill="rgba(255,255,255,0.3)" transform="rotate(-5,188,385)"/>
+
+  <!-- ── Brand overlay card (top) ── -->
+  <rect x="0" y="0" width="400" height="84" fill="rgba(253,246,240,0.90)"/>
+  <text x="200" y="30" text-anchor="middle" font-family="Georgia,serif" font-size="9.5" fill="#5A7060" letter-spacing="4">HUDA BEAUTY</text>
+  <text x="200" y="52" text-anchor="middle" font-family="Georgia,serif" font-size="15" fill="#2A4838" font-style="italic" letter-spacing="0.5">GloWish</text>
+  <text x="200" y="70" text-anchor="middle" font-family="Georgia,serif" font-size="8" fill="#6A8878" letter-spacing="2">Multidew Skin Tint · SPF 30</text>
+
+  <!-- ── Caption (bottom) ── -->
+  <rect x="0" y="520" width="400" height="80" fill="rgba(250,242,236,0.88)"/>
+  <text x="200" y="543" text-anchor="middle" font-family="Georgia,serif" font-size="8.5" fill="#4A6858" letter-spacing="2">GLASS-SKIN FINISH</text>
+  <text x="200" y="562" text-anchor="middle" font-family="Georgia,serif" font-size="7.5" fill="#7A9888" letter-spacing="1.5">Buildable · Dewy · Luminous</text>
+  <text x="200" y="579" text-anchor="middle" font-family="Georgia,serif" font-size="7" fill="#8AABA0" letter-spacing="1">Niacinamide + Hyaluronic Acid</text>
 </svg>

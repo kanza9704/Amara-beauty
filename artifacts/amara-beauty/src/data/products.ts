@@ -827,7 +827,6 @@ export const products: Product[] = [
     images: [
       "/images/huda-glowish-skin-tint.svg",
       "/images/huda-glowish-skin-tint-2.svg",
-      "/images/huda-glowish-sephora-in.jpg",
       "/images/huda-glowish-skin-tint-swatch.svg",
       "/images/huda-glowish-skin-tint-model.svg",
     ],
@@ -863,13 +862,13 @@ export const products: Product[] = [
       "7 Rich": "very deep warm",
     },
     shadeImages: {
-      "1 Fair"                  : ["/images/huda-skin-tint-1-fair.svg", "/images/huda-glowish-sephora-in.jpg", "/images/huda-glowish-sephora-in-2.png", "/images/huda-glowish-walmart.jpg"],
-      "2 Light"                 : ["/images/huda-skin-tint-2-light.svg", "/images/huda-glowish-sephora-in.jpg", "/images/huda-glowish-sephora-in-2.png", "/images/huda-glowish-walmart.jpg"],
-      "3 Medium Light"          : ["/images/huda-skin-tint-3-medium-light.svg", "/images/huda-glowish-sephora-in.jpg", "/images/huda-glowish-sephora-in-2.png", "/images/huda-glowish-walmart.jpg"],
-      "4 Medium"                : ["/images/huda-skin-tint-4-medium.svg", "/images/huda-glowish-sephora-in.jpg", "/images/huda-glowish-sephora-in-2.png", "/images/huda-glowish-walmart.jpg"],
-      "5 Tan"                   : ["/images/huda-skin-tint-5-tan.svg", "/images/huda-glowish-sephora-in.jpg", "/images/huda-glowish-sephora-in-2.png", "/images/huda-glowish-walmart.jpg"],
-      "6 Deep"                  : ["/images/huda-skin-tint-6-deep.svg", "/images/huda-glowish-sephora-in.jpg", "/images/huda-glowish-sephora-in-2.png", "/images/huda-glowish-walmart.jpg"],
-      "7 Rich"                  : ["/images/huda-skin-tint-7-rich.svg", "/images/huda-glowish-sephora-in.jpg", "/images/huda-glowish-sephora-in-2.png", "/images/huda-glowish-walmart.jpg"],
+      "1 Fair"        : ["/images/huda-glowish-skin-tint.svg", "/images/huda-glowish-skin-tint-2.svg", "/images/huda-glowish-skin-tint-swatch.svg", "/images/huda-glowish-skin-tint-model.svg"],
+      "2 Light"       : ["/images/huda-glowish-skin-tint.svg", "/images/huda-glowish-skin-tint-2.svg", "/images/huda-glowish-skin-tint-swatch.svg", "/images/huda-glowish-skin-tint-model.svg"],
+      "3 Medium Light": ["/images/huda-glowish-skin-tint.svg", "/images/huda-glowish-skin-tint-2.svg", "/images/huda-glowish-skin-tint-swatch.svg", "/images/huda-glowish-skin-tint-model.svg"],
+      "4 Medium"      : ["/images/huda-glowish-skin-tint.svg", "/images/huda-glowish-skin-tint-2.svg", "/images/huda-glowish-skin-tint-swatch.svg", "/images/huda-glowish-skin-tint-model.svg"],
+      "5 Tan"         : ["/images/huda-glowish-skin-tint.svg", "/images/huda-glowish-skin-tint-2.svg", "/images/huda-glowish-skin-tint-swatch.svg", "/images/huda-glowish-skin-tint-model.svg"],
+      "6 Deep"        : ["/images/huda-glowish-skin-tint.svg", "/images/huda-glowish-skin-tint-2.svg", "/images/huda-glowish-skin-tint-swatch.svg", "/images/huda-glowish-skin-tint-model.svg"],
+      "7 Rich"        : ["/images/huda-glowish-skin-tint.svg", "/images/huda-glowish-skin-tint-2.svg", "/images/huda-glowish-skin-tint-swatch.svg", "/images/huda-glowish-skin-tint-model.svg"],
     },
   },
   {
