@@ -1,0 +1,172 @@
+Fix the remaining shop page bugs with targeted code changes only.
+
+## 1. Remove duplicate GloWish product
+
+In `src/data/products.ts`, find:
+
+* `GloWish Multidew Skin Tint`
+* `Glowish Skin Tint SPF 40`
+
+If they are the same product, keep only one.
+
+Keep:
+
+```ts
+name: "GloWish Multidew Skin Tint"
+subcategory: "Skin Tint"
+category: "Makeup"
+```
+
+Remove or disable the duplicate:
+
+```ts
+name: "Glowish Skin Tint SPF 40"
+```
+
+## 2. Fix GloWish category
+
+For the remaining GloWish product, update:
+
+```ts
+subcategory: "Foundation"
+```
+
+to:
+
+```ts
+subcategory: "Skin Tint"
+```
+
+Also add tags:
+
+```ts
+tags: ["skin tint", "glow", "light coverage", "dewy", "makeup"]
+```
+
+## 3. Hide perfume filters on Makeup page
+
+In `src/pages/Shop.tsx`, only show fragrance filters when selected category is Perfume.
+
+Add:
+
+```tsx
+const isPerfumeCategory = selectedCategory === "Perfume";
+```
+
+Wrap these filter sections:
+
+```tsx
+{isPerfumeCategory && (
+  <>
+    <FilterSection title="Fragrance Family">
+      ...
+    </FilterSection>
+
+    <FilterSection title="Fragrance Gender">
+      ...
+    </FilterSection>
+  </>
+)}
+```
+
+Do not show `Fragrance Family` or `Fragrance Gender` on Makeup, Skincare, or Body Care pages.
+
+## 4. Fix product count spacing
+
+Find:
+
+```tsx
+<span>{filteredProducts.length}Products</span>
+```
+
+Replace with:
+
+```tsx
+<span>{filteredProducts.length} Products</span>
+```
+
+or better:
+
+```tsx
+<span className="text-3xl font-bold">{filteredProducts.length}</span>
+<span className="ml-2 text-sm text-gray-500">Products</span>
+```
+
+## 5. Fix active filter count
+
+Make sure `Clear all (N)` counts only active user filters.
+
+Example:
+
+```tsx
+const activeFilterCount =
+  (selectedCategory !== "All" ? 1 : 0) +
+  selectedSubcategories.length +
+  selectedBrands.length +
+  selectedFragranceFamilies.length +
+  selectedFragranceGenders.length +
+  selectedSkinTypes.length +
+  selectedSkinConcerns.length +
+  selectedFinishes.length +
+  selectedCoverage.length +
+  selectedUndertones.length +
+  selectedFormats.length +
+  (searchText.trim() ? 1 : 0);
+```
+
+Only include fragrance filters if category is Perfume:
+
+```tsx
+const activeFilterCount =
+  (selectedCategory !== "All" ? 1 : 0) +
+  selectedSubcategories.length +
+  selectedBrands.length +
+  (selectedCategory === "Perfume" ? selectedFragranceFamilies.length : 0) +
+  (selectedCategory === "Perfume" ? selectedFragranceGenders.length : 0) +
+  selectedSkinTypes.length +
+  selectedSkinConcerns.length +
+  selectedFinishes.length +
+  selectedCoverage.length +
+  selectedUndertones.length +
+  selectedFormats.length +
+  (searchText.trim() ? 1 : 0);
+```
+
+## 6. Fix footer contact label
+
+In `src/components/Footer.tsx`, replace:
+
+```tsx
+Umalkhayr Mohamed
+```
+
+with:
+
+```tsx
+Amara Beauty Support
+```
+
+unless this personal name is intentionally public.
+
+## 7. Verify after changes
+
+Run:
+
+```bash
+npm run check
+```
+
+Then verify:
+
+* `/shop?category=Makeup`
+* `/shop?category=Perfume&subcategory=Floral`
+* GloWish PDP
+
+Acceptance criteria:
+
+* Only one GloWish product appears.
+* GloWish subcategory is Skin Tint.
+* Makeup page does not show fragrance filters.
+* Product count says `51 Products`, not `51Products`.
+* Clear all count is correct.
+* TypeScript has 0 errors.

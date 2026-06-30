@@ -65,7 +65,7 @@ export default function Footer() {
             <h4 className="font-serif text-xl text-foreground font-semibold tracking-wider">Contact Us</h4>
             <div className="flex flex-col gap-4 text-muted-foreground">
               <p>
-                <strong className="text-foreground block mb-1">Umalkhayr Mohamed</strong>
+                <strong className="text-foreground block mb-1">Amara Beauty Support</strong>
                 +46 73 630 85 71<br/>
                 info@amarabeauty.com
               </p>

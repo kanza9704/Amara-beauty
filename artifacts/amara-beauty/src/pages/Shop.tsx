@@ -485,7 +485,7 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
     if (filterCrueltyFree) n++;
     if (filterSPF) n++;
     n += skinTypes.size + skinConcerns.size + finishes.size + coverages.size + undertones.size + keyIngredients.size;
-    n += fragranceFamilies.size + fragranceGenders.size + filterSizes.size;
+    n += (category === "Perfume" ? fragranceFamilies.size + fragranceGenders.size : 0) + filterSizes.size;
     return n;
   }, [category, subcategory, selectedBrands, priceRange, filterVegan, filterCrueltyFree, filterSPF, skinTypes, skinConcerns, finishes, coverages, undertones, keyIngredients, fragranceFamilies, fragranceGenders, filterSizes]);
 
@@ -651,7 +651,7 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
       )}
 
       {/* ── FRAGRANCE FAMILY — only shown for Perfume ────── */}
-      {(category === "Perfume" || defaultFilter === "all") && (
+      {category === "Perfume" && (
         <FilterSection label="Fragrance Family" open={openSections.has("fragranceFamily")} onToggle={() => toggleSection("fragranceFamily")}>
           <div style={{ display: "flex", flexWrap: "wrap" }}>
             {FRAGRANCE_FAMILIES.map(f => (
@@ -662,7 +662,7 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
       )}
 
       {/* ── FRAGRANCE GENDER ─────────────────────────────── */}
-      {(category === "Perfume" || defaultFilter === "all") && (
+      {category === "Perfume" && (
         <FilterSection label="Fragrance Gender" open={openSections.has("fragranceGender")} onToggle={() => toggleSection("fragranceGender")}>
           {FRAGRANCE_GENDERS.map(g => (
             <CheckItem key={g} label={g} checked={fragranceGenders.has(g)} onChange={() => toggleSet(setFragranceGenders, g)} />
