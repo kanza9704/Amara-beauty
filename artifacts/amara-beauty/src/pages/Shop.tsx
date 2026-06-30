@@ -922,11 +922,9 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
               </div>
 
               {/* Product count */}
-              <span style={{ fontSize: "24px", fontWeight: 700, color: "#1a1a1a", lineHeight: 1, flexShrink: 0 }}>
-                {filteredProducts.length}
-                <span style={{ fontSize: "13px", fontWeight: 400, color: "#888", marginLeft: "6px" }}>
-                  Products
-                </span>
+              <span style={{ flexShrink: 0, display: "flex", alignItems: "baseline", gap: "6px" }}>
+                <span style={{ fontSize: "24px", fontWeight: 700, color: "#1a1a1a", lineHeight: 1 }}>{filteredProducts.length}</span>
+                <span style={{ fontSize: "13px", fontWeight: 400, color: "#888" }}>Products</span>
               </span>
             </div>
 
