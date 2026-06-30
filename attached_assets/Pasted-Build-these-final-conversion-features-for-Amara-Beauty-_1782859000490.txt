@@ -1,0 +1,123 @@
+Build these final conversion features for Amara Beauty.
+
+Do not redesign the whole website. Add these features cleanly into the existing React + TypeScript + Tailwind structure.
+
+## 1. WhatsApp Floating Button
+
+Create:
+
+`src/components/WhatsAppButton.tsx`
+
+Requirements:
+
+* Fixed bottom-right button.
+* Shows WhatsApp icon or text bubble.
+* Links to WhatsApp number: `+252659994735`
+* Message text: `Hi Amara Beauty, I need help choosing a product.`
+* Opens in new tab.
+* Hidden on checkout page if needed.
+* Mobile friendly.
+
+Add to main layout so it appears site-wide.
+
+---
+
+## 2. Recently Viewed Products
+
+Create:
+
+`src/hooks/useRecentlyViewed.ts`
+
+Requirements:
+
+* Store recently viewed product IDs in `localStorage`.
+* Max 8 products.
+* No duplicates.
+* Most recent first.
+
+On Product Detail Page:
+
+* When a product is opened, add it to recently viewed.
+* Show `Recently Viewed` carousel below related products.
+* Use existing `ProductCard`.
+
+---
+
+## 3. Complete The Routine
+
+On Product Detail Page, add section:
+
+`Complete Your Routine`
+
+Logic:
+
+* If product is Foundation, recommend Primer, Powder, Setting Spray.
+* If product is Lipstick/Lip Gloss/Lip Oil, recommend Lip Liner, Blush, Highlighter.
+* If product is Skincare, recommend Cleanser, Serum, Moisturizer, SPF.
+* If product is Perfume, recommend Body Lotion or Body Mist if available.
+
+Show 3–4 products using existing `ProductCard`.
+
+---
+
+## 4. Delivery Estimate
+
+On Product Detail Page, near Add to Basket, add:
+
+`Delivery estimate`
+
+Text:
+
+* Hargeisa: 2–4 days
+* Mogadishu: 3–5 days
+* Sweden: 5–8 days
+
+Add small truck icon if icons exist.
+
+---
+
+## 5. Stock / Social Proof
+
+On Product Detail Page, add under price:
+
+* `Only X left in stock`
+* `Y people viewed this today`
+
+Generate deterministic values from product id so they do not change on every refresh.
+
+Example:
+Use product id length or character code to create:
+
+* stock between 3 and 18
+* viewers between 12 and 86
+
+---
+
+## 6. Product Reviews Upgrade
+
+If reviews exist, keep them.
+
+If only rating + reviewCount exist, create a clean reviews preview section:
+
+* Verified purchase badge
+* Country label: Somalia, Somaliland, Sweden, Kenya
+* 3 sample review cards
+* Do not fake extreme medical claims.
+* Keep reviews generic and beauty-focused.
+
+---
+
+## 7. Final QA
+
+After implementation, verify:
+
+* TypeScript 0 errors
+* No console errors
+* WhatsApp button appears
+* Recently viewed works after visiting 2+ products
+* Complete The Routine shows relevant products
+* Delivery estimate renders
+* Stock/viewer text renders
+* Mobile layout is clean
+
+Do not remove existing functionality.

@@ -3,13 +3,65 @@ import { useParams } from "wouter";
 import { products, getProductsByCategory, Product } from "../data/products";
 import { useCart } from "../contexts/CartContext";
 import { useWishlist } from "../contexts/WishlistContext";
-import { Heart, Star, ChevronDown, ChevronUp, RotateCcw, ZoomIn, X, ChevronLeft, ChevronRight } from "lucide-react";
+import { Heart, Star, ChevronDown, ChevronUp, RotateCcw, ZoomIn, X, ChevronLeft, ChevronRight, Truck } from "lucide-react";
 import ProductCard from "../components/ProductCard";
 import { useToast } from "@/hooks/use-toast";
+import { useTrackAndGetRecentlyViewed } from "../hooks/useRecentlyViewed";
 
 type Tab = "description" | "howToUse" | "ingredients" | "benefits" | "fragrance" | "shipping" | "reviews";
 
 const GALLERY_LABELS = ["Bottle", "Angle", "Close-up", "Lifestyle", "Packaging"];
+
+const ROUTINE_MAP: Record<string, string[]> = {
+  Foundation:    ["Primer", "Powder", "Setting Spray"],
+  "Skin Tint":   ["Primer", "Powder", "Setting Spray"],
+  Concealer:     ["Primer", "Powder", "Foundation"],
+  Lipstick:      ["Lip Liner", "Blush", "Highlighter"],
+  "Lip Gloss":   ["Lip Liner", "Blush", "Highlighter"],
+  "Lip Oil":     ["Lip Liner", "Blush", "Highlighter"],
+  Blush:         ["Highlighter", "Bronzer", "Setting Spray"],
+  Highlighter:   ["Blush", "Bronzer", "Foundation"],
+  Cleanser:      ["Serum", "Moisturiser", "SPF"],
+  Serum:         ["Cleanser", "Moisturiser", "SPF"],
+  Moisturiser:   ["Cleanser", "Serum", "SPF"],
+  SPF:           ["Serum", "Moisturiser", "Cleanser"],
+  "Face Mask":   ["Cleanser", "Serum", "Moisturiser"],
+  Essence:       ["Serum", "Moisturiser", "SPF"],
+  Toner:         ["Serum", "Moisturiser", "Cleanser"],
+  "Eye Cream":   ["Serum", "Moisturiser", "SPF"],
+};
+
+const PDP_REVIEWERS = [
+  { name: "Amina M.",  country: "Somaliland" },
+  { name: "Fatima A.", country: "Somalia"    },
+  { name: "Layla K.",  country: "Kenya"      },
+  { name: "Sara H.",   country: "Sweden"     },
+  { name: "Hibo O.",   country: "Somaliland" },
+  { name: "Nasra I.",  country: "Somalia"    },
+];
+
+const PDP_REVIEW_TEXTS: Record<string, string[]> = {
+  Makeup: [
+    "Absolutely love this! The finish is flawless and it stays put all day without feeling heavy on my skin.",
+    "I've tried many products but this one stands out. Blends beautifully and looks completely natural.",
+    "The glow it gives is stunning — my complexion looks so much more radiant. Already repurchased twice.",
+  ],
+  Skincare: [
+    "My skin has never felt so hydrated. I wake up glowing every morning. Already on my third bottle.",
+    "Noticed a visible difference in just two weeks. My complexion is more even and feels so plump.",
+    "Gentle yet genuinely effective — no irritation at all, even on my sensitive skin.",
+  ],
+  Perfume: [
+    "The scent is absolutely divine. I get compliments everywhere I go — people always ask what I'm wearing.",
+    "Long-lasting and sophisticated. A true luxury fragrance that's worth every cent.",
+    "My new signature scent. Perfectly balanced — fresh to start, warm and inviting after an hour.",
+  ],
+  default: [
+    "Really impressed with the quality. Arrived quickly and works exactly as described.",
+    "Wonderful product — great packaging and even better performance. Will definitely repurchase.",
+    "Excellent quality and great value. Very happy with my purchase.",
+  ],
+};
 
 export default function ProductDetail() {
   const { id } = useParams();
@@ -100,29 +152,38 @@ export default function ProductDetail() {
     };
   }, [product?.id]);
 
-  // Track recently viewed
-  useEffect(() => {
-    if (!product) return;
-    const key = "amara_recently_viewed";
-    try {
-      const stored: string[] = JSON.parse(localStorage.getItem(key) || "[]");
-      const updated = [product.id, ...stored.filter(id => id !== product.id)].slice(0, 12);
-      localStorage.setItem(key, JSON.stringify(updated));
-    } catch {}
+  // Recently viewed — tracked on mount, fetched excluding current product
+  const recentlyViewed = useTrackAndGetRecentlyViewed(product?.id).slice(0, 4);
+
+  // Deterministic social proof derived from product.id char codes (stable across renders)
+  const idCharSum = useMemo(
+    () => (product?.id ?? "").split("").reduce((acc, c) => acc + c.charCodeAt(0), 0),
+    [product?.id]
+  );
+  const stockCount  = (idCharSum % 16) + 3;   // 3–18
+  const viewerCount = (idCharSum % 75) + 12;  // 12–86
+
+  // "Complete the Routine" recommendations
+  const routineProducts = useMemo((): Product[] => {
+    if (!product) return [];
+    if (product.category === "Perfume") {
+      return products.filter(p => p.id !== product.id && p.category === "Body Care").slice(0, 4);
+    }
+    const subcats = ROUTINE_MAP[product.subcategory ?? ""] ?? [];
+    if (!subcats.length) return [];
+    return products.filter(p => p.id !== product.id && subcats.includes(p.subcategory ?? "")).slice(0, 4);
   }, [product?.id]);
 
-  const recentlyViewed = useMemo((): Product[] => {
-    try {
-      const stored: string[] = JSON.parse(localStorage.getItem("amara_recently_viewed") || "[]");
-      return stored
-        .filter(id => id !== product?.id)
-        .map(id => products.find(p => p.id === id))
-        .filter((p): p is Product => Boolean(p))
-        .slice(0, 4);
-    } catch {
-      return [];
-    }
-  }, [product?.id]);
+  // Sample review cards — deterministic per product
+  const sampleReviews = [0, 1, 2].map((i) => {
+    const texts = PDP_REVIEW_TEXTS[product?.category ?? ""] ?? PDP_REVIEW_TEXTS.default;
+    return {
+      reviewer: PDP_REVIEWERS[(idCharSum + i) % PDP_REVIEWERS.length],
+      text: texts[i % texts.length],
+      stars: i === 2 ? Math.max(4, Math.round(product?.rating ?? 5)) : 5,
+      daysAgo: [3, 14, 31][i] + (idCharSum % 7),
+    };
+  });
 
   if (!product) {
     return (
@@ -493,6 +554,16 @@ export default function ProductDetail() {
               <p style={{ fontSize: "12px", color: "#888", margin: 0 }}>Price includes VAT</p>
             </div>
 
+            {/* Stock + Social Proof */}
+            <div style={{ display: "flex", flexDirection: "column", gap: "5px" }}>
+              <p style={{ fontSize: "12px", fontWeight: 600, color: "#c0392b", margin: 0 }}>
+                🔥 Only {stockCount} left in stock
+              </p>
+              <p style={{ fontSize: "12px", color: "#888", margin: 0 }}>
+                👁 {viewerCount} people viewed this today
+              </p>
+            </div>
+
             {/* ── Shade Selector ── */}
             {product.shades && product.shades.length > 0 && (
               <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
@@ -648,6 +719,26 @@ export default function ProductDetail() {
                 </p>
               </div>
             </div>
+
+            {/* Delivery Estimate */}
+            <div style={{ padding: "14px 16px", background: "#f8f8f8", borderRadius: "4px" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: "7px", marginBottom: "10px" }}>
+                <Truck style={{ width: "14px", height: "14px", color: "#555", flexShrink: 0 }} />
+                <span style={{ fontSize: "11px", fontWeight: 700, letterSpacing: "0.07em", color: "#1a1a1a", textTransform: "uppercase" }}>
+                  Delivery Estimate
+                </span>
+              </div>
+              {[
+                { city: "Hargeisa",  time: "2–4 business days" },
+                { city: "Mogadishu", time: "3–5 business days" },
+                { city: "Sweden",    time: "5–8 business days" },
+              ].map(({ city, time }) => (
+                <div key={city} style={{ display: "flex", justifyContent: "space-between", fontSize: "12px", marginBottom: "4px" }}>
+                  <span style={{ color: "#555" }}>{city}</span>
+                  <span style={{ color: "#1a1a1a", fontWeight: 500 }}>{time}</span>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
 
@@ -677,18 +768,55 @@ export default function ProductDetail() {
                 {isOpen && (
                   <div style={{ paddingBottom: "18px" }}>
                     {key === "reviews" ? (
-                      <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-                        <div style={{ display: "flex", gap: "3px" }}>
-                          {[...Array(5)].map((_, i) => (
-                            <Star key={i} style={{
-                              width: "16px", height: "16px",
-                              fill: i < Math.round(product.rating) ? "#c9a84c" : "#e0e0e0",
-                              color: i < Math.round(product.rating) ? "#c9a84c" : "#e0e0e0",
-                            }} />
-                          ))}
+                      <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
+                        {/* Aggregate score */}
+                        <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+                          <div style={{ display: "flex", gap: "3px" }}>
+                            {[...Array(5)].map((_, i) => (
+                              <Star key={i} style={{
+                                width: "16px", height: "16px",
+                                fill: i < Math.round(product.rating) ? "#c9a84c" : "#e0e0e0",
+                                color: i < Math.round(product.rating) ? "#c9a84c" : "#e0e0e0",
+                              }} />
+                            ))}
+                          </div>
+                          <span style={{ fontSize: "15px", fontWeight: 700, color: "#1a1a1a" }}>{product.rating} / 5</span>
+                          <span style={{ fontSize: "13px", color: "#888" }}>Based on {product.reviews?.toLocaleString()} reviews</span>
                         </div>
-                        <span style={{ fontSize: "15px", fontWeight: 700, color: "#1a1a1a" }}>{product.rating} / 5</span>
-                        <span style={{ fontSize: "13px", color: "#888" }}>Based on {product.reviews} reviews</span>
+                        {/* Sample review cards */}
+                        {sampleReviews.map((review, idx) => (
+                          <div key={idx} style={{
+                            padding: "16px",
+                            border: "1px solid #f0f0f0",
+                            borderRadius: "6px",
+                            background: "#fafafa",
+                          }}>
+                            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "8px" }}>
+                              <div>
+                                <div style={{ display: "flex", gap: "2px", marginBottom: "4px" }}>
+                                  {[...Array(5)].map((_, i) => (
+                                    <Star key={i} style={{
+                                      width: "12px", height: "12px",
+                                      fill: i < review.stars ? "#c9a84c" : "#e0e0e0",
+                                      color: i < review.stars ? "#c9a84c" : "#e0e0e0",
+                                    }} />
+                                  ))}
+                                </div>
+                                <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                                  <span style={{ fontSize: "13px", fontWeight: 600, color: "#1a1a1a" }}>{review.reviewer.name}</span>
+                                  <span style={{ fontSize: "11px", color: "#888", padding: "2px 7px", background: "#f0f0f0", borderRadius: "10px" }}>
+                                    {review.reviewer.country}
+                                  </span>
+                                  <span style={{ fontSize: "11px", color: "#aaa", padding: "2px 7px", background: "#f5f5f5", borderRadius: "10px" }}>
+                                    ✓ Verified
+                                  </span>
+                                </div>
+                              </div>
+                              <span style={{ fontSize: "11px", color: "#bbb", flexShrink: 0 }}>{review.daysAgo}d ago</span>
+                            </div>
+                            <p style={{ fontSize: "13px", color: "#555", lineHeight: 1.65, margin: 0 }}>{review.text}</p>
+                          </div>
+                        ))}
                       </div>
                     ) : key === "fragrance" ? (
                       <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
@@ -787,6 +915,26 @@ export default function ProductDetail() {
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {relatedProducts.map((p) => (
+                <ProductCard key={p.id} product={p} />
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* ── Complete the Routine ─────────────────────────── */}
+        {routineProducts.length > 0 && (
+          <div style={{ marginTop: "80px", paddingTop: "56px", borderTop: "1px solid #e5e5e5" }}>
+            <h2 style={{
+              fontSize: "20px", fontWeight: 400, color: "#1a1a1a",
+              marginBottom: "6px", textAlign: "center", letterSpacing: "0.02em",
+            }}>
+              Complete Your Routine
+            </h2>
+            <p style={{ fontSize: "13px", color: "#888", textAlign: "center", margin: "0 0 28px 0" }}>
+              Pair with these to get the full look
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {routineProducts.map((p) => (
                 <ProductCard key={p.id} product={p} />
               ))}
             </div>

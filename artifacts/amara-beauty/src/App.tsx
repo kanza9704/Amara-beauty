@@ -7,6 +7,7 @@ import { WishlistProvider } from "./contexts/WishlistContext";
 import { AuthProvider } from "./contexts/AuthContext";
 import AuthModal from "./components/auth/AuthModal";
 import CartDrawer from "./components/CartDrawer";
+import WhatsAppButton from "./components/WhatsAppButton";
 import Layout from "./components/layout/Layout";
 import NotFound from "@/pages/not-found";
 
@@ -67,6 +68,7 @@ function App() {
                 </Switch>
               </WouterRouter>
               <CartDrawer />
+              <WhatsAppButton />
               <Toaster />
               <AuthModal />
             </TooltipProvider>
