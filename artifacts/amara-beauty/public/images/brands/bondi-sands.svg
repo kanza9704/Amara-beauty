@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 80" fill="none">
+  <rect width="240" height="80" fill="white"/>
+  <text x="120" y="34" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14" font-weight="700" fill="#111" text-anchor="middle" letter-spacing="4">BONDI</text>
+  <text x="120" y="52" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14" font-weight="300" fill="#111" text-anchor="middle" letter-spacing="4">SANDS</text>
+  <text x="120" y="65" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="7" fill="#888" text-anchor="middle" letter-spacing="2">AUSTRALIA</text>
+</svg>

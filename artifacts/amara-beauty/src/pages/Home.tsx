@@ -114,41 +114,105 @@ const INSTAGRAM_GRID = [
   { image: "/images/fenty-eaze-arms-diverse.png",   alt: "Inclusive shades" },
 ];
 
+// ── Brand logo slug map ────────────────────────────────────────────────────────
+const BRAND_LOGO: Record<string, string> = {
+  "Fenty Beauty":           "/images/brands/fenty-beauty.svg",
+  "Huda Beauty":            "/images/brands/huda-beauty.svg",
+  "Rare Beauty":            "/images/brands/rare-beauty.svg",
+  "Charlotte Tilbury":      "/images/brands/charlotte-tilbury.svg",
+  "Dior":                   "/images/brands/dior.svg",
+  "Chanel":                 "/images/brands/chanel.svg",
+  "Yves Saint Laurent":     "/images/brands/ysl.svg",
+  "Gucci":                  "/images/brands/gucci.svg",
+  "NARS":                   "/images/brands/nars.svg",
+  "Anastasia Beverly Hills":"/images/brands/anastasia-beverly-hills.svg",
+  "COSRX":                  "/images/brands/cosrx.svg",
+  "Beauty of Joseon":       "/images/brands/beauty-of-joseon.svg",
+  "Round Lab":              "/images/brands/round-lab.svg",
+  "Anua":                   "/images/brands/anua.svg",
+  "Aestura":                "/images/brands/aestura.svg",
+  "Biodance":               "/images/brands/biodance.svg",
+  "Kayali":                 "/images/brands/kayali.svg",
+  "Valentino":              "/images/brands/valentino.svg",
+  "Giorgio Armani":         "/images/brands/giorgio-armani.svg",
+  "Burberry":               "/images/brands/burberry.svg",
+  "Maison Margiela":        "/images/brands/maison-margiela.svg",
+  "Tom Ford":               "/images/brands/tom-ford.svg",
+  "Carolina Herrera":       "/images/brands/carolina-herrera.svg",
+  "Lancôme":                "/images/brands/lancome.svg",
+  "Sol de Janeiro":         "/images/brands/sol-de-janeiro.svg",
+  "La Roche-Posay":         "/images/brands/la-roche-posay.svg",
+  "Isdin":                  "/images/brands/isdin.svg",
+  "Dove":                   "/images/brands/dove.svg",
+  "The Body Shop":          "/images/brands/the-body-shop.svg",
+  "L'Occitane":             "/images/brands/loccitane.svg",
+  "Beauty Creations":       "/images/brands/beauty-creations.svg",
+  "BH Cosmetics":           "/images/brands/bh-cosmetics.svg",
+  "Bondi Sands":            "/images/brands/bondi-sands.svg",
+  "e.l.f. Cosmetics":       "/images/brands/elf-cosmetics.svg",
+  "ILIA Beauty":            "/images/brands/ilia-beauty.svg",
+  "Johnson's":              "/images/brands/johnsons.svg",
+  "Kevin & Coco":           "/images/brands/kevin-coco.svg",
+  "Nuxe":                   "/images/brands/nuxe.svg",
+  "Amara Beauty":           "/images/brands/amara-beauty.svg",
+};
+
 // ── Brand card helper ──────────────────────────────────────────────────────────
 function BrandCard({ name, href }: { name: string; href: string }) {
   const [hov, setHov] = useState(false);
+  const logoSrc = BRAND_LOGO[name];
+
   return (
     <Link
       href={href}
       style={{
-        flexShrink: 0, minWidth: "140px",
-        border: "1px solid #e5e5e5",
+        display: "flex", flexDirection: "column", alignItems: "center",
+        gap: "10px", textDecoration: "none",
+        border: `1px solid ${hov ? "#C8A45D" : "#e5e5e5"}`,
         borderRadius: "12px",
         background: "#fff",
-        padding: "20px 16px",
-        display: "flex", flexDirection: "column", alignItems: "center", gap: "10px",
-        textDecoration: "none",
+        padding: "18px 12px 14px",
         transform: hov ? "translateY(-4px)" : "translateY(0)",
-        boxShadow: hov ? "0 12px 32px rgba(0,0,0,0.1)" : "0 0 0 rgba(0,0,0,0)",
-        transition: "transform 0.25s ease, box-shadow 0.25s ease",
+        boxShadow: hov ? "0 12px 32px rgba(0,0,0,0.1)" : "none",
+        transition: "transform 0.25s ease, box-shadow 0.25s ease, border-color 0.2s ease",
+        overflow: "hidden",
       }}
       onMouseEnter={() => setHov(true)}
       onMouseLeave={() => setHov(false)}
     >
       <div style={{
-        width: "56px", height: "56px", borderRadius: "50%",
-        background: "#1a1a1a",
+        width: "100%", height: "48px",
         display: "flex", alignItems: "center", justifyContent: "center",
-        fontSize: "20px", fontWeight: 700, color: "#fff",
-        fontFamily: "Georgia, serif",
-        flexShrink: 0,
+        overflow: "hidden",
       }}>
-        {name.charAt(0).toUpperCase()}
+        {logoSrc ? (
+          <img
+            src={logoSrc}
+            alt={name}
+            style={{
+              maxWidth: "100%", maxHeight: "100%",
+              objectFit: "contain",
+              filter: "grayscale(100%) brightness(0)",
+              transition: "filter 0.2s ease",
+            }}
+          />
+        ) : (
+          <span style={{
+            fontSize: "13px", fontWeight: 700, color: "#1a1a1a",
+            textAlign: "center", letterSpacing: "0.08em", textTransform: "uppercase",
+            lineHeight: 1.2, padding: "0 4px",
+          }}>
+            {name}
+          </span>
+        )}
       </div>
       <span style={{
-        fontSize: "12px", fontWeight: 600, color: "#1a1a1a",
+        fontSize: "10px", fontWeight: 600, color: hov ? "#C8A45D" : "#888",
         textAlign: "center", lineHeight: 1.3,
-        letterSpacing: "0.02em",
+        letterSpacing: "0.04em", textTransform: "uppercase",
+        transition: "color 0.2s ease",
+        whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis",
+        maxWidth: "100%",
       }}>
         {name}
       </span>
@@ -370,9 +434,9 @@ export default function Home() {
       </section>
 
       {/* ②  FEATURED BRANDS ─────────────────────────────────────────────────── */}
-      <section style={{ background: "#fff", borderBottom: "1px solid #f0f0f0", padding: "48px 0" }}>
+      <section style={{ background: "#fff", borderBottom: "1px solid #f0f0f0", padding: "56px 0" }}>
         <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "0 24px" }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: "24px" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: "32px" }}>
             <h2 style={{ fontSize: "22px", fontWeight: 400, color: "#1a1a1a", margin: 0, fontFamily: "Georgia, serif" }}>
               Featured Brands
             </h2>
@@ -380,7 +444,10 @@ export default function Home() {
               All Brands <ChevronRight style={{ width: "13px", height: "13px" }} />
             </Link>
           </div>
-          <div style={{ display: "flex", gap: "12px", overflowX: "auto", scrollbarWidth: "none", paddingBottom: "8px" }}>
+          <div
+            className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8"
+            style={{ gap: "12px" }}
+          >
             {brandNames.map((name) => {
               const href = `/shop?brand=${encodeURIComponent(name)}`;
               return (

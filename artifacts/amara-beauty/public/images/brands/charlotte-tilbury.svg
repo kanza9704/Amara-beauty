@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 80" fill="none">
+  <rect width="240" height="80" fill="white"/>
+  <text x="120" y="33" font-family="Georgia,'Times New Roman',serif" font-size="12" font-weight="400" fill="#111" text-anchor="middle" letter-spacing="2.5">CHARLOTTE</text>
+  <text x="120" y="52" font-family="Georgia,'Times New Roman',serif" font-size="12" font-weight="400" fill="#111" text-anchor="middle" letter-spacing="2.5">TILBURY</text>
+  <line x1="80" y1="58" x2="160" y2="58" stroke="#111" stroke-width="0.5" opacity="0.25"/>
+  <text x="120" y="68" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="7" font-weight="400" fill="#888" text-anchor="middle" letter-spacing="2">LONDON</text>
+</svg>

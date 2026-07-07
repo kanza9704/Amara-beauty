@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 80" fill="none">
+  <rect width="240" height="80" fill="white"/>
+  <!-- Simple dove silhouette -->
+  <path d="M105 32 Q112 24 122 28 Q130 24 136 30 Q140 35 134 38 Q128 34 120 36 Q115 38 112 44 Q108 40 105 32Z" fill="#111" opacity="0.15"/>
+  <text x="120" y="58" font-family="Georgia,'Times New Roman',serif" font-size="22" font-weight="400" fill="#111" text-anchor="middle" letter-spacing="4" font-style="italic">dove</text>
+</svg>
