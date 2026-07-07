@@ -470,12 +470,13 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
 
   const clearAll = useCallback(() => {
     setCategory("all"); setSubcategory("all");
-    setSelectedBrands(new Set()); setPriceRange([0, 200]);
+    setSelectedBrands(new Set()); setPriceRange([0, 500]);
     setFilterVegan(false); setFilterCrueltyFree(false); setFilterSPF(false);
     setSkinTypes(new Set()); setSkinConcerns(new Set());
     setFinishes(new Set()); setCoverages(new Set()); setUndertones(new Set());
     setKeyIngredients(new Set()); setSearchText("");
     setFragranceFamilies(new Set()); setFragranceGenders(new Set()); setFilterSizes(new Set());
+    setPage(1);
   }, []);
 
   const activeFilterCount = useMemo(() => {
@@ -550,8 +551,12 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
     return list;
   }, [category, subcategory, selectedBrands, priceRange, sort, defaultFilter, filterVegan, filterCrueltyFree, filterSPF, skinTypes, skinConcerns, finishes, coverages, undertones, keyIngredients, searchText, fragranceFamilies, fragranceGenders, filterSizes]);
 
-  const pageCount        = Math.ceil(filteredProducts.length / PER_PAGE);
-  const paginatedProducts = filteredProducts.slice((page - 1) * PER_PAGE, page * PER_PAGE);
+  const pageCount = Math.ceil(filteredProducts.length / PER_PAGE);
+
+  const paginatedProducts = useMemo(() => {
+    const start = (page - 1) * PER_PAGE;
+    return filteredProducts.slice(start, start + PER_PAGE);
+  }, [filteredProducts, page]);
 
   const pageTitle =
     defaultFilter === "best-sellers" ? "Best Sellers"
