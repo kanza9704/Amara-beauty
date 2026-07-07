@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { SiWhatsapp, SiInstagram, SiFacebook, SiTiktok } from "react-icons/si";
+import { SiWhatsapp, SiInstagram, SiFacebook, SiTiktok, SiPinterest, SiYoutube } from "react-icons/si";
 import { useLanguage } from "../../contexts/LanguageContext";
 
 export default function Footer() {
@@ -35,6 +35,12 @@ export default function Footer() {
               </a>
               <a href="#" className="w-10 h-10 rounded-full bg-background border border-border flex items-center justify-center text-foreground hover:text-primary hover:border-primary transition-all">
                 <SiTiktok size={18} />
+              </a>
+              <a href="#" className="w-10 h-10 rounded-full bg-background border border-border flex items-center justify-center text-foreground hover:text-primary hover:border-primary transition-all">
+                <SiPinterest size={18} />
+              </a>
+              <a href="#" className="w-10 h-10 rounded-full bg-background border border-border flex items-center justify-center text-foreground hover:text-primary hover:border-primary transition-all">
+                <SiYoutube size={18} />
               </a>
             </div>
           </div>

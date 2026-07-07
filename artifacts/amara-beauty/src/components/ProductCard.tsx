@@ -55,7 +55,13 @@ export default function ProductCard({ product, onQuickView }: ProductCardProps) 
 
   return (
     <div
-      style={{ background: "#fff", position: "relative", cursor: "pointer" }}
+      style={{
+        background: "#fff", position: "relative", cursor: "pointer",
+        borderRadius: "4px",
+        transform: hovered ? "translateY(-4px)" : "translateY(0)",
+        boxShadow: hovered ? "0 16px 40px rgba(0,0,0,0.1)" : "0 0 0 rgba(0,0,0,0)",
+        transition: "transform 0.3s ease, box-shadow 0.3s ease",
+      }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >

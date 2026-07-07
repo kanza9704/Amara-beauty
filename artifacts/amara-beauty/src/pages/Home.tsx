@@ -114,6 +114,48 @@ const INSTAGRAM_GRID = [
   { image: "/images/fenty-eaze-arms-diverse.png",   alt: "Inclusive shades" },
 ];
 
+// ── Brand card helper ──────────────────────────────────────────────────────────
+function BrandCard({ name, href }: { name: string; href: string }) {
+  const [hov, setHov] = useState(false);
+  return (
+    <Link
+      href={href}
+      style={{
+        flexShrink: 0, minWidth: "140px",
+        border: "1px solid #e5e5e5",
+        borderRadius: "12px",
+        background: "#fff",
+        padding: "20px 16px",
+        display: "flex", flexDirection: "column", alignItems: "center", gap: "10px",
+        textDecoration: "none",
+        transform: hov ? "translateY(-4px)" : "translateY(0)",
+        boxShadow: hov ? "0 12px 32px rgba(0,0,0,0.1)" : "0 0 0 rgba(0,0,0,0)",
+        transition: "transform 0.25s ease, box-shadow 0.25s ease",
+      }}
+      onMouseEnter={() => setHov(true)}
+      onMouseLeave={() => setHov(false)}
+    >
+      <div style={{
+        width: "56px", height: "56px", borderRadius: "50%",
+        background: "#1a1a1a",
+        display: "flex", alignItems: "center", justifyContent: "center",
+        fontSize: "20px", fontWeight: 700, color: "#fff",
+        fontFamily: "Georgia, serif",
+        flexShrink: 0,
+      }}>
+        {name.charAt(0).toUpperCase()}
+      </div>
+      <span style={{
+        fontSize: "12px", fontWeight: 600, color: "#1a1a1a",
+        textAlign: "center", lineHeight: 1.3,
+        letterSpacing: "0.02em",
+      }}>
+        {name}
+      </span>
+    </Link>
+  );
+}
+
 // ── Horizontal carousel helper ────────────────────────────────────────────────
 function ProductRow({ products: prods }: { products: ReturnType<typeof getBestSellers> }) {
   return (
@@ -177,8 +219,11 @@ export default function Home() {
   }, [currentSlide, goTo]);
 
   const bestSellers      = getBestSellers().slice(0, 10);
+  const bestSellerIds    = new Set(bestSellers.map(p => p.id));
   const newArrivals      = getNewArrivals().slice(0, 8);
-  const makeupProducts   = getProductsByCategory("Makeup").filter(p => p.isBestSeller || p.isNew).slice(0, 10);
+  const makeupProducts   = getProductsByCategory("Makeup")
+    .filter(p => !bestSellerIds.has(p.id))
+    .slice(0, 10);
   const kbeautyProducts  = [
     ...getProductsByBrand("COSRX"),
     ...getProductsByBrand("Beauty of Joseon"),
@@ -335,41 +380,11 @@ export default function Home() {
               All Brands <ChevronRight style={{ width: "13px", height: "13px" }} />
             </Link>
           </div>
-          <div style={{ display: "flex", gap: "12px", overflowX: "auto", scrollbarWidth: "none", paddingBottom: "4px" }}>
+          <div style={{ display: "flex", gap: "12px", overflowX: "auto", scrollbarWidth: "none", paddingBottom: "8px" }}>
             {brandNames.map((name) => {
-              const initial = name.charAt(0).toUpperCase();
               const href = `/shop?brand=${encodeURIComponent(name)}`;
               return (
-                <Link
-                  key={name}
-                  href={href}
-                  style={{
-                    flexShrink: 0,
-                    display: "flex", flexDirection: "column", alignItems: "center", gap: "10px",
-                    width: "110px", textDecoration: "none",
-                  }}
-                >
-                  <div
-                    style={{
-                      width: "80px", height: "80px", borderRadius: "50%",
-                      background: "#f5f5f5", border: "1px solid #e8e8e8",
-                      display: "flex", alignItems: "center", justifyContent: "center",
-                      fontSize: "24px", fontWeight: 700, color: "#1a1a1a",
-                      fontFamily: "Georgia, serif",
-                      transition: "border-color 0.15s, background 0.15s",
-                    }}
-                    onMouseEnter={(e) => { const el = e.currentTarget as HTMLDivElement; el.style.borderColor = "#1a1a1a"; el.style.background = "#f0f0f0"; }}
-                    onMouseLeave={(e) => { const el = e.currentTarget as HTMLDivElement; el.style.borderColor = "#e8e8e8"; el.style.background = "#f5f5f5"; }}
-                  >
-                    {initial}
-                  </div>
-                  <span style={{
-                    fontSize: "11px", fontWeight: 600, color: "#1a1a1a",
-                    textAlign: "center", lineHeight: 1.3, letterSpacing: "0.02em",
-                  }}>
-                    {name}
-                  </span>
-                </Link>
+                <BrandCard key={name} name={name} href={href} />
               );
             })}
           </div>
@@ -449,8 +464,8 @@ export default function Home() {
       {fragranceProducts.length > 0 && (
         <section style={{ background: "#fafafa", padding: "64px 0", borderTop: "1px solid #f0f0f0" }}>
           <SectionHeader
-            title="Fragrance Collection"
-            subtitle="Signature scents — from iconic florals to bold orientals."
+            title="Luxury Fragrance"
+            subtitle="Find your signature scent from Dior, Chanel, YSL, Kayali and more."
             href="/shop?category=Perfume"
           />
           <ProductRow products={fragranceProducts} />
@@ -462,7 +477,7 @@ export default function Home() {
         <section style={{ background: "#fff", padding: "64px 0", borderTop: "1px solid #f0f0f0" }}>
           <SectionHeader
             title="Body Care"
-            subtitle="Luxurious body care for head-to-toe radiance."
+            subtitle="Glow from head to toe with nourishing body lotions, oils and mists."
             href="/shop?category=Body+Care"
           />
           <ProductRow products={bodyProducts} />
@@ -623,7 +638,35 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ⑭  NEWSLETTER ───────────────────────────────────────────────────────── */}
+      {/* ⑭  BEAUTY QUIZ CTA ─────────────────────────────────────────────────── */}
+      <section style={{ background: "#1a1a1a", padding: "80px 24px", textAlign: "center" }}>
+        <p style={{ fontSize: "11px", fontWeight: 700, letterSpacing: "0.3em", textTransform: "uppercase", color: "#d4af37", margin: "0 0 16px" }}>
+          Beauty Quiz
+        </p>
+        <h2 style={{ fontSize: "clamp(28px, 5vw, 40px)", fontWeight: 400, color: "#fff", margin: "0 0 16px", fontFamily: "Georgia, serif" }}>
+          Find Your Perfect Routine
+        </h2>
+        <p style={{ fontSize: "15px", color: "rgba(255,255,255,0.65)", margin: "0 auto 36px", maxWidth: "520px", lineHeight: 1.65 }}>
+          Answer a few quick questions and discover products matched to your skin, tone and beauty goals.
+        </p>
+        <Link
+          href="/shade-matching"
+          style={{
+            display: "inline-flex", alignItems: "center", gap: "8px",
+            background: "#fff", color: "#1a1a1a",
+            padding: "15px 32px",
+            fontSize: "12px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase",
+            textDecoration: "none", borderRadius: "2px",
+            transition: "background 0.2s, color 0.2s",
+          }}
+          onMouseEnter={(e) => { const el = e.currentTarget as HTMLAnchorElement; el.style.background = "#d4af37"; el.style.color = "#1a1a1a"; }}
+          onMouseLeave={(e) => { const el = e.currentTarget as HTMLAnchorElement; el.style.background = "#fff"; el.style.color = "#1a1a1a"; }}
+        >
+          Start Quiz <ArrowRight style={{ width: "14px", height: "14px" }} />
+        </Link>
+      </section>
+
+      {/* ⑮  NEWSLETTER ───────────────────────────────────────────────────────── */}
       <section style={{ background: "#fff", padding: "80px 24px", borderTop: "1px solid #f0f0f0" }}>
         <div style={{ maxWidth: "520px", margin: "0 auto", textAlign: "center" }}>
           <p style={{ fontSize: "11px", fontWeight: 700, letterSpacing: "0.15em", textTransform: "uppercase", color: "#888", margin: "0 0 12px" }}>

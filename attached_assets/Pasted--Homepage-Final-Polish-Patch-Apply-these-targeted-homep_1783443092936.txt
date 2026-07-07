@@ -1,0 +1,185 @@
+# Homepage Final Polish Patch
+
+Apply these targeted homepage improvements only. Do not redesign the whole site.
+
+## 1. Reduce duplicate products on homepage
+
+In `src/pages/Home.tsx`, make sure Best Sellers and Makeup Collection do not show the exact same products.
+
+Best Sellers:
+
+* Use top-rated / bestseller products from mixed categories:
+
+  * Makeup
+  * Skincare
+  * Fragrance
+  * Body Care
+
+Makeup Collection:
+
+* Exclude products already shown in Best Sellers.
+
+Example logic:
+
+```ts
+const bestSellers = getBestSellers().slice(0, 10);
+
+const bestSellerIds = new Set(bestSellers.map((p) => p.id));
+
+const makeupCollection = getProductsByCategory("Makeup")
+  .filter((p) => !bestSellerIds.has(p.id))
+  .slice(0, 10);
+```
+
+## 2. Add Fragrance Collection section
+
+Add this section below Korean Skincare:
+
+```tsx
+<ProductCarousel
+  title="Luxury Fragrance"
+  subtitle="Find your signature scent from Dior, Chanel, YSL, Kayali and more."
+  products={getProductsByCategory("Perfume").slice(0, 10)}
+  viewAllHref="/shop?category=Perfume"
+/>
+```
+
+## 3. Add Body Care Collection section
+
+Add this section below Fragrance:
+
+```tsx
+<ProductCarousel
+  title="Body Care"
+  subtitle="Glow from head to toe with nourishing body lotions, oils and mists."
+  products={getProductsByCategory("Body Care").slice(0, 10)}
+  viewAllHref="/shop?category=Body Care"
+/>
+```
+
+## 4. Improve Featured Brands section
+
+Replace plain alphabet-style brand list with clean brand cards.
+
+Each brand card should show:
+
+* circular initial/logo
+* brand name
+* hover shadow
+* link to `/shop?brand=Brand Name`
+
+Example:
+
+```tsx
+<div className="flex gap-4 overflow-x-auto pb-4">
+  {featuredBrands.map((brand) => (
+    <Link
+      key={brand}
+      href={`/shop?brand=${encodeURIComponent(brand)}`}
+      className="min-w-[150px] rounded-xl border border-gray-200 bg-white p-5 text-center transition hover:-translate-y-1 hover:shadow-lg"
+    >
+      <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-black text-lg font-bold text-white">
+        {brand.charAt(0)}
+      </div>
+      <p className="text-sm font-semibold">{brand}</p>
+    </Link>
+  ))}
+</div>
+```
+
+## 5. Add hover polish to ProductCard
+
+In `src/components/ProductCard.tsx`, add:
+
+```tsx
+className="group rounded-xl bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+```
+
+Image container:
+
+```tsx
+className="overflow-hidden bg-[#f8f8f8]"
+```
+
+Image:
+
+```tsx
+className="transition-transform duration-500 group-hover:scale-105"
+```
+
+Add to Bag button should fade/slide in on hover if not already:
+
+```tsx
+className="translate-y-2 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100"
+```
+
+## 6. Add Beauty Quiz CTA section
+
+Add near lower homepage, before Newsletter:
+
+```tsx
+<section className="bg-black px-6 py-16 text-center text-white">
+  <p className="mb-3 text-xs font-bold uppercase tracking-[0.3em] text-[#d4af37]">
+    Beauty Quiz
+  </p>
+  <h2 className="mb-4 text-4xl font-serif">
+    Find Your Perfect Routine
+  </h2>
+  <p className="mx-auto mb-8 max-w-2xl text-white/70">
+    Answer a few quick questions and discover products matched to your skin, tone and beauty goals.
+  </p>
+  <Link
+    href="/shade-matching"
+    className="inline-flex rounded-full bg-white px-8 py-4 text-sm font-bold uppercase tracking-wide text-black transition hover:bg-[#d4af37]"
+  >
+    Start Quiz
+  </Link>
+</section>
+```
+
+## 7. Add social icons to footer
+
+In `src/components/Footer.tsx`, add social links:
+
+* Instagram
+* TikTok
+* Facebook
+* Pinterest
+* YouTube
+
+Use text labels if icons are not available.
+
+Example:
+
+```tsx
+<div className="mt-6 flex gap-4">
+  {["Instagram", "TikTok", "Facebook", "Pinterest", "YouTube"].map((social) => (
+    <a
+      key={social}
+      href="#"
+      className="text-sm text-gray-500 transition hover:text-black"
+    >
+      {social}
+    </a>
+  ))}
+</div>
+```
+
+## 8. Final verification
+
+Run:
+
+```bash
+npm run check
+```
+
+Verify:
+
+* Best Sellers and Makeup Collection are not identical.
+* Fragrance section appears.
+* Body Care section appears.
+* Featured Brands look like cards, not plain alphabet list.
+* Product cards have hover lift/shadow/image zoom.
+* Beauty Quiz CTA appears.
+* Footer social links appear.
+* TypeScript has 0 errors.
