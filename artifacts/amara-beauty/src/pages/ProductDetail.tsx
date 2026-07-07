@@ -7,6 +7,7 @@ import { Heart, Star, ChevronDown, ChevronUp, RotateCcw, ZoomIn, X, ChevronLeft,
 import ProductCard from "../components/ProductCard";
 import { useToast } from "@/hooks/use-toast";
 import { useTrackAndGetRecentlyViewed } from "../hooks/useRecentlyViewed";
+import { useLanguage } from "../contexts/LanguageContext";
 
 type Tab = "description" | "howToUse" | "ingredients" | "benefits" | "fragrance" | "shipping" | "reviews";
 
@@ -65,6 +66,7 @@ const PDP_REVIEW_TEXTS: Record<string, string[]> = {
 
 export default function ProductDetail() {
   const { id } = useParams();
+  const { t } = useLanguage();
   const product = products.find((p) => p.id === id);
   const { addToCart } = useCart();
   const { toggleWishlist, isInWishlist } = useWishlist();
@@ -224,13 +226,13 @@ export default function ProductDetail() {
   const hasFragranceData = !!(product.topNotes || product.heartNotes || product.baseNotes);
 
   const tabs: { key: Tab; label: string; content?: string; listContent?: string[] }[] = [
-    { key: "description", label: "Details",       content: product.description },
-    { key: "howToUse",    label: "How to Use",    content: product.howToUse },
-    ...(hasFragranceData ? [{ key: "fragrance" as Tab, label: "Fragrance Notes" }] : []),
-    { key: "ingredients", label: "Ingredients",   content: product.ingredients },
-    { key: "benefits",    label: "Benefits",      listContent: product.benefits },
-    { key: "shipping",    label: "Shipping",      content: product.shippingInfo },
-    { key: "reviews",     label: `Reviews (${product.reviews})` },
+    { key: "description", label: t("details"),       content: product.description },
+    { key: "howToUse",    label: t("howToUse"),      content: product.howToUse },
+    ...(hasFragranceData ? [{ key: "fragrance" as Tab, label: t("fragranceNotes") }] : []),
+    { key: "ingredients", label: t("ingredients"),   content: product.ingredients },
+    { key: "benefits",    label: t("benefits"),      listContent: product.benefits },
+    { key: "shipping",    label: t("shipping"),      content: product.shippingInfo },
+    { key: "reviews",     label: `${t("reviews")} (${product.reviews})` },
   ];
 
   // Escape key closes zoom
@@ -702,20 +704,20 @@ export default function ProductDetail() {
                 onMouseEnter={(e) => { (e.currentTarget as HTMLButtonElement).style.background = "#333"; }}
                 onMouseLeave={(e) => { (e.currentTarget as HTMLButtonElement).style.background = "#1a1a1a"; }}
               >
-                Add to Basket
+                {t("addToBasket")}
               </button>
             </div>
 
             {/* Online only + Free returns */}
             <div style={{ display: "flex", flexDirection: "column", gap: "8px", marginTop: "2px" }}>
               <p style={{ fontSize: "12px", color: "#1a1a1a", margin: 0, fontWeight: 500 }}>
-                Online only
+                {t("onlineOnly")}
               </p>
               <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
                 <RotateCcw style={{ width: "13px", height: "13px", color: "#555" }} />
                 <p style={{ fontSize: "12px", color: "#555", margin: 0 }}>
-                  Free returns on all orders.{" "}
-                  <span style={{ textDecoration: "underline", cursor: "pointer" }}>See details</span>
+                  {t("freeReturns")}{" "}
+                  <span style={{ textDecoration: "underline", cursor: "pointer" }}>{t("seeDetails")}</span>
                 </p>
               </div>
             </div>

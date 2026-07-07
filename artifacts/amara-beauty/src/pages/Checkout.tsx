@@ -4,6 +4,7 @@ import { useCart } from "../contexts/CartContext";
 import { Upload, CheckCircle, Smartphone, Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { motion, AnimatePresence } from "framer-motion";
+import { useLanguage } from "../contexts/LanguageContext";
 
 const PAYMENT_METHODS = [
   { id: "zaad", name: "ZAAD" },
@@ -17,6 +18,7 @@ export default function Checkout() {
   const { items, totalPrice, clearCart } = useCart();
   const [, setLocation] = useLocation();
   const { toast } = useToast();
+  const { t } = useLanguage();
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
@@ -59,7 +61,6 @@ export default function Checkout() {
   }, [stkState, stkCountdown]);
 
   useEffect(() => {
-    // Reset STK state when payment method changes
     setStkState("idle");
     setStkCountdown(30);
   }, [paymentMethod]);
@@ -93,15 +94,14 @@ export default function Checkout() {
     e.preventDefault();
     if (paymentMethod !== "cod" && paymentMethod !== "zaad" && paymentMethod !== "edahab" && !receiptImage) {
       toast({
-        title: "Receipt Required",
-        description: "Please upload your payment receipt to complete the order.",
+        title: t("receiptRequired"),
+        description: t("receiptRequiredDesc"),
         variant: "destructive",
       });
       return;
     }
 
     setIsSubmitting(true);
-    // Simulate API call
     setTimeout(() => {
       setIsSubmitting(false);
       setIsSuccess(true);
@@ -113,15 +113,15 @@ export default function Checkout() {
     return (
       <div className="container mx-auto px-4 py-40 text-center flex flex-col items-center">
         <CheckCircle className="w-20 h-20 text-primary mb-6" />
-        <h1 className="text-4xl font-serif text-foreground mb-4">Order Confirmed</h1>
+        <h1 className="text-4xl font-serif text-foreground mb-4">{t("orderConfirmed")}</h1>
         <p className="text-muted-foreground mb-8 max-w-lg">
-          Thank you for shopping with Amara Beauty, Queen. Your order has been received and is being processed. We will contact you shortly.
+          {t("thankYouForShopping")}
         </p>
-        <button 
+        <button
           onClick={() => setLocation("/")}
           className="bg-primary text-primary-foreground px-8 py-4 uppercase tracking-widest font-semibold text-sm hover:bg-primary/90 transition-colors"
         >
-          Return to Home
+          {t("returnToHome")}
         </button>
       </div>
     );
@@ -129,35 +129,35 @@ export default function Checkout() {
 
   return (
     <div className="container mx-auto px-4 py-32">
-      <h1 className="text-4xl font-serif text-foreground mb-12">Checkout</h1>
+      <h1 className="text-4xl font-serif text-foreground mb-12">{t("checkout")}</h1>
 
       <form onSubmit={handleSubmit} className="flex flex-col lg:flex-row gap-12">
         <div className="flex-1 flex flex-col gap-10">
           {/* Shipping Info */}
           <section>
-            <h2 className="text-2xl font-serif text-foreground mb-6 pb-2 border-b border-border">Shipping Information</h2>
+            <h2 className="text-2xl font-serif text-foreground mb-6 pb-2 border-b border-border">{t("shippingInfo")}</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="flex flex-col gap-2">
-                <label className="text-sm font-semibold uppercase tracking-widest text-muted-foreground">Full Name</label>
+                <label className="text-sm font-semibold uppercase tracking-widest text-muted-foreground">{t("fullName")}</label>
                 <input required type="text" className="bg-background border border-border p-3 text-foreground focus:outline-none focus:border-primary" value={formData.fullName} onChange={e => setFormData({...formData, fullName: e.target.value})} />
               </div>
               <div className="flex flex-col gap-2">
-                <label className="text-sm font-semibold uppercase tracking-widest text-muted-foreground">Phone Number</label>
+                <label className="text-sm font-semibold uppercase tracking-widest text-muted-foreground">{t("phoneNumber")}</label>
                 <input required type="tel" className="bg-background border border-border p-3 text-foreground focus:outline-none focus:border-primary" value={formData.phone} onChange={e => setFormData({...formData, phone: e.target.value})} />
               </div>
               <div className="flex flex-col gap-2 md:col-span-2">
-                <label className="text-sm font-semibold uppercase tracking-widest text-muted-foreground">Email</label>
+                <label className="text-sm font-semibold uppercase tracking-widest text-muted-foreground">{t("email")}</label>
                 <input required type="email" className="bg-background border border-border p-3 text-foreground focus:outline-none focus:border-primary" value={formData.email} onChange={e => setFormData({...formData, email: e.target.value})} />
               </div>
               <div className="flex flex-col gap-2">
-                <label className="text-sm font-semibold uppercase tracking-widest text-muted-foreground">City</label>
+                <label className="text-sm font-semibold uppercase tracking-widest text-muted-foreground">{t("city")}</label>
                 <select className="bg-background border border-border p-3 text-foreground focus:outline-none focus:border-primary" value={formData.city} onChange={e => setFormData({...formData, city: e.target.value})}>
                   <option value="Hargeisa">Hargeisa</option>
                   <option value="Mogadishu">Mogadishu</option>
                 </select>
               </div>
               <div className="flex flex-col gap-2 md:col-span-2">
-                <label className="text-sm font-semibold uppercase tracking-widest text-muted-foreground">Address Details</label>
+                <label className="text-sm font-semibold uppercase tracking-widest text-muted-foreground">{t("addressDetails")}</label>
                 <textarea required rows={3} className="bg-background border border-border p-3 text-foreground focus:outline-none focus:border-primary" value={formData.address} onChange={e => setFormData({...formData, address: e.target.value})} />
               </div>
             </div>
@@ -165,10 +165,10 @@ export default function Checkout() {
 
           {/* Payment Method */}
           <section>
-            <h2 className="text-2xl font-serif text-foreground mb-6 pb-2 border-b border-border">Payment Method</h2>
+            <h2 className="text-2xl font-serif text-foreground mb-6 pb-2 border-b border-border">{t("paymentMethod")}</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
               {PAYMENT_METHODS.map(method => (
-                <div 
+                <div
                   key={method.id}
                   onClick={() => setPaymentMethod(method.id)}
                   className={`border p-4 cursor-pointer transition-all ${paymentMethod === method.id ? 'border-primary bg-primary/5' : 'border-border bg-card hover:border-primary/50'}`}
@@ -191,18 +191,18 @@ export default function Checkout() {
                       <span className={`px-3 py-1 text-xs font-bold uppercase tracking-widest text-white ${paymentMethod === "zaad" ? "bg-[#22c55e]" : "bg-[#f97316]"}`}>
                         {paymentMethod === "zaad" ? "ZAAD" : "eDahab"}
                       </span>
-                      <span className="text-sm font-semibold uppercase tracking-widest text-muted-foreground">Mobile Money</span>
+                      <span className="text-sm font-semibold uppercase tracking-widest text-muted-foreground">{t("mobileMoney")}</span>
                     </div>
 
                     {stkState === "idle" && (
                       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex flex-col gap-4">
                         <div className="flex flex-col gap-2">
-                          <label className="text-[10px] font-semibold uppercase tracking-widest text-primary">Mobile Number</label>
-                          <input 
-                            type="text" 
-                            className="bg-[#111] border border-border focus:border-primary focus:outline-none px-4 py-3 text-foreground w-full transition-colors" 
-                            value={stkPhone} 
-                            onChange={e => setStkPhone(e.target.value)} 
+                          <label className="text-[10px] font-semibold uppercase tracking-widest text-primary">{t("mobileNumber")}</label>
+                          <input
+                            type="text"
+                            className="bg-[#111] border border-border focus:border-primary focus:outline-none px-4 py-3 text-foreground w-full transition-colors"
+                            value={stkPhone}
+                            onChange={e => setStkPhone(e.target.value)}
                             data-testid="input-stk-phone"
                           />
                         </div>
@@ -212,13 +212,13 @@ export default function Checkout() {
                         <p className="text-sm text-center text-muted-foreground mb-2 italic">
                           Riix badhanka si aad u ogaato codsiga lacag bixinta
                         </p>
-                        <button 
-                          type="button" 
+                        <button
+                          type="button"
                           onClick={handleSendPush}
                           className="w-full bg-primary text-primary-foreground h-12 flex items-center justify-center uppercase tracking-widest text-sm font-semibold hover:bg-primary/90 transition-colors"
                           data-testid="button-send-push"
                         >
-                          Send Payment Request →
+                          {t("sendPaymentRequest")}
                         </button>
                       </motion.div>
                     )}
@@ -226,7 +226,7 @@ export default function Checkout() {
                     {stkState === "sending" && (
                       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex flex-col items-center justify-center py-8 gap-4">
                         <Loader2 className="w-10 h-10 text-primary animate-spin" />
-                        <p className="text-sm font-medium uppercase tracking-widest text-primary animate-pulse">Sending request to your phone...</p>
+                        <p className="text-sm font-medium uppercase tracking-widest text-primary animate-pulse">{t("sendingRequest")}</p>
                       </motion.div>
                     )}
 
@@ -239,34 +239,34 @@ export default function Checkout() {
                           </div>
                         </div>
                         <div>
-                          <h3 className="text-xl font-serif text-foreground mb-2">Check Your Phone</h3>
+                          <h3 className="text-xl font-serif text-foreground mb-2">{t("checkYourPhone")}</h3>
                           <p className="text-sm text-muted-foreground mb-4 max-w-xs">
-                            A payment request of ${totalPrice.toFixed(2)} has been sent to {stkPhone}. Enter your PIN on your phone to confirm.
+                            {t("paymentSentDesc")}
                           </p>
                         </div>
                         <div className="w-full max-w-xs flex flex-col gap-2">
                           <div className="flex justify-between text-xs font-medium uppercase tracking-widest text-primary mb-1">
-                            <span>Time remaining</span>
+                            <span>{t("timeRemaining")}</span>
                             <span>0:{stkCountdown.toString().padStart(2, '0')}</span>
                           </div>
                           <div className="w-full h-1 bg-[#111] mb-4">
                             <div className="h-full bg-primary transition-all duration-1000 ease-linear" style={{ width: `${(stkCountdown / 30) * 100}%` }} />
                           </div>
-                          <button 
-                            type="button" 
+                          <button
+                            type="button"
                             onClick={handleConfirmPush}
                             className="w-full bg-primary text-primary-foreground h-12 flex items-center justify-center uppercase tracking-widest text-sm font-semibold hover:bg-primary/90 transition-colors"
                             data-testid="button-confirm-push"
                           >
-                            I've Confirmed Payment ✓
+                            {t("iConfirmedPayment")}
                           </button>
-                          <button 
-                            type="button" 
+                          <button
+                            type="button"
                             onClick={handleSendPush}
                             className="w-full bg-transparent text-foreground border border-border h-12 flex items-center justify-center uppercase tracking-widest text-sm font-semibold hover:border-primary transition-colors mt-2"
                             data-testid="button-resend-push"
                           >
-                            Resend Request
+                            {t("resendRequest")}
                           </button>
                         </div>
                       </motion.div>
@@ -277,7 +277,7 @@ export default function Checkout() {
                         <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 200, damping: 20 }}>
                           <CheckCircle className="w-16 h-16 text-primary" />
                         </motion.div>
-                        <h3 className="text-2xl font-serif text-foreground">Payment Confirmed!</h3>
+                        <h3 className="text-2xl font-serif text-foreground">{t("paymentConfirmedTitle")}</h3>
                         <p className="text-sm text-muted-foreground">
                           Your {paymentMethod === "zaad" ? "ZAAD" : "eDahab"} payment of ${totalPrice.toFixed(2)} has been verified.
                         </p>
@@ -296,7 +296,9 @@ export default function Checkout() {
                         ) : (
                           <div className="flex flex-col items-center justify-center pt-5 pb-6">
                             <Upload className="w-8 h-8 text-muted-foreground mb-3" />
-                            <p className="mb-2 text-sm text-muted-foreground"><span className="font-semibold text-primary">Click to upload</span> or drag and drop</p>
+                            <p className="mb-2 text-sm text-muted-foreground">
+                              <span className="font-semibold text-primary">{t("clickToUpload")}</span> {t("orDragAndDrop")}
+                            </p>
                             <p className="text-xs text-muted-foreground">PNG, JPG or PDF</p>
                           </div>
                         )}
@@ -313,15 +315,15 @@ export default function Checkout() {
         {/* Order Summary */}
         <div className="lg:w-96 flex-shrink-0">
           <div className="bg-card border border-border p-6 sticky top-24">
-            <h2 className="text-xl font-serif text-foreground mb-6 pb-4 border-b border-border">Order Summary</h2>
-            
+            <h2 className="text-xl font-serif text-foreground mb-6 pb-4 border-b border-border">{t("orderSummary")}</h2>
+
             <div className="flex flex-col gap-4 mb-6 max-h-60 overflow-y-auto pr-2">
               {items.map(item => (
                 <div key={item.product.id} className="flex gap-4">
                   <img src={item.product.image} className="w-16 h-20 object-cover bg-muted" onError={(e) => { (e.target as HTMLImageElement).src = "/images/product-1.png"; }} />
                   <div className="flex flex-col justify-center">
                     <span className="text-sm font-serif text-foreground line-clamp-2">{item.product.name}</span>
-                    <span className="text-xs text-muted-foreground">Qty: {item.quantity}</span>
+                    <span className="text-xs text-muted-foreground">{t("qty")}: {item.quantity}</span>
                     <span className="text-sm font-medium text-foreground mt-1">${(item.product.price * item.quantity).toFixed(2)}</span>
                   </div>
                 </div>
@@ -330,25 +332,29 @@ export default function Checkout() {
 
             <div className="border-t border-border pt-4 mb-8">
               <div className="flex justify-between items-center mb-2 text-muted-foreground text-sm">
-                <span>Subtotal</span>
+                <span>{t("subtotal")}</span>
                 <span>${totalPrice.toFixed(2)}</span>
               </div>
               <div className="flex justify-between items-center mb-4 text-muted-foreground text-sm">
-                <span>Shipping</span>
+                <span>{t("shipping")}</span>
                 <span>$0.00</span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-lg text-foreground font-medium">Total</span>
+                <span className="text-lg text-foreground font-medium">{t("total")}</span>
                 <span className="text-2xl text-foreground font-serif">${totalPrice.toFixed(2)}</span>
               </div>
             </div>
 
-            <button 
+            <button
               type="submit"
               disabled={isSubmitting || ((paymentMethod === "zaad" || paymentMethod === "edahab") && stkState !== "confirmed")}
               className="w-full bg-primary text-primary-foreground h-14 flex items-center justify-center uppercase tracking-widest font-semibold hover:bg-primary/90 transition-colors disabled:opacity-50"
             >
-              {isSubmitting ? "Processing..." : ((paymentMethod === "zaad" || paymentMethod === "edahab") && stkState === "confirmed" ? "Complete Order" : "Place Order")}
+              {isSubmitting
+                ? t("processing")
+                : ((paymentMethod === "zaad" || paymentMethod === "edahab") && stkState === "confirmed"
+                  ? t("completeOrder")
+                  : t("placeOrder"))}
             </button>
           </div>
         </div>

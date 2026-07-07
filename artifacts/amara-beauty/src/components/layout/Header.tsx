@@ -9,6 +9,8 @@ import { useWishlist } from "@/contexts/WishlistContext";
 import { useAuth } from "@/contexts/AuthContext";
 import { products } from "@/data/products";
 import { AnimatePresence, motion } from "framer-motion";
+import { useLanguage } from "@/contexts/LanguageContext";
+import type { TranslationKey } from "@/locales/en";
 
 // ── Mega menu data ──────────────────────────────────────────────────────────
 
@@ -193,8 +195,8 @@ const MEGA: Record<string, {
       {
         heading: "Featured Brands",
         links: [
-          { label: "Olaplex",      href: "/shop?brand=Olaplex" },
-          { label: "K18",          href: "/shop?brand=K18" },
+          { label: "Olaplex",       href: "/shop?brand=Olaplex" },
+          { label: "K18",           href: "/shop?brand=K18" },
           { label: "Shea Moisture", href: "/shop?brand=Shea+Moisture" },
         ],
       },
@@ -204,14 +206,14 @@ const MEGA: Record<string, {
 };
 
 const NAV_ITEMS = [
-  { label: "Makeup",       href: "/shop?category=Makeup",    hasMenu: true  },
-  { label: "Skincare",     href: "/shop?category=Skincare",  hasMenu: true  },
-  { label: "Fragrance",    href: "/shop?category=Perfume",   hasMenu: true  },
-  { label: "Body Care",    href: "/shop?category=Body+Care", hasMenu: true  },
-  { label: "Hair Care",    href: "/shop?category=Hair+Care", hasMenu: true  },
-  { label: "Brands",       href: "/brands",                  hasMenu: false },
-  { label: "New Arrivals", href: "/new-arrivals",            hasMenu: false, accent: true },
-  { label: "Best Sellers", href: "/best-sellers",            hasMenu: false },
+  { label: "Makeup",       tKey: "makeup" as TranslationKey,      href: "/shop?category=Makeup",    hasMenu: true  },
+  { label: "Skincare",     tKey: "skincare" as TranslationKey,    href: "/shop?category=Skincare",  hasMenu: true  },
+  { label: "Fragrance",    tKey: "fragrance" as TranslationKey,   href: "/shop?category=Perfume",   hasMenu: true  },
+  { label: "Body Care",    tKey: "bodyCare" as TranslationKey,    href: "/shop?category=Body+Care", hasMenu: true  },
+  { label: "Hair Care",    tKey: "hairCare" as TranslationKey,    href: "/shop?category=Hair+Care", hasMenu: true  },
+  { label: "Brands",       tKey: "brands" as TranslationKey,      href: "/brands",                  hasMenu: false },
+  { label: "New Arrivals", tKey: "newArrivals" as TranslationKey, href: "/new-arrivals",            hasMenu: false, accent: true },
+  { label: "Best Sellers", tKey: "bestSellers" as TranslationKey, href: "/best-sellers",            hasMenu: false },
 ];
 
 const TRENDING = ["Fenty Beauty Foundation", "COSRX Snail Cream", "Glass skin routine", "Huda Beauty Palette", "Charlotte Tilbury"];
@@ -233,6 +235,7 @@ export default function Header() {
   const { totalItems, openCart }    = useCart();
   const { items: wishlistItems }    = useWishlist();
   const { user, openAuthModal, logout } = useAuth();
+  const { t, language, setLanguage } = useLanguage();
 
   useEffect(() => {
     const onScroll = () => {
@@ -289,7 +292,7 @@ export default function Header() {
         display: "flex", alignItems: "center", justifyContent: "center",
       }}>
         <p style={{ fontSize: "11px", color: "rgba(255,255,255,0.75)", letterSpacing: "0.12em", textTransform: "uppercase", margin: 0, whiteSpace: "nowrap" }}>
-          Free shipping on orders over $75 &nbsp;·&nbsp; Authentic originals delivered across East Africa
+          {t("promoBar")}
         </p>
       </div>
 
@@ -355,13 +358,13 @@ export default function Header() {
                     padding: "0 13px", height: "60px",
                     fontSize: "12px", fontWeight: 600,
                     letterSpacing: "0.06em", textTransform: "uppercase",
-                    color: (item as { accent?: boolean }).accent ? "#b8860b" : (activeMenu === item.label ? "#1a1a1a" : "#555"),
+                    color: item.accent ? "#b8860b" : (activeMenu === item.label ? "#1a1a1a" : "#555"),
                     textDecoration: "none", whiteSpace: "nowrap",
                     borderBottom: activeMenu === item.label ? "2px solid #1a1a1a" : "2px solid transparent",
                     transition: "color 0.15s, border-color 0.15s",
                   }}
                 >
-                  {item.label}
+                  {t(item.tKey)}
                   {item.hasMenu && (
                     <ChevronDown style={{
                       width: "11px", height: "11px", opacity: 0.45,
@@ -381,6 +384,35 @@ export default function Header() {
               <Search style={{ width: "19px", height: "19px" }} />
             </button>
 
+            {/* Language Switcher */}
+            <div className="hidden md:flex" style={{ display: "flex", alignItems: "center", gap: "2px", fontSize: "11px", fontWeight: 700, letterSpacing: "0.06em" }}>
+              <button
+                onClick={() => setLanguage("en")}
+                style={{
+                  background: "none", border: "none", cursor: "pointer", padding: "2px 4px",
+                  color: language === "en" ? "#1a1a1a" : "#aaa",
+                  fontWeight: 700, fontSize: "11px", letterSpacing: "0.06em",
+                  borderBottom: language === "en" ? "1px solid #1a1a1a" : "1px solid transparent",
+                  transition: "color 0.15s",
+                }}
+              >
+                EN
+              </button>
+              <span style={{ color: "#ccc", fontSize: "11px" }}>|</span>
+              <button
+                onClick={() => setLanguage("so")}
+                style={{
+                  background: "none", border: "none", cursor: "pointer", padding: "2px 4px",
+                  color: language === "so" ? "#1a1a1a" : "#aaa",
+                  fontWeight: 700, fontSize: "11px", letterSpacing: "0.06em",
+                  borderBottom: language === "so" ? "1px solid #1a1a1a" : "1px solid transparent",
+                  transition: "color 0.15s",
+                }}
+              >
+                SO
+              </button>
+            </div>
+
             {user ? (
               <div style={{ display: "flex", alignItems: "center", gap: "8px" }} className="hidden md:flex">
                 <div style={{ width: "26px", height: "26px", borderRadius: "50%", background: "#1a1a1a", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "11px", fontWeight: 700, flexShrink: 0 }}>
@@ -389,7 +421,7 @@ export default function Header() {
                 <button onClick={logout}
                   style={{ fontSize: "11px", color: "#777", background: "none", border: "none", cursor: "pointer", letterSpacing: "0.05em", textTransform: "uppercase", whiteSpace: "nowrap" }}
                   data-testid="button-signout">
-                  Sign Out
+                  {t("signOut")}
                 </button>
               </div>
             ) : (
@@ -398,7 +430,7 @@ export default function Header() {
                 className="hidden md:flex"
                 data-testid="button-signin-nav">
                 <UserIcon style={{ width: "19px", height: "19px" }} />
-                <span style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.05em", textTransform: "uppercase" }}>Sign In</span>
+                <span style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.05em", textTransform: "uppercase" }}>{t("signIn")}</span>
               </button>
             )}
 
@@ -448,7 +480,7 @@ export default function Header() {
                 {currentMenu.quickLinks && (
                   <div style={{ minWidth: "148px", paddingRight: "28px", borderRight: "1px solid #ebebeb", marginRight: "16px", flexShrink: 0 }}>
                     <p style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.16em", textTransform: "uppercase", color: "#bbb", margin: "0 0 16px" }}>
-                      Snabblänkar
+                      {t("quickLinks")}
                     </p>
                     <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "11px" }}>
                       {currentMenu.quickLinks.map((link) => (
@@ -516,7 +548,7 @@ export default function Header() {
                       width: "fit-content",
                     }}
                   >
-                    Shop Now <ArrowRight style={{ width: "10px", height: "10px" }} />
+                    {t("shopNow")} <ArrowRight style={{ width: "10px", height: "10px" }} />
                   </Link>
                 </div>
               </div>
@@ -551,7 +583,7 @@ export default function Header() {
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search products, brands..."
+                  placeholder={t("searchPlaceholder")}
                   style={{ flex: 1, border: "none", outline: "none", fontSize: "18px", color: "#1a1a1a", background: "transparent" }}
                 />
                 <button onClick={() => { setSearchOpen(false); setSearchQuery(""); }}
@@ -565,7 +597,7 @@ export default function Header() {
                 {searchQuery.length < 2 ? (
                   <div>
                     <p style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.15em", textTransform: "uppercase", color: "#bbb", margin: "0 0 12px" }}>
-                      Trending Searches
+                      {t("trendingSearches")}
                     </p>
                     <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
                       {TRENDING.map((s) => (
@@ -580,7 +612,7 @@ export default function Header() {
                   <div style={{ display: "flex", gap: "40px", flexWrap: "wrap" }}>
                     {searchResults.prods.length > 0 && (
                       <div style={{ flex: "2 1 320px" }}>
-                        <p style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.15em", textTransform: "uppercase", color: "#bbb", margin: "0 0 12px" }}>Products</p>
+                        <p style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.15em", textTransform: "uppercase", color: "#bbb", margin: "0 0 12px" }}>{t("searchProducts")}</p>
                         {searchResults.prods.map((p) => (
                           <Link key={p.id} href={`/product/${p.id}`}
                             onClick={() => { setSearchOpen(false); setSearchQuery(""); }}
@@ -596,7 +628,7 @@ export default function Header() {
                     )}
                     {searchResults.brands.length > 0 && (
                       <div style={{ flex: "1 1 180px" }}>
-                        <p style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.15em", textTransform: "uppercase", color: "#bbb", margin: "0 0 12px" }}>Brands</p>
+                        <p style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.15em", textTransform: "uppercase", color: "#bbb", margin: "0 0 12px" }}>{t("searchBrands")}</p>
                         {searchResults.brands.map((b) => (
                           <Link key={b} href={`/brand/${b.toLowerCase().replace(/\s+/g, "-")}`}
                             onClick={() => { setSearchOpen(false); setSearchQuery(""); }}
@@ -606,14 +638,14 @@ export default function Header() {
                             </div>
                             <div>
                               <p style={{ fontSize: "14px", color: "#1a1a1a", margin: "0 0 1px", fontWeight: 500 }}>{b}</p>
-                              <p style={{ fontSize: "11px", color: "#aaa", margin: 0 }}>View all products →</p>
+                              <p style={{ fontSize: "11px", color: "#aaa", margin: 0 }}>{t("viewAllProducts")}</p>
                             </div>
                           </Link>
                         ))}
                       </div>
                     )}
                     {searchResults.prods.length === 0 && searchResults.brands.length === 0 && (
-                      <p style={{ fontSize: "14px", color: "#888" }}>No results found for "{searchQuery}"</p>
+                      <p style={{ fontSize: "14px", color: "#888" }}>{t("noResultsFor")} "{searchQuery}"</p>
                     )}
                   </div>
                 )}
@@ -657,7 +689,7 @@ export default function Header() {
                           padding: "16px 20px", background: "none", border: "none", cursor: "pointer",
                           fontSize: "13px", fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase", color: "#1a1a1a",
                         }}>
-                        {item.label}
+                        {t(item.tKey)}
                         <ChevronDown style={{
                           width: "15px", height: "15px", color: "#999",
                           transform: expandedMobile === item.label ? "rotate(180deg)" : "none",
@@ -699,9 +731,9 @@ export default function Header() {
                         display: "block", padding: "16px 20px",
                         fontSize: "13px", fontWeight: 700, letterSpacing: "0.06em",
                         textTransform: "uppercase", textDecoration: "none",
-                        color: (item as { accent?: boolean }).accent ? "#b8860b" : "#1a1a1a",
+                        color: item.accent ? "#b8860b" : "#1a1a1a",
                       }}>
-                      {item.label}
+                      {t(item.tKey)}
                     </Link>
                   )}
                 </div>
@@ -710,22 +742,45 @@ export default function Header() {
 
             {/* Mobile bottom actions */}
             <div style={{ padding: "20px", borderTop: "1px solid #f0f0f0", display: "flex", flexDirection: "column", gap: "10px" }}>
+              {/* Language switcher — mobile */}
+              <div style={{ display: "flex", gap: "0", border: "1px solid #e5e5e5" }}>
+                <button
+                  onClick={() => setLanguage("en")}
+                  style={{
+                    flex: 1, padding: "10px", background: language === "en" ? "#1a1a1a" : "#fff",
+                    color: language === "en" ? "#fff" : "#888",
+                    border: "none", cursor: "pointer", fontSize: "12px", fontWeight: 700, letterSpacing: "0.08em",
+                  }}
+                >
+                  English
+                </button>
+                <button
+                  onClick={() => setLanguage("so")}
+                  style={{
+                    flex: 1, padding: "10px", background: language === "so" ? "#1a1a1a" : "#fff",
+                    color: language === "so" ? "#fff" : "#888",
+                    border: "none", borderLeft: "1px solid #e5e5e5", cursor: "pointer", fontSize: "12px", fontWeight: 700, letterSpacing: "0.08em",
+                  }}
+                >
+                  Soomaali
+                </button>
+              </div>
               {!user ? (
                 <button onClick={() => { setMobileOpen(false); openAuthModal("login"); }}
                   style={{ padding: "13px", background: "#1a1a1a", color: "#fff", border: "none", cursor: "pointer", fontSize: "12px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase" }}
                   data-testid="button-mobile-signin">
-                  Sign In
+                  {t("signIn")}
                 </button>
               ) : (
                 <button onClick={() => { setMobileOpen(false); logout(); }}
                   style={{ padding: "13px", background: "#f5f5f5", color: "#1a1a1a", border: "1px solid #e5e5e5", cursor: "pointer", fontSize: "12px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase" }}
                   data-testid="button-mobile-signout">
-                  Sign Out ({user.name})
+                  {t("signOut")} ({user.name})
                 </button>
               )}
               <a href="https://wa.me/252659994735" target="_blank" rel="noopener noreferrer"
                 style={{ padding: "13px", background: "#25D366", color: "#fff", textDecoration: "none", textAlign: "center", fontSize: "12px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase" }}>
-                WhatsApp Us
+                {t("whatsappUs")}
               </a>
             </div>
           </motion.div>

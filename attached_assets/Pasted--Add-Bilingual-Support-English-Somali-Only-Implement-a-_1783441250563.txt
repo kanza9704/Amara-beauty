@@ -1,0 +1,236 @@
+# Add Bilingual Support (English + Somali Only)
+
+Implement a complete bilingual system for the Amara Beauty website.
+
+## Languages
+
+* 🇬🇧 English (default)
+* 🇸🇴 Somali
+
+Do NOT add Swedish or any other language.
+
+---
+
+## 1. Create Language Context
+
+Create:
+
+```
+src/context/LanguageContext.tsx
+```
+
+Store:
+
+```ts
+type Language = "en" | "so";
+```
+
+Expose:
+
+* language
+* setLanguage()
+* t(key)
+
+Persist selected language in:
+
+```
+localStorage
+```
+
+Default:
+
+```
+English
+```
+
+---
+
+## 2. Translation Files
+
+Create:
+
+```
+src/locales/en.ts
+src/locales/so.ts
+```
+
+Example:
+
+```ts
+export default {
+  home: "Home",
+  shop: "Shop",
+  makeup: "Makeup",
+  skincare: "Skincare",
+  fragrance: "Fragrance",
+  bodyCare: "Body Care",
+  hairCare: "Hair Care",
+  brands: "Brands",
+  bestSellers: "Best Sellers",
+  newArrivals: "New Arrivals",
+  addToBag: "Add to Bag",
+  quickView: "Quick View",
+  wishlist: "Wishlist",
+  reviews: "Reviews",
+  ingredients: "Ingredients",
+  benefits: "Benefits",
+  shipping: "Shipping",
+  checkout: "Checkout",
+  signIn: "Sign In",
+  search: "Search",
+  filters: "Filters",
+  sortBy: "Sort by",
+  clearAll: "Clear All",
+  viewAll: "View All",
+  onlyLeft: "Only {{count}} left in stock",
+  viewedToday: "{{count}} people viewed this today"
+}
+```
+
+Somali:
+
+```ts
+export default {
+  home: "Bogga Hore",
+  shop: "Dukaan",
+  makeup: "Qurxinta",
+  skincare: "Daryeelka Maqaarka",
+  fragrance: "Cadar",
+  bodyCare: "Daryeelka Jirka",
+  hairCare: "Daryeelka Timaha",
+  brands: "Noocyada",
+  bestSellers: "Kuwa Ugu Iibka Badan",
+  newArrivals: "Alaab Cusub",
+  addToBag: "Ku Dar Gaariga",
+  quickView: "Daawo Degdeg",
+  wishlist: "Liiska Rabitaanka",
+  reviews: "Faallooyin",
+  ingredients: "Waxyaabaha Ku Jira",
+  benefits: "Faa'iidooyinka",
+  shipping: "Gaarsiin",
+  checkout: "Lacag Bixin",
+  signIn: "Soo Gal",
+  search: "Raadi",
+  filters: "Shaandhooyin",
+  sortBy: "Kala Saar",
+  clearAll: "Nadiifi Dhammaan",
+  viewAll: "Daawo Dhammaan",
+  onlyLeft: "{{count}} oo keliya ayaa haray",
+  viewedToday: "{{count}} qof ayaa maanta arkay"
+}
+```
+
+---
+
+## 3. Language Switcher
+
+Add to Header:
+
+```
+🇬🇧 EN | 🇸🇴 SO
+```
+
+Requirements:
+
+* Toggle instantly.
+* No page reload.
+* Save language to localStorage.
+* Apply site-wide.
+
+---
+
+## 4. Translate Entire UI
+
+Translate all interface text including:
+
+* Header
+* Navigation
+* Homepage
+* Shop page
+* Filters
+* Product Detail Page
+* Cart
+* Wishlist
+* Checkout
+* Footer
+* Buttons
+* Empty states
+* Search
+* Forms
+* 404 page
+
+Do NOT translate:
+
+* Brand names
+* Product names
+* Shade names
+
+Keep official brand/product names exactly as they are.
+
+---
+
+## 5. Product Pages
+
+Translate labels only.
+
+Example:
+
+English
+
+```
+Benefits
+Ingredients
+Shipping
+Reviews
+```
+
+Somali
+
+```
+Faa'iidooyinka
+Waxyaabaha Ku Jira
+Gaarsiin
+Faallooyin
+```
+
+---
+
+## 6. Shop Page
+
+Translate:
+
+* Filters
+* Sort By
+* Search
+* Categories
+* Buttons
+
+Keep product names unchanged.
+
+---
+
+## 7. Footer
+
+Translate:
+
+* Customer Care
+* Contact
+* Shipping Policy
+* Privacy Policy
+* About Us
+
+---
+
+## 8. Final QA
+
+Verify:
+
+* English works.
+* Somali works.
+* Toggle is instant.
+* No page reload.
+* localStorage remembers language.
+* TypeScript = 0 errors.
+* Console = 0 errors.
+
+Do not change layout or design. Only add bilingual support.

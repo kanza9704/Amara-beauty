@@ -5,6 +5,7 @@ import { Product } from "../data/products";
 import { useCart } from "../contexts/CartContext";
 import { useWishlist } from "../contexts/WishlistContext";
 import { useToast } from "@/hooks/use-toast";
+import { useLanguage } from "../contexts/LanguageContext";
 
 interface ProductCardProps {
   product: Product;
@@ -23,6 +24,7 @@ export default function ProductCard({ product, onQuickView }: ProductCardProps) 
   const { addToCart } = useCart();
   const { isInWishlist, toggleWishlist } = useWishlist();
   const { toast } = useToast();
+  const { t } = useLanguage();
 
   const badge = getBadge(product);
   const inWishlist = isInWishlist(product.id);
@@ -34,10 +36,10 @@ export default function ProductCard({ product, onQuickView }: ProductCardProps) 
     e.stopPropagation();
     addToCart(product, 1);
     toast({
-      title: "Added to Bag",
+      title: t("addToBag"),
       description: `${product.name} has been added to your bag.`,
     });
-  }, [addToCart, product, toast]);
+  }, [addToCart, product, toast, t]);
 
   const handleWishlist = useCallback((e: React.MouseEvent) => {
     e.preventDefault();
@@ -174,7 +176,7 @@ export default function ProductCard({ product, onQuickView }: ProductCardProps) 
             }}
           >
             <Eye style={{ width: "11px", height: "11px" }} />
-            Quick View
+            {t("quickView")}
           </button>
         </div>
 
@@ -198,7 +200,7 @@ export default function ProductCard({ product, onQuickView }: ProductCardProps) 
           onMouseLeave={(e) => { (e.currentTarget as HTMLButtonElement).style.background = "#1a1a1a"; }}
         >
           <ShoppingBag style={{ width: "14px", height: "14px" }} />
-          Add to Bag
+          {t("addToBag")}
         </button>
       </Link>
 

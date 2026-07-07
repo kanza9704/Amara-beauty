@@ -4,6 +4,7 @@ import { useCart } from "../contexts/CartContext";
 import { getBestSellers } from "../data/products";
 import { X, Minus, Plus, ShoppingBag, ArrowRight, Tag, Check } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
+import { useLanguage } from "../contexts/LanguageContext";
 
 const FREE_SHIPPING_THRESHOLD = 75;
 const PROMO_CODES: Record<string, number> = {
@@ -14,6 +15,7 @@ const PROMO_CODES: Record<string, number> = {
 
 export default function CartDrawer() {
   const { isCartOpen, closeCart, items, totalPrice, updateQuantity, removeFromCart } = useCart();
+  const { t } = useLanguage();
   const [promoCode, setPromoCode] = useState("");
   const [appliedPromo, setAppliedPromo] = useState<{ code: string; discount: number } | null>(null);
   const [promoError, setPromoError] = useState("");
@@ -36,7 +38,7 @@ export default function CartDrawer() {
       setAppliedPromo({ code: upper, discount: PROMO_CODES[upper] });
       setPromoError("");
     } else {
-      setPromoError("Invalid promo code. Try AMARA10.");
+      setPromoError(t("invalidPromoCode"));
       setAppliedPromo(null);
     }
   };
@@ -94,7 +96,7 @@ export default function CartDrawer() {
                   fontSize: "12px", fontWeight: 700, color: "#1a1a1a",
                   letterSpacing: "0.1em", textTransform: "uppercase",
                 }}>
-                  My Bag
+                  {t("yourBag")}
                 </span>
                 {items.length > 0 && (
                   <span style={{
@@ -134,7 +136,7 @@ export default function CartDrawer() {
                 </div>
                 <div>
                   <p style={{ fontSize: "17px", fontWeight: 400, color: "#1a1a1a", margin: "0 0 8px", fontFamily: "Georgia, serif" }}>
-                    Your bag is empty
+                    {t("yourCartIsEmpty")}
                   </p>
                   <p style={{ fontSize: "13px", color: "#888", margin: 0, lineHeight: 1.5 }}>
                     Add some luxury beauty essentials<br />to get started.
@@ -151,7 +153,7 @@ export default function CartDrawer() {
                     letterSpacing: "0.1em", textTransform: "uppercase",
                   }}
                 >
-                  Start Shopping
+                  {t("startShopping")}
                 </button>
               </div>
             ) : (
@@ -165,11 +167,11 @@ export default function CartDrawer() {
                 }}>
                   {amountToFree <= 0 ? (
                     <p style={{ fontSize: "12px", color: "#1a6b45", fontWeight: 600, margin: "0 0 8px", textAlign: "center" }}>
-                      🎉 You've unlocked free shipping!
+                      {t("freeShippingUnlocked")}
                     </p>
                   ) : (
                     <p style={{ fontSize: "12px", color: "#555", margin: "0 0 8px", textAlign: "center" }}>
-                      <strong style={{ color: "#1a1a1a" }}>${amountToFree.toFixed(2)}</strong> away from free shipping
+                      <strong style={{ color: "#1a1a1a" }}>${amountToFree.toFixed(2)}</strong> {t("awayFromFreeShipping")}
                     </p>
                   )}
                   <div style={{ height: "3px", background: "#e5e5e5", borderRadius: "2px", overflow: "hidden" }}>
@@ -292,7 +294,7 @@ export default function CartDrawer() {
                         letterSpacing: "0.1em", textTransform: "uppercase",
                         margin: "0 0 14px",
                       }}>
-                        You May Also Like
+                        {t("youMayAlsoLike")}
                       </p>
                       <div style={{ display: "flex", gap: "10px" }}>
                         {crossSell.map(p => (
@@ -369,7 +371,7 @@ export default function CartDrawer() {
                           </div>
                           <input
                             type="text"
-                            placeholder="Promo code"
+                            placeholder={t("promoCode")}
                             value={promoCode}
                             onChange={(e) => { setPromoCode(e.target.value); setPromoError(""); }}
                             onKeyDown={(e) => e.key === "Enter" && handleApplyPromo()}
@@ -390,7 +392,7 @@ export default function CartDrawer() {
                               letterSpacing: "0.06em", textTransform: "uppercase",
                             }}
                           >
-                            Apply
+                            {t("apply")}
                           </button>
                         </div>
                         {promoError && (
@@ -403,26 +405,26 @@ export default function CartDrawer() {
                   {/* Totals */}
                   <div style={{ marginBottom: "16px", display: "flex", flexDirection: "column", gap: "8px" }}>
                     <div style={{ display: "flex", justifyContent: "space-between" }}>
-                      <span style={{ fontSize: "13px", color: "#888" }}>Subtotal</span>
+                      <span style={{ fontSize: "13px", color: "#888" }}>{t("subtotal")}</span>
                       <span style={{ fontSize: "13px", color: "#1a1a1a" }}>${totalPrice.toFixed(2)}</span>
                     </div>
                     {appliedPromo && (
                       <div style={{ display: "flex", justifyContent: "space-between" }}>
-                        <span style={{ fontSize: "13px", color: "#16a34a" }}>Discount ({appliedPromo.discount}%)</span>
+                        <span style={{ fontSize: "13px", color: "#16a34a" }}>{t("discount")} ({appliedPromo.discount}%)</span>
                         <span style={{ fontSize: "13px", color: "#16a34a" }}>−${discountAmount.toFixed(2)}</span>
                       </div>
                     )}
                     <div style={{ display: "flex", justifyContent: "space-between" }}>
-                      <span style={{ fontSize: "13px", color: "#888" }}>Shipping</span>
+                      <span style={{ fontSize: "13px", color: "#888" }}>{t("shipping")}</span>
                       <span style={{ fontSize: "13px", color: amountToFree <= 0 ? "#1a6b45" : "#888" }}>
-                        {amountToFree <= 0 ? "Free" : "From $5"}
+                        {amountToFree <= 0 ? t("free") : "From $5"}
                       </span>
                     </div>
                     <div style={{
                       display: "flex", justifyContent: "space-between",
                       paddingTop: "12px", borderTop: "1px solid #e5e5e5",
                     }}>
-                      <span style={{ fontSize: "14px", fontWeight: 600, color: "#1a1a1a" }}>Estimated Total</span>
+                      <span style={{ fontSize: "14px", fontWeight: 600, color: "#1a1a1a" }}>{t("estimatedTotal")}</span>
                       <span style={{ fontSize: "17px", fontWeight: 700, color: "#1a1a1a", fontFamily: "Georgia, serif" }}>
                         ${finalTotal.toFixed(2)}
                       </span>
@@ -441,7 +443,7 @@ export default function CartDrawer() {
                         letterSpacing: "0.1em", textTransform: "uppercase",
                       }}
                     >
-                      Checkout <ArrowRight style={{ width: "14px", height: "14px" }} />
+                      {t("checkout")} <ArrowRight style={{ width: "14px", height: "14px" }} />
                     </Link>
                     <Link
                       href="/cart"
@@ -464,12 +466,12 @@ export default function CartDrawer() {
                         el.style.color = "#555";
                       }}
                     >
-                      View Full Bag
+                      {t("yourBag")}
                     </Link>
                   </div>
 
                   <p style={{ fontSize: "11px", color: "#aaa", margin: "12px 0 0", textAlign: "center" }}>
-                    Secure payments · Free 7-day returns
+                    {t("securePay")}
                   </p>
                 </div>
               </>

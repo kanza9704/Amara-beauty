@@ -4,16 +4,18 @@ import { useCart } from "../contexts/CartContext";
 import ProductCard from "../components/ProductCard";
 import { Heart, ShoppingBag, ArrowRight } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { useLanguage } from "../contexts/LanguageContext";
 
 export default function Wishlist() {
   const { items, toggleWishlist } = useWishlist();
   const { addToCart } = useCart();
   const { toast } = useToast();
+  const { t } = useLanguage();
 
   const handleMoveToCart = (product: (typeof items)[0]) => {
     addToCart(product, 1);
     toggleWishlist(product);
-    toast({ title: "Moved to bag", description: product.name });
+    toast({ title: t("movedToBag"), description: product.name });
   };
 
   return (
@@ -25,13 +27,13 @@ export default function Wishlist() {
           <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "6px" }}>
             <Heart style={{ width: "20px", height: "20px", color: "#1a1a1a" }} />
             <h1 style={{ fontSize: "24px", fontWeight: 400, color: "#1a1a1a", margin: 0, fontFamily: "Georgia, serif" }}>
-              My Wishlist
+              {t("myWishlist")}
             </h1>
           </div>
           <p style={{ fontSize: "13px", color: "#888", margin: 0 }}>
             {items.length === 0
-              ? "Your wishlist is empty."
-              : `${items.length} item${items.length === 1 ? "" : "s"} saved`}
+              ? t("wishlistEmpty")
+              : `${items.length} ${t("itemsSaved")}`}
           </p>
         </div>
 
@@ -49,10 +51,10 @@ export default function Wishlist() {
             </div>
             <div>
               <p style={{ fontSize: "18px", fontWeight: 400, color: "#1a1a1a", margin: "0 0 8px", fontFamily: "Georgia, serif" }}>
-                Nothing saved yet
+                {t("nothingSaved")}
               </p>
               <p style={{ fontSize: "14px", color: "#888", margin: 0 }}>
-                Tap the heart icon on any product to save it here.
+                {t("tapHeartIcon")}
               </p>
             </div>
             <Link
@@ -66,7 +68,7 @@ export default function Wishlist() {
                 marginTop: "8px",
               }}
             >
-              Start Shopping <ArrowRight style={{ width: "14px", height: "14px" }} />
+              {t("startShopping")} <ArrowRight style={{ width: "14px", height: "14px" }} />
             </Link>
           </div>
         )}
@@ -78,7 +80,6 @@ export default function Wishlist() {
               {items.map((product) => (
                 <div key={product.id} style={{ position: "relative" }}>
                   <ProductCard product={product} />
-                  {/* Move to bag CTA under card */}
                   <button
                     onClick={() => handleMoveToCart(product)}
                     style={{
@@ -103,7 +104,7 @@ export default function Wishlist() {
                     }}
                   >
                     <ShoppingBag style={{ width: "13px", height: "13px" }} />
-                    Move to Bag
+                    {t("moveToBag")}
                   </button>
                 </div>
               ))}
@@ -112,7 +113,7 @@ export default function Wishlist() {
             {/* Bottom CTA */}
             <div style={{ marginTop: "64px", textAlign: "center", borderTop: "1px solid #f0f0f0", paddingTop: "48px" }}>
               <p style={{ fontSize: "14px", color: "#888", margin: "0 0 20px" }}>
-                Want to discover more?
+                {t("wantToDiscover")}
               </p>
               <Link
                 href="/shop"
@@ -124,7 +125,7 @@ export default function Wishlist() {
                   borderBottom: "1px solid #1a1a1a", paddingBottom: "2px",
                 }}
               >
-                Continue Shopping <ArrowRight style={{ width: "12px", height: "12px" }} />
+                {t("continueShopping")} <ArrowRight style={{ width: "12px", height: "12px" }} />
               </Link>
             </div>
           </>

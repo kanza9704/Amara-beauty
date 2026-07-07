@@ -8,6 +8,7 @@ import { ChevronDown, SlidersHorizontal, X, Heart, ShoppingBag, ChevronLeft, Che
 import { useCart } from "../contexts/CartContext";
 import { useWishlist } from "../contexts/WishlistContext";
 import { useToast } from "@/hooks/use-toast";
+import { useLanguage } from "../contexts/LanguageContext";
 
 interface ShopProps {
   defaultFilter?: "all" | "best-sellers" | "new-arrivals";
@@ -153,6 +154,7 @@ function QuickViewModal({ product, onClose }: { product: Product; onClose: () =>
   const { addToCart } = useCart();
   const { isInWishlist, toggleWishlist } = useWishlist();
   const { toast } = useToast();
+  const { t } = useLanguage();
   const [selectedShade, setSelectedShade] = useState(product.shades?.[0] ?? "");
   const [imgError, setImgError] = useState(false);
 
@@ -290,7 +292,7 @@ function QuickViewModal({ product, onClose }: { product: Product; onClose: () =>
               }}
             >
               <ShoppingBag style={{ width: "14px", height: "14px" }} />
-              Add to Bag
+              {t("addToBag")}
             </button>
             <button
               onClick={() => toggleWishlist(product)}
@@ -314,7 +316,7 @@ function QuickViewModal({ product, onClose }: { product: Product; onClose: () =>
             onClick={onClose}
             style={{ fontSize: "12px", color: "#888", textDecoration: "underline", textAlign: "center" }}
           >
-            View Full Details →
+            {t("viewFullDetails")}
           </Link>
         </div>
       </div>
@@ -405,6 +407,7 @@ function Pagination({ page, pageCount, onPage }: { page: number; pageCount: numb
 // ── Main component ─────────────────────────────────────────────────────────
 
 export default function Shop({ defaultFilter = "all" }: ShopProps) {
+  const { t } = useLanguage();
   const searchString = useSearch();
   const searchParams = useMemo(() => new URLSearchParams(searchString), [searchString]);
 
@@ -871,7 +874,7 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
                 className="hidden md:flex"
               >
                 <SlidersHorizontal style={{ width: "14px", height: "14px" }} />
-                {sidebarOpen ? "Hide Filters" : "Show Filters"}
+                {sidebarOpen ? t("hideFilters") : t("showFilters")}
                 {activeFilterCount > 0 && !sidebarOpen && (
                   <span style={{
                     background: "#000", color: "#fff", fontSize: "10px", fontWeight: 700,
@@ -930,7 +933,7 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
 
             {/* Sort */}
             <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-              <span style={{ fontSize: "13px", color: "#888" }}>Sort by</span>
+              <span style={{ fontSize: "13px", color: "#888" }}>{t("sortBy")}</span>
               <div style={{ position: "relative" }}>
                 <select
                   value={sort}
@@ -943,9 +946,17 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
                     cursor: "pointer", outline: "none", fontWeight: 500,
                   }}
                 >
-                  {SORT_OPTIONS.map(o => (
-                    <option key={o.value} value={o.value}>{o.label}</option>
-                  ))}
+                  {SORT_OPTIONS.map(o => {
+                    const labelMap: Record<string, string> = {
+                      "recommended":  t("recommended"),
+                      "newest":       t("newest"),
+                      "best-sellers": t("bestSellers"),
+                      "top-rated":    t("topRated"),
+                      "price-low":    t("priceLowHigh"),
+                      "price-high":   t("priceHighLow"),
+                    };
+                    return <option key={o.value} value={o.value}>{labelMap[o.value] ?? o.label}</option>;
+                  })}
                 </select>
                 <ChevronDown style={{
                   position: "absolute", right: "12px", top: "50%",
@@ -1030,7 +1041,7 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
           {filteredProducts.length === 0 ? (
             <div style={{ textAlign: "center", padding: "100px 24px" }}>
               <p style={{ fontSize: "20px", color: "#888", fontFamily: "Georgia, serif", marginBottom: "8px" }}>
-                No products found
+                {t("noProductsFound")}
               </p>
               <p style={{ fontSize: "14px", color: "#aaa", marginBottom: "24px" }}>
                 Try adjusting or clearing your filters.
@@ -1043,7 +1054,7 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
                   fontSize: "13px", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase",
                 }}
               >
-                Clear Filters
+                {t("clearFilters")}
               </button>
             </div>
           ) : (
@@ -1087,7 +1098,7 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
           }}
         >
           <SlidersHorizontal style={{ width: "16px", height: "16px" }} />
-          Filters {activeFilterCount > 0 && `(${activeFilterCount})`}
+          {t("filters")} {activeFilterCount > 0 && `(${activeFilterCount})`}
         </button>
       </div>
 
@@ -1106,7 +1117,7 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
             onClick={e => e.stopPropagation()}
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "16px" }}>
-              <span style={{ fontSize: "17px", fontWeight: 700, color: "#1a1a1a" }}>Filters</span>
+              <span style={{ fontSize: "17px", fontWeight: 700, color: "#1a1a1a" }}>{t("filters")}</span>
               <button onClick={() => setMobileSidebar(false)} style={{ background: "none", border: "none", cursor: "pointer", padding: "4px" }}>
                 <X style={{ width: "22px", height: "22px", color: "#1a1a1a" }} />
               </button>

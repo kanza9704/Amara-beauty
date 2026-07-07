@@ -1,7 +1,10 @@
 import { Link } from "wouter";
 import { ArrowRight } from "lucide-react";
+import { useLanguage } from "../contexts/LanguageContext";
 
 export default function NotFound() {
+  const { t } = useLanguage();
+
   return (
     <div style={{
       minHeight: "80vh",
@@ -21,7 +24,7 @@ export default function NotFound() {
         color: "#c9a84c",
         margin: "0 0 16px",
       }}>
-        Error 404
+        {t("error404")}
       </p>
 
       <h1 style={{
@@ -43,7 +46,7 @@ export default function NotFound() {
         color: "#1a1a1a",
         margin: "0 0 16px",
       }}>
-        Page Not Found
+        {t("pageNotFound")}
       </h2>
 
       <p style={{
@@ -53,8 +56,7 @@ export default function NotFound() {
         maxWidth: "360px",
         margin: "0 0 40px",
       }}>
-        The page you're looking for has moved, or may no longer exist.
-        Let's get you back to something beautiful.
+        {t("pageNotFoundDesc")}
       </p>
 
       <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", justifyContent: "center" }}>
@@ -74,7 +76,7 @@ export default function NotFound() {
             textDecoration: "none",
           }}
         >
-          Continue Shopping <ArrowRight style={{ width: "13px", height: "13px" }} />
+          {t("continueShopping")} <ArrowRight style={{ width: "13px", height: "13px" }} />
         </Link>
         <Link
           href="/"
@@ -93,7 +95,7 @@ export default function NotFound() {
             border: "1px solid #1a1a1a",
           }}
         >
-          Go Home
+          {t("goHome")}
         </Link>
       </div>
 
@@ -105,14 +107,14 @@ export default function NotFound() {
         justifyContent: "center",
       }}>
         {[
-          { label: "New Arrivals", href: "/new-arrivals" },
-          { label: "Best Sellers", href: "/best-sellers" },
-          { label: "Makeup",       href: "/shop?category=Makeup" },
-          { label: "Skincare",     href: "/shop?category=Skincare" },
-          { label: "Fragrance",    href: "/shop?category=Perfume" },
+          { labelKey: "newArrivals" as const, href: "/new-arrivals" },
+          { labelKey: "bestSellers" as const, href: "/best-sellers" },
+          { labelKey: "makeup" as const, href: "/shop?category=Makeup" },
+          { labelKey: "skincare" as const, href: "/shop?category=Skincare" },
+          { labelKey: "fragrance" as const, href: "/shop?category=Perfume" },
         ].map((link) => (
           <Link
-            key={link.label}
+            key={link.labelKey}
             href={link.href}
             style={{
               fontSize: "12px",
@@ -136,7 +138,7 @@ export default function NotFound() {
               el.style.borderColor = "transparent";
             }}
           >
-            {link.label}
+            {t(link.labelKey)}
           </Link>
         ))}
       </div>

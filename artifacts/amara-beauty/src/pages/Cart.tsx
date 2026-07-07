@@ -3,6 +3,7 @@ import { Link } from "wouter";
 import { useCart } from "../contexts/CartContext";
 import { getBestSellers } from "../data/products";
 import { Minus, Plus, X, ArrowRight, Tag, Check, ShoppingBag } from "lucide-react";
+import { useLanguage } from "../contexts/LanguageContext";
 
 const FREE_SHIPPING_THRESHOLD = 75;
 const PROMO_CODES: Record<string, number> = {
@@ -13,6 +14,7 @@ const PROMO_CODES: Record<string, number> = {
 
 export default function Cart() {
   const { items, updateQuantity, removeFromCart, totalPrice } = useCart();
+  const { t } = useLanguage();
 
   const [promoCode, setPromoCode] = useState("");
   const [appliedPromo, setAppliedPromo] = useState<{ code: string; discount: number } | null>(null);
@@ -24,7 +26,7 @@ export default function Cart() {
       setAppliedPromo({ code: upper, discount: PROMO_CODES[upper] });
       setPromoError("");
     } else {
-      setPromoError("Invalid promo code. Try AMARA10.");
+      setPromoError(t("invalidPromoCode"));
       setAppliedPromo(null);
     }
   };
@@ -43,25 +45,27 @@ export default function Cart() {
         <div className="w-20 h-20 rounded-full bg-muted flex items-center justify-center mb-6">
           <ShoppingBag className="w-8 h-8 text-muted-foreground" />
         </div>
-        <h1 className="text-4xl font-serif text-foreground mb-4">Your Cart is Empty</h1>
+        <h1 className="text-4xl font-serif text-foreground mb-4">{t("yourCartIsEmpty")}</h1>
         <p className="text-muted-foreground mb-8 max-w-sm">
-          Discover luxury beauty essentials curated for you. Your perfect routine awaits.
+          {t("cartEmptyDesc")}
         </p>
         <Link
           href="/shop"
           className="bg-primary text-primary-foreground px-10 py-4 uppercase tracking-widest font-semibold text-sm hover:bg-primary/90 transition-colors inline-block"
         >
-          Start Shopping
+          {t("startShopping")}
         </Link>
       </div>
     );
   }
 
+  const totalQty = items.reduce((s, i) => s + i.quantity, 0);
+
   return (
     <div className="container mx-auto px-4 py-32">
-      <h1 className="text-4xl font-serif text-foreground mb-2">Your Bag</h1>
+      <h1 className="text-4xl font-serif text-foreground mb-2">{t("yourBag")}</h1>
       <p className="text-sm text-muted-foreground mb-10">
-        {items.reduce((s, i) => s + i.quantity, 0)} item{items.reduce((s, i) => s + i.quantity, 0) !== 1 ? "s" : ""}
+        {totalQty} {t("items")}
       </p>
 
       <div className="flex flex-col lg:flex-row gap-12">
@@ -98,7 +102,7 @@ export default function Cart() {
                   <button
                     onClick={() => removeFromCart(item.product.id)}
                     className="text-muted-foreground hover:text-destructive transition-colors flex-shrink-0"
-                    aria-label="Remove item"
+                    aria-label={t("removeItem")}
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -137,11 +141,12 @@ export default function Cart() {
             <div className="mb-6 pb-6 border-b border-border">
               {amountToFree <= 0 ? (
                 <p className="text-xs font-semibold text-green-700 text-center mb-3">
-                  🎉 You've unlocked free shipping!
+                  {t("freeShippingUnlocked")}
                 </p>
               ) : (
                 <p className="text-xs text-muted-foreground text-center mb-3">
-                  <span className="font-semibold text-foreground">${amountToFree.toFixed(2)}</span> away from free shipping
+                  <span className="font-semibold text-foreground">${amountToFree.toFixed(2)}</span>{" "}
+                  {t("awayFromFreeShipping")}
                 </p>
               )}
               <div className="h-1.5 bg-muted rounded-full overflow-hidden">
@@ -152,7 +157,7 @@ export default function Cart() {
               </div>
             </div>
 
-            <h2 className="text-xl font-serif text-foreground mb-5">Order Summary</h2>
+            <h2 className="text-xl font-serif text-foreground mb-5">{t("orderSummary")}</h2>
 
             {/* Promo code */}
             <div className="mb-5">
@@ -177,7 +182,7 @@ export default function Cart() {
                     </div>
                     <input
                       type="text"
-                      placeholder="Promo code"
+                      placeholder={t("promoCode")}
                       value={promoCode}
                       onChange={(e) => { setPromoCode(e.target.value); setPromoError(""); }}
                       onKeyDown={(e) => e.key === "Enter" && handleApplyPromo()}
@@ -187,7 +192,7 @@ export default function Cart() {
                       onClick={handleApplyPromo}
                       className="px-4 bg-foreground text-background text-xs font-bold tracking-widest uppercase flex-shrink-0 hover:bg-foreground/90 transition-colors"
                     >
-                      Apply
+                      {t("apply")}
                     </button>
                   </div>
                   {promoError && (
@@ -200,25 +205,25 @@ export default function Cart() {
             {/* Totals */}
             <div className="flex flex-col gap-3 text-sm text-muted-foreground mb-5">
               <div className="flex justify-between">
-                <span>Subtotal</span>
+                <span>{t("subtotal")}</span>
                 <span className="text-foreground">${totalPrice.toFixed(2)}</span>
               </div>
               {appliedPromo && (
                 <div className="flex justify-between text-green-600">
-                  <span>Discount ({appliedPromo.discount}%)</span>
+                  <span>{t("discount")} ({appliedPromo.discount}%)</span>
                   <span>−${discountAmount.toFixed(2)}</span>
                 </div>
               )}
               <div className="flex justify-between">
-                <span>Shipping</span>
+                <span>{t("shipping")}</span>
                 <span className={amountToFree <= 0 ? "text-green-600 font-medium" : ""}>
-                  {amountToFree <= 0 ? "Free" : "Calculated at checkout"}
+                  {amountToFree <= 0 ? t("free") : t("calculatedAtCheckout")}
                 </span>
               </div>
             </div>
 
             <div className="flex justify-between items-center border-t border-border pt-4 mb-6">
-              <span className="text-base font-semibold text-foreground">Estimated Total</span>
+              <span className="text-base font-semibold text-foreground">{t("estimatedTotal")}</span>
               <span className="text-2xl text-foreground font-serif">${finalTotal.toFixed(2)}</span>
             </div>
 
@@ -226,11 +231,11 @@ export default function Cart() {
               href="/checkout"
               className="w-full bg-primary text-primary-foreground h-14 flex items-center justify-center uppercase tracking-widest font-semibold hover:bg-primary/90 transition-colors gap-2 text-sm"
             >
-              Proceed to Checkout <ArrowRight className="w-4 h-4" />
+              {t("proceedToCheckout")} <ArrowRight className="w-4 h-4" />
             </Link>
 
             <p className="text-xs text-muted-foreground text-center mt-4">
-              Secure payments · Free 7-day returns
+              {t("securePay")}
             </p>
           </div>
         </div>
@@ -239,7 +244,7 @@ export default function Cart() {
       {/* ── You May Also Like ─────────────────────── */}
       {crossSell.length > 0 && (
         <div className="mt-20 pt-14 border-t border-border">
-          <h2 className="text-2xl font-serif text-foreground text-center mb-8">You May Also Like</h2>
+          <h2 className="text-2xl font-serif text-foreground text-center mb-8">{t("youMayAlsoLike")}</h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {crossSell.map(p => (
               <Link
