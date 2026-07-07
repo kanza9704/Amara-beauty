@@ -1,0 +1,70 @@
+Add this product to `src/data/products.ts`.
+
+```ts
+{
+  id: "roundlab-1",
+  brand: "Round Lab",
+  name: "Birch Juice Moisturizing Sun Cream",
+  category: "Skincare",
+  subcategory: "SPF",
+  price: 22,
+  rating: 4.8,
+  reviewCount: 9400,
+  isNew: true,
+  isBestSeller: true,
+  image: "/images/round-lab-birch-juice-sun-cream.svg",
+  images: [
+    "/images/round-lab-birch-juice-sun-cream.svg",
+    "/images/round-lab-birch-juice-sun-cream-2.svg",
+    "/images/round-lab-birch-juice-sun-cream-texture.svg",
+    "/images/round-lab-birch-juice-sun-cream-lifestyle.svg"
+  ],
+  description:
+    "A lightweight Korean moisturizing sunscreen with SPF50+ PA++++, designed to hydrate and protect skin with a fresh, non-greasy finish.",
+  benefits: [
+    "SPF50+ PA++++ protection",
+    "Lightweight moisturizing texture",
+    "Fresh dewy finish",
+    "Suitable for daily use",
+    "Great under makeup"
+  ],
+  howToUse:
+    "Apply generously as the last step of your morning skincare routine. Reapply every 2–3 hours when exposed to sunlight.",
+  ingredients:
+    "Birch juice, hydrating agents, UV filters, moisturizing skincare ingredients.",
+  shippingInfo:
+    "Ships from Amara Beauty fulfilment. Hargeisa 2–4 days, Mogadishu 3–5 days, Sweden 5–8 days.",
+  tags: [
+    "round lab",
+    "korean skincare",
+    "spf",
+    "sunscreen",
+    "sun cream",
+    "birch juice",
+    "moisturizing",
+    "skincare"
+  ],
+  skinTypes: ["Dry", "Normal", "Combination", "Sensitive"],
+  skinConcerns: ["Dryness", "Dehydration", "Sun Protection"],
+  ethical: ["Vegan", "Cruelty Free"]
+}
+```
+
+Create these images if they do not exist:
+
+* `/public/images/round-lab-birch-juice-sun-cream.svg`
+* `/public/images/round-lab-birch-juice-sun-cream-2.svg`
+* `/public/images/round-lab-birch-juice-sun-cream-texture.svg`
+* `/public/images/round-lab-birch-juice-sun-cream-lifestyle.svg`
+
+Use clean white/blue Round Lab-style packaging. No black luxury bottle. No generic skincare bottle.
+
+Also add `Round Lab` to the brand list if missing.
+
+Verify:
+
+* Product appears under Skincare.
+* Product appears under SPF.
+* Product image loads.
+* PDP gallery works.
+* TypeScript has 0 errors.

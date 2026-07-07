@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" fill="none">
+  <rect width="400" height="500" fill="#F8FAFD"/>
+
+  <!-- Shadow -->
+  <ellipse cx="200" cy="435" rx="72" ry="12" fill="rgba(100,140,200,0.10)"/>
+
+  <!-- Tube body -->
+  <rect x="130" y="110" width="140" height="300" rx="20" fill="white" stroke="#D8E8F5" stroke-width="1.5"/>
+
+  <!-- Top cap -->
+  <rect x="140" y="90" width="120" height="36" rx="14" fill="#4A9BC8"/>
+  <rect x="148" y="96" width="104" height="24" rx="10" fill="#5BAEE0"/>
+
+  <!-- Blue accent band at top of tube body -->
+  <rect x="130" y="125" width="140" height="28" rx="0" fill="#D4EDF9"/>
+  <rect x="130" y="125" width="140" height="1.5" fill="#A8D8F0"/>
+  <rect x="130" y="153" width="140" height="1.5" fill="#A8D8F0"/>
+
+  <!-- Round Lab logo area -->
+  <rect x="152" y="168" width="96" height="28" rx="4" fill="none" stroke="#4A9BC8" stroke-width="1.2"/>
+  <text x="200" y="187" font-family="Georgia, serif" font-size="11" fill="#4A9BC8" text-anchor="middle" font-weight="600" letter-spacing="2">ROUND LAB</text>
+
+  <!-- Product name -->
+  <text x="200" y="220" font-family="Georgia, serif" font-size="13.5" fill="#1A3A5C" text-anchor="middle" font-weight="600">Birch Juice</text>
+  <text x="200" y="238" font-family="Georgia, serif" font-size="13.5" fill="#1A3A5C" text-anchor="middle" font-weight="600">Moisturizing</text>
+  <text x="200" y="256" font-family="Georgia, serif" font-size="13.5" fill="#1A3A5C" text-anchor="middle" font-weight="600">Sun Cream</text>
+
+  <!-- SPF badge -->
+  <rect x="160" y="270" width="80" height="26" rx="13" fill="#4A9BC8"/>
+  <text x="200" y="287" font-family="Arial, sans-serif" font-size="11" fill="white" text-anchor="middle" font-weight="700" letter-spacing="0.5">SPF 50+ PA++++</text>
+
+  <!-- Birch leaf decoration -->
+  <ellipse cx="200" cy="326" rx="18" ry="8" fill="#C8E8D8" opacity="0.7" transform="rotate(-30 200 326)"/>
+  <ellipse cx="200" cy="326" rx="18" ry="8" fill="#C8E8D8" opacity="0.5" transform="rotate(30 200 326)"/>
+  <line x1="200" y1="310" x2="200" y2="342" stroke="#8CC8A8" stroke-width="1.2"/>
+
+  <!-- Volume -->
+  <text x="200" y="370" font-family="Arial, sans-serif" font-size="11" fill="#888" text-anchor="middle">50 ml / 1.69 fl.oz</text>
+
+  <!-- Bottom highlight -->
+  <rect x="130" y="386" width="140" height="24" rx="0" fill="#EEF7FD"/>
+  <rect x="130" y="386" width="140" height="1" fill="#A8D8F0"/>
+</svg>

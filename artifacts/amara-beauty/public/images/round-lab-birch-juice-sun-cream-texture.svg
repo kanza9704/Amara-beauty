@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" fill="none">
+  <rect width="400" height="500" fill="#F0F8FF"/>
+
+  <!-- Cream swatch blob — main -->
+  <path d="M80 290 Q100 200 160 210 Q200 215 230 200 Q280 185 310 240 Q340 295 300 340 Q260 390 200 395 Q140 400 100 370 Q60 340 80 290Z" fill="white" stroke="#D0E8F8" stroke-width="1.5"/>
+
+  <!-- Inner cream sheen -->
+  <path d="M110 280 Q130 230 175 238 Q210 243 240 232 Q275 220 295 258 Q310 290 285 328 Q255 368 200 374 Q150 378 118 352 Q88 328 110 280Z" fill="#F4FAFF" opacity="0.8"/>
+
+  <!-- Highlight on cream -->
+  <ellipse cx="185" cy="255" rx="40" ry="18" fill="white" opacity="0.9" transform="rotate(-20 185 255)"/>
+
+  <!-- Small product tube in corner -->
+  <rect x="40" y="60" width="66" height="170" rx="10" fill="white" stroke="#CCDDE8" stroke-width="1"/>
+  <rect x="46" y="48" width="54" height="22" rx="7" fill="#4A9BC8"/>
+  <rect x="46" y="62" width="66" height="14" rx="0" fill="#D4EDF9"/>
+  <text x="73" y="105" font-family="Georgia, serif" font-size="6.5" fill="#4A9BC8" text-anchor="middle" font-weight="600" letter-spacing="1">ROUND LAB</text>
+  <text x="73" y="118" font-family="Georgia, serif" font-size="5.5" fill="#1A3A5C" text-anchor="middle">Birch Juice</text>
+  <text x="73" y="129" font-family="Georgia, serif" font-size="5.5" fill="#1A3A5C" text-anchor="middle">Sun Cream</text>
+  <rect x="52" y="138" width="42" height="14" rx="7" fill="#4A9BC8"/>
+  <text x="73" y="149" font-family="Arial, sans-serif" font-size="5.5" fill="white" text-anchor="middle" font-weight="700">SPF 50+</text>
+
+  <!-- Birch leaves decoration -->
+  <ellipse cx="320" cy="90" rx="28" ry="12" fill="#C4E4D4" opacity="0.7" transform="rotate(-40 320 90)"/>
+  <ellipse cx="345" cy="78" rx="22" ry="9" fill="#B8DCC8" opacity="0.6" transform="rotate(-20 345 78)"/>
+  <ellipse cx="298" cy="110" rx="20" ry="9" fill="#CCEADC" opacity="0.5" transform="rotate(-55 298 110)"/>
+  <line x1="310" y1="70" x2="340" y2="120" stroke="#8CC8A8" stroke-width="1.2"/>
+  <line x1="310" y1="70" x2="325" y2="95" stroke="#8CC8A8" stroke-width="0.8"/>
+
+  <!-- Droplets of birch juice -->
+  <ellipse cx="280" cy="165" rx="6" ry="10" fill="rgba(74,155,200,0.3)" rx="6"/>
+  <ellipse cx="295" cy="178" rx="4" ry="7" fill="rgba(74,155,200,0.2)"/>
+  <ellipse cx="268" cy="180" rx="3" ry="5" fill="rgba(74,155,200,0.25)"/>
+
+  <!-- Label text -->
+  <text x="200" y="450" font-family="Georgia, serif" font-size="14" fill="#4A9BC8" text-anchor="middle" font-weight="400" letter-spacing="1">Lightweight Moisturizing Texture</text>
+  <text x="200" y="472" font-family="Arial, sans-serif" font-size="11" fill="#999" text-anchor="middle">Fresh · Non-greasy · Dewy finish</text>
+</svg>

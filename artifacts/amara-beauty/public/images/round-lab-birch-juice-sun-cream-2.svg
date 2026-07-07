@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" fill="none">
+  <rect width="400" height="500" fill="#EEF6FB"/>
+
+  <!-- Shadow -->
+  <ellipse cx="200" cy="435" rx="72" ry="12" fill="rgba(100,140,200,0.10)"/>
+
+  <!-- Tube body (back/side view — slightly angled) -->
+  <rect x="135" y="110" width="130" height="300" rx="20" fill="white" stroke="#D8E8F5" stroke-width="1.5"/>
+
+  <!-- Top cap -->
+  <rect x="145" y="90" width="110" height="36" rx="14" fill="#3A8BB8"/>
+  <rect x="153" y="96" width="94" height="24" rx="10" fill="#4A9BC8"/>
+
+  <!-- Ingredients band -->
+  <rect x="135" y="125" width="130" height="80" rx="0" fill="#F2F8FD"/>
+  <rect x="135" y="125" width="130" height="1.5" fill="#B8DCF0"/>
+  <rect x="135" y="205" width="130" height="1.5" fill="#B8DCF0"/>
+
+  <!-- Ingredient text (back of tube) -->
+  <text x="200" y="145" font-family="Arial, sans-serif" font-size="8.5" fill="#6A8FAA" text-anchor="middle" font-weight="600" letter-spacing="0.5">INGREDIENTS</text>
+  <text x="200" y="159" font-family="Arial, sans-serif" font-size="7.5" fill="#8AABCC" text-anchor="middle">Betula Alba Juice, Aqua,</text>
+  <text x="200" y="171" font-family="Arial, sans-serif" font-size="7.5" fill="#8AABCC" text-anchor="middle">Glycerin, Niacinamide,</text>
+  <text x="200" y="183" font-family="Arial, sans-serif" font-size="7.5" fill="#8AABCC" text-anchor="middle">UV Filters, Allantoin...</text>
+
+  <!-- ROUND LAB text -->
+  <text x="200" y="235" font-family="Georgia, serif" font-size="10" fill="#4A9BC8" text-anchor="middle" font-weight="600" letter-spacing="3">ROUND LAB</text>
+
+  <!-- Directions section -->
+  <rect x="145" y="248" width="110" height="70" rx="4" fill="#F8FCFF" stroke="#CCEAF8" stroke-width="1"/>
+  <text x="200" y="264" font-family="Arial, sans-serif" font-size="8" fill="#6A9BB8" text-anchor="middle" font-weight="700">HOW TO USE</text>
+  <text x="200" y="278" font-family="Arial, sans-serif" font-size="7.5" fill="#8AABCC" text-anchor="middle">Apply as the last step of</text>
+  <text x="200" y="290" font-family="Arial, sans-serif" font-size="7.5" fill="#8AABCC" text-anchor="middle">morning skincare. Reapply</text>
+  <text x="200" y="302" font-family="Arial, sans-serif" font-size="7.5" fill="#8AABCC" text-anchor="middle">every 2–3 hours outdoors.</text>
+
+  <!-- Certifications row -->
+  <rect x="148" y="335" width="50" height="22" rx="4" fill="#EEF8F0" stroke="#B8DCB8" stroke-width="0.8"/>
+  <text x="173" y="350" font-family="Arial, sans-serif" font-size="7.5" fill="#4A8A5A" text-anchor="middle" font-weight="700">VEGAN</text>
+  <rect x="202" y="335" width="50" height="22" rx="4" fill="#EEF4F8" stroke="#B8CCE0" stroke-width="0.8"/>
+  <text x="227" y="350" font-family="Arial, sans-serif" font-size="6.5" fill="#3A6A9A" text-anchor="middle" font-weight="700">CRUELTY FREE</text>
+
+  <!-- Volume -->
+  <text x="200" y="382" font-family="Arial, sans-serif" font-size="11" fill="#888" text-anchor="middle">50 ml / 1.69 fl.oz</text>
+</svg>

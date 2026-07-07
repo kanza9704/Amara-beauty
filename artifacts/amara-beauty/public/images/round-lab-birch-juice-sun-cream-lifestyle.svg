@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" fill="none">
+  <rect width="400" height="500" fill="#E8F4FA"/>
+
+  <!-- Background sky gradient suggestion -->
+  <rect x="0" y="0" width="400" height="220" fill="#D4EEF8" rx="0"/>
+  <rect x="0" y="220" width="400" height="280" fill="#EEF8F2"/>
+
+  <!-- Sun circle in background -->
+  <circle cx="320" cy="80" r="55" fill="#FFF8D8" opacity="0.7"/>
+  <circle cx="320" cy="80" r="42" fill="#FFE87A" opacity="0.4"/>
+
+  <!-- Birch tree silhouettes (simplified) -->
+  <rect x="340" y="80" width="8" height="200" rx="4" fill="white" opacity="0.5"/>
+  <ellipse cx="344" cy="95" rx="30" ry="50" fill="#D4EAD4" opacity="0.4" transform="rotate(-5 344 95)"/>
+  <rect x="22" y="100" width="6" height="180" rx="3" fill="white" opacity="0.4"/>
+  <ellipse cx="25" cy="115" rx="22" ry="40" fill="#C8E4C8" opacity="0.35" transform="rotate(8 25 115)"/>
+
+  <!-- Flat surface / shelf -->
+  <rect x="0" y="310" width="400" height="12" rx="2" fill="#C8DDE8" opacity="0.6"/>
+
+  <!-- Product tube — main -->
+  <rect x="155" y="140" width="90" height="205" rx="14" fill="white" stroke="#C8DFF0" stroke-width="1.2"/>
+  <rect x="163" y="126" width="74" height="24" rx="10" fill="#4A9BC8"/>
+  <rect x="155" y="158" width="90" height="18" rx="0" fill="#D4EDF9"/>
+  <rect x="155" y="158" width="90" height="1" fill="#A8D8F0"/>
+  <rect x="155" y="176" width="90" height="1" fill="#A8D8F0"/>
+  <text x="200" y="194" font-family="Georgia, serif" font-size="8" fill="#4A9BC8" text-anchor="middle" font-weight="600" letter-spacing="1.5">ROUND LAB</text>
+  <text x="200" y="210" font-family="Georgia, serif" font-size="8.5" fill="#1A3A5C" text-anchor="middle">Birch Juice</text>
+  <text x="200" y="222" font-family="Georgia, serif" font-size="8.5" fill="#1A3A5C" text-anchor="middle">Moisturizing</text>
+  <text x="200" y="234" font-family="Georgia, serif" font-size="8.5" fill="#1A3A5C" text-anchor="middle">Sun Cream</text>
+  <rect x="168" y="244" width="64" height="18" rx="9" fill="#4A9BC8"/>
+  <text x="200" y="257" font-family="Arial, sans-serif" font-size="8" fill="white" text-anchor="middle" font-weight="700">SPF 50+ PA++++</text>
+
+  <!-- Birch leaves around product -->
+  <ellipse cx="134" cy="200" rx="22" ry="9" fill="#A8D4B8" opacity="0.7" transform="rotate(-50 134 200)"/>
+  <line x1="128" y1="185" x2="148" y2="215" stroke="#70B890" stroke-width="1"/>
+  <ellipse cx="118" cy="225" rx="18" ry="8" fill="#B8DCC8" opacity="0.6" transform="rotate(-30 118 225)"/>
+  <ellipse cx="268" cy="195" rx="24" ry="9" fill="#A8D4B8" opacity="0.65" transform="rotate(45 268 195)"/>
+  <line x1="274" y1="180" x2="255" y2="212" stroke="#70B890" stroke-width="1"/>
+  <ellipse cx="278" cy="230" rx="18" ry="7" fill="#B8DCC8" opacity="0.55" transform="rotate(60 278 230)"/>
+
+  <!-- Dewdrops -->
+  <ellipse cx="140" cy="260" rx="5" ry="8" fill="rgba(74,155,200,0.35)"/>
+  <ellipse cx="152" cy="275" rx="3" ry="5" fill="rgba(74,155,200,0.25)"/>
+  <ellipse cx="255" cy="255" rx="4" ry="7" fill="rgba(74,155,200,0.3)"/>
+  <ellipse cx="244" cy="270" rx="3" ry="5" fill="rgba(74,155,200,0.2)"/>
+
+  <!-- Bottom caption -->
+  <rect x="60" y="336" width="280" height="60" rx="8" fill="white" opacity="0.8"/>
+  <text x="200" y="363" font-family="Georgia, serif" font-size="13" fill="#1A3A5C" text-anchor="middle" font-weight="600">Hydrate &amp; Protect Daily</text>
+  <text x="200" y="381" font-family="Arial, sans-serif" font-size="10" fill="#5A8AAA" text-anchor="middle">Korean Skincare · SPF50+ PA++++ · Birch Juice</text>
+
+  <!-- Star ratings -->
+  <text x="172" y="405" font-family="Arial, sans-serif" font-size="13" fill="#4A9BC8">★★★★★</text>
+  <text x="240" y="405" font-family="Arial, sans-serif" font-size="10" fill="#888">9,400+ reviews</text>
+</svg>

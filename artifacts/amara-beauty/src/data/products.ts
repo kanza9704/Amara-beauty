@@ -4193,6 +4193,58 @@ export const products: Product[] = [
     ],
     shippingInfo: SHIPPING,
   },
+
+  // ── ROUND LAB ──────────────────────────────────────────────────────────────
+  {
+    id: "roundlab-1",
+    brand: "Round Lab",
+    name: "Birch Juice Moisturizing Sun Cream",
+    category: "Skincare",
+    subcategory: "Sunscreens",
+    price: 22,
+    rating: 4.8,
+    reviews: 9400,
+    isNew: true,
+    isBestSeller: true,
+    hasSPF: true,
+    vegan: true,
+    crueltyFree: true,
+    image: "/images/round-lab-birch-juice-sun-cream.svg",
+    images: [
+      "/images/round-lab-birch-juice-sun-cream.svg",
+      "/images/round-lab-birch-juice-sun-cream-2.svg",
+      "/images/round-lab-birch-juice-sun-cream-texture.svg",
+      "/images/round-lab-birch-juice-sun-cream-lifestyle.svg",
+    ],
+    description:
+      "A lightweight Korean moisturizing sunscreen with SPF50+ PA++++, designed to hydrate and protect skin with a fresh, non-greasy finish.",
+    benefits: [
+      "SPF50+ PA++++ protection",
+      "Lightweight moisturizing texture",
+      "Fresh dewy finish",
+      "Suitable for daily use",
+      "Great under makeup",
+    ],
+    howToUse:
+      "Apply generously as the last step of your morning skincare routine. Reapply every 2–3 hours when exposed to sunlight.",
+    ingredients:
+      "Birch juice, hydrating agents, UV filters, moisturizing skincare ingredients.",
+    shippingInfo:
+      "Ships from Amara Beauty fulfilment. Hargeisa 2–4 days, Mogadishu 3–5 days, Sweden 5–8 days.",
+    tags: [
+      "round lab",
+      "korean skincare",
+      "spf",
+      "sunscreen",
+      "sun cream",
+      "birch juice",
+      "moisturizing",
+      "skincare",
+    ],
+    skinType: ["Dry", "Normal", "Combination", "Sensitive"],
+    skinConcern: ["Hydration"],
+    keyIngredients: ["Hyaluronic Acid"],
+  },
 ];
 
 export const getBrands = () => {
