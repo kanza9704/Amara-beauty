@@ -413,9 +413,9 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
 
   const [category,        setCategory]        = useState<string>(searchParams.get("category") || "all");
   const [subcategory,     setSubcategory]      = useState<string>(searchParams.get("subcategory") || "all");
-  const [selectedBrands,  setSelectedBrands]   = useState<Set<string>>(() => {
+  const [selectedBrands,  setSelectedBrands]   = useState<string[]>(() => {
     const b = searchParams.get("brand");
-    return b ? new Set([b]) : new Set();
+    return b ? [b] : [];
   });
   const [priceRange,      setPriceRange]       = useState<[number, number]>([0, 500]);
   const [sort,            setSort]             = useState("recommended");
@@ -448,7 +448,7 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
     const q   = searchParams.get("q") || "";
     setCategory(cat);
     setSubcategory(sub);
-    setSelectedBrands(br ? new Set([br]) : new Set());
+    setSelectedBrands(br ? [br] : []);
     setSearchText(q);
   }, [searchParams]);
 
@@ -462,7 +462,7 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
     setOpenSections(prev => { const n = new Set(prev); n.has(id) ? n.delete(id) : n.add(id); return n; });
   }, []);
   const toggleBrand     = useCallback((b: string) => {
-    setSelectedBrands(prev => { const n = new Set(prev); n.has(b) ? n.delete(b) : n.add(b); return n; });
+    setSelectedBrands(prev => prev.includes(b) ? prev.filter(x => x !== b) : [...prev, b]);
   }, []);
   const toggleSet       = useCallback((setter: React.Dispatch<React.SetStateAction<Set<string>>>, value: string) => {
     setter(prev => { const n = new Set(prev); n.has(value) ? n.delete(value) : n.add(value); return n; });
@@ -470,7 +470,7 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
 
   const clearAll = useCallback(() => {
     setCategory("all"); setSubcategory("all");
-    setSelectedBrands(new Set()); setPriceRange([0, 500]);
+    setSelectedBrands([]); setPriceRange([0, 500]);
     setFilterVegan(false); setFilterCrueltyFree(false); setFilterSPF(false);
     setSkinTypes(new Set()); setSkinConcerns(new Set());
     setFinishes(new Set()); setCoverages(new Set()); setUndertones(new Set());
@@ -483,7 +483,7 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
     let n = 0;
     if (category !== "all") n++;
     if (subcategory !== "all") n++;
-    n += selectedBrands.size;
+    n += selectedBrands.length;
     if (priceRange[0] > 0 || priceRange[1] < 500) n++;
     if (filterVegan) n++;
     if (filterCrueltyFree) n++;
@@ -504,7 +504,7 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
     } else if (subcategory !== "all") {
       list = list.filter(p => p.subcategory === subcategory);
     }
-    if (selectedBrands.size > 0) list = list.filter(p => selectedBrands.has(p.brand));
+    if (selectedBrands.length > 0) list = list.filter(p => selectedBrands.includes(p.brand));
     list = list.filter(p => p.price >= priceRange[0] && p.price <= priceRange[1]);
 
     if (filterVegan)       list = list.filter(p => p.vegan);
@@ -630,7 +630,7 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
       <FilterSection label="Brand" open={openSections.has("brand")} onToggle={() => toggleSection("brand")}>
         <div style={{ maxHeight: "220px", overflowY: "auto", paddingRight: "4px" }}>
           {brands.map(b => (
-            <CheckItem key={b} label={b} checked={selectedBrands.has(b)} onChange={() => toggleBrand(b)} />
+            <CheckItem key={b} label={b} checked={selectedBrands.includes(b)} onChange={() => toggleBrand(b)} />
           ))}
         </div>
       </FilterSection>
@@ -983,7 +983,7 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
                   {subcategory !== "all" ? subcategory : category} <X style={{ width: "10px", height: "10px" }} />
                 </button>
               )}
-              {[...selectedBrands].map(b => (
+              {selectedBrands.map(b => (
                 <button key={b} onClick={() => toggleBrand(b)}
                   style={{ display: "flex", alignItems: "center", gap: "5px", padding: "5px 12px", border: "1px solid #1a1a1a", background: "#fff", fontSize: "12px", color: "#1a1a1a", cursor: "pointer" }}
                 >
