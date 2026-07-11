@@ -5,6 +5,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { CartProvider } from "./contexts/CartContext";
 import { WishlistProvider } from "./contexts/WishlistContext";
 import { AuthProvider } from "./contexts/AuthContext";
+import { CompareProvider } from "./contexts/CompareContext";
 import { LanguageProvider } from "./contexts/LanguageContext";
 import AuthModal from "./components/auth/AuthModal";
 import CartDrawer from "./components/CartDrawer";
@@ -26,6 +27,10 @@ import BrandCollection from "./pages/BrandCollection";
 import Brands from "./pages/Brands";
 import Wishlist from "./pages/Wishlist";
 import Admin from "./pages/Admin";
+import ShadeFinder from "./pages/ShadeFinder";
+import CompareProducts from "./pages/CompareProducts";
+import Rewards from "./pages/Rewards";
+import TrackOrder from "./pages/TrackOrder";
 
 const queryClient = new QueryClient();
 
@@ -46,6 +51,10 @@ function StoreRouter() {
       <Route path="/cart" component={Cart} />
       <Route path="/checkout" component={Checkout} />
       <Route path="/wishlist" component={Wishlist} />
+      <Route path="/shade-finder" component={ShadeFinder} />
+      <Route path="/compare" component={CompareProducts} />
+      <Route path="/rewards" component={Rewards} />
+      <Route path="/track-order" component={TrackOrder} />
       <Route component={NotFound} />
     </Switch>
   );
@@ -57,6 +66,7 @@ function App() {
       <LanguageProvider>
       <AuthProvider>
         <CartProvider>
+          <CompareProvider>
           <WishlistProvider>
             <TooltipProvider>
               <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
@@ -75,6 +85,7 @@ function App() {
               <AuthModal />
             </TooltipProvider>
           </WishlistProvider>
+          </CompareProvider>
         </CartProvider>
       </AuthProvider>
       </LanguageProvider>

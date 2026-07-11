@@ -1,0 +1,274 @@
+# Build Amara Beauty Final Growth Features
+
+Add these features to the existing React + TypeScript + Tailwind app.
+
+Do not redesign the website. Reuse existing components and styling.
+
+## 1. Shade Finder Quiz
+
+Create:
+
+* `src/pages/ShadeFinder.tsx`
+* route: `/shade-finder`
+
+Steps:
+
+1. Select skin tone:
+
+   * Fair
+   * Light
+   * Medium
+   * Tan
+   * Deep
+   * Rich
+
+2. Select undertone:
+
+   * Cool
+   * Neutral
+   * Warm
+   * Olive
+
+3. Select preferred finish:
+
+   * Matte
+   * Natural
+   * Dewy
+   * Luminous
+
+4. Select coverage:
+
+   * Light
+   * Medium
+   * Full
+
+5. Show 3 recommended products/shades.
+
+Use existing product data and `shadeDescriptions`, `shadeColors`, and tags.
+
+Results card must show:
+
+* brand
+* product name
+* recommended shade
+* shade circle
+* price
+* View Product button
+* Add to Bag button
+
+Persist quiz answers in localStorage.
+
+---
+
+## 2. Compare Products
+
+Create:
+
+* `src/context/CompareContext.tsx`
+* `src/pages/CompareProducts.tsx`
+* route: `/compare`
+
+Allow maximum 4 products.
+
+Add "Compare" button on ProductCard and ProductDetail.
+
+Comparison table columns:
+
+* Product
+* Brand
+* Price
+* Rating
+* Category
+* Finish
+* Coverage
+* Skin Type
+* SPF
+* Vegan
+* Cruelty Free
+* Add to Bag
+
+Persist selected products in localStorage.
+
+---
+
+## 3. Complete Your Routine Bundle
+
+On ProductDetail page:
+
+Add section:
+`Complete Your Routine`
+
+Logic:
+
+Foundation:
+
+* Primer
+* Concealer
+* Powder
+* Setting Spray
+
+Skincare:
+
+* Cleanser
+* Toner
+* Serum
+* Moisturizer
+* SPF
+
+Lip:
+
+* Lip Liner
+* Lipstick/Lip Gloss
+* Blush
+
+Perfume:
+
+* Body Lotion
+* Body Mist
+* Shower Gel
+
+Show 3–4 relevant products.
+
+Add button:
+`Add Full Routine to Bag`
+
+Apply bundle discount:
+
+* 3 items = 10% off
+* 4+ items = 15% off
+
+Show original total, discount, and final total.
+
+---
+
+## 4. Amara Rewards
+
+Create:
+
+* `src/pages/Rewards.tsx`
+* route: `/rewards`
+
+Tiers:
+
+Silver:
+
+* 0–499 points
+* 1 point per $1
+* Birthday reward
+
+Gold:
+
+* 500–1499 points
+* 1.25 points per $1
+* Early access
+
+Platinum:
+
+* 1500+ points
+* 1.5 points per $1
+* Free shipping
+* Exclusive gifts
+
+Add points preview in Cart and Checkout:
+
+`You will earn X Amara Points`
+
+Store points locally for now.
+
+---
+
+## 5. Back in Stock Notification
+
+If product stock is 0:
+
+Replace Add to Bag with:
+
+`Notify Me`
+
+Open modal:
+
+* Email
+* WhatsApp number
+* Preferred notification method
+
+Store requests in localStorage.
+
+Show success message:
+`We will notify you when this product is back in stock.`
+
+---
+
+## 6. Order Tracking Page
+
+Create:
+
+* `src/pages/TrackOrder.tsx`
+* route: `/track-order`
+
+Form:
+
+* Order number
+* Email or phone
+
+Mock statuses:
+
+* Order received
+* Processing
+* Packed
+* Shipped
+* Delivered
+
+Show progress timeline with date/time placeholders.
+
+Add Track Order link to footer and account menu.
+
+---
+
+## 7. Mega Search Upgrade
+
+Upgrade Header search.
+
+Search across:
+
+* Product name
+* Brand
+* Category
+* Subcategory
+* Tags
+* Shade names
+* Ingredients
+
+Group results into:
+
+* Products
+* Brands
+* Categories
+
+Show up to 6 instant results.
+
+Keyboard support:
+
+* Arrow up/down
+* Enter
+* Escape
+
+Recent searches saved to localStorage.
+
+---
+
+## 8. Final QA
+
+Verify:
+
+* Shade Finder works
+* Compare supports max 4 items
+* Routine bundle calculates discount correctly
+* Rewards page works
+* Notify Me works
+* Order tracking page works
+* Search groups results correctly
+* Mobile layout works
+* TypeScript has 0 errors
+* Console has 0 errors
+
+Do not remove any existing functionality.

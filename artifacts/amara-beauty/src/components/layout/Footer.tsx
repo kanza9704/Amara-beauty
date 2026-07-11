@@ -53,6 +53,9 @@ export default function Footer() {
               <Link href="/best-sellers" className="text-muted-foreground hover:text-primary transition-colors">{t("bestSellers")}</Link>
               <Link href="/new-arrivals" className="text-muted-foreground hover:text-primary transition-colors">{t("newArrivals")}</Link>
               <Link href="/shade-matching" className="text-muted-foreground hover:text-primary transition-colors">{t("shadeMatching")}</Link>
+              <Link href="/shade-finder" className="text-muted-foreground hover:text-primary transition-colors">Shade Finder Quiz</Link>
+              <Link href="/compare" className="text-muted-foreground hover:text-primary transition-colors">Compare Products</Link>
+              <Link href="/rewards" className="text-muted-foreground hover:text-primary transition-colors">Amara Rewards</Link>
               <Link href="/salon" className="text-muted-foreground hover:text-primary transition-colors">{t("ourSalons")}</Link>
             </nav>
           </div>
@@ -63,6 +66,7 @@ export default function Footer() {
             <nav className="flex flex-col gap-3">
               <Link href="/about" className="text-muted-foreground hover:text-primary transition-colors">{t("aboutUs")}</Link>
               <Link href="/contact" className="text-muted-foreground hover:text-primary transition-colors">{t("contact")}</Link>
+              <Link href="/track-order" className="text-muted-foreground hover:text-primary transition-colors">Track Your Order</Link>
               <Link href="/shipping" className="text-muted-foreground hover:text-primary transition-colors">{t("shippingPolicy")}</Link>
               <Link href="/returns" className="text-muted-foreground hover:text-primary transition-colors">{t("returnPolicy")}</Link>
               <Link href="/privacy" className="text-muted-foreground hover:text-primary transition-colors">{t("privacyPolicy")}</Link>

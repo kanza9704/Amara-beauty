@@ -1,9 +1,10 @@
 import { useState, useCallback } from "react";
 import { Link } from "wouter";
-import { Heart, ShoppingBag, Eye } from "lucide-react";
+import { Heart, ShoppingBag, Eye, GitCompare } from "lucide-react";
 import { Product } from "../data/products";
 import { useCart } from "../contexts/CartContext";
 import { useWishlist } from "../contexts/WishlistContext";
+import { useCompare } from "../contexts/CompareContext";
 import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "../contexts/LanguageContext";
 
@@ -23,13 +24,30 @@ export default function ProductCard({ product, onQuickView }: ProductCardProps) 
   const [hovered, setHovered] = useState(false);
   const { addToCart } = useCart();
   const { isInWishlist, toggleWishlist } = useWishlist();
+  const { addToCompare, removeFromCompare, isInCompare } = useCompare();
   const { toast } = useToast();
   const { t } = useLanguage();
 
   const badge = getBadge(product);
   const inWishlist = isInWishlist(product.id);
+  const inCompare = isInCompare(product.id);
   const hoverImage = product.images?.[1];
   const hasHoverImage = !!hoverImage;
+
+  const handleCompare = useCallback((e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (inCompare) {
+      removeFromCompare(product.id);
+    } else {
+      const added = addToCompare(product);
+      if (!added) {
+        toast({ title: "Compare limit reached", description: "You can compare up to 4 products at once.", variant: "destructive" });
+      } else {
+        toast({ title: "Added to compare", description: `${product.name} added. View at /compare.` });
+      }
+    }
+  }, [addToCompare, removeFromCompare, inCompare, product, toast]);
 
   const handleAddToCart = useCallback((e: React.MouseEvent) => {
     e.preventDefault();
@@ -301,6 +319,23 @@ export default function ProductCard({ product, onQuickView }: ProductCardProps) 
             )}
           </div>
         )}
+
+        {/* Compare button */}
+        <button
+          onClick={handleCompare}
+          style={{
+            marginTop: "8px",
+            display: "flex", alignItems: "center", gap: "5px",
+            background: "none", border: "none", cursor: "pointer", padding: 0,
+            fontSize: "10px", fontWeight: 600, letterSpacing: "0.04em",
+            textTransform: "uppercase",
+            color: inCompare ? "#C8A45D" : "#aaa",
+            transition: "color 0.15s",
+          }}
+        >
+          <GitCompare style={{ width: "11px", height: "11px" }} />
+          {inCompare ? "Added to Compare" : "Compare"}
+        </button>
       </div>
     </div>
   );

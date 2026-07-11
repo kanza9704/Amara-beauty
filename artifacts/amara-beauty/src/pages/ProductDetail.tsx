@@ -77,6 +77,11 @@ export default function ProductDetail() {
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
   const [openTab, setOpenTab] = useState<Tab>("description");
   const [zoomOpen, setZoomOpen] = useState(false);
+  const [notifyModalOpen, setNotifyModalOpen] = useState(false);
+  const [notifyEmail, setNotifyEmail] = useState("");
+  const [notifyPhone, setNotifyPhone] = useState("");
+  const [notifyMethod, setNotifyMethod] = useState<"email" | "whatsapp">("email");
+  const [notifySuccess, setNotifySuccess] = useState(false);
   const touchStartX = useRef<number | null>(null);
   const [selectedSize, setSelectedSize] = useState<{ ml: number; price: number } | null>(
     product?.sizes?.[1] ?? product?.sizes?.[0] ?? null
@@ -164,6 +169,7 @@ export default function ProductDetail() {
   );
   const stockCount  = (idCharSum % 16) + 3;   // 3–18
   const viewerCount = (idCharSum % 75) + 12;  // 12–86
+  const outOfStock  = idCharSum % 11 === 3;   // ~9% of products
 
   // "Complete the Routine" recommendations
   const routineProducts = useMemo((): Product[] => {
@@ -691,21 +697,38 @@ export default function ProductDetail() {
                 }} />
               </div>
 
-              <button
-                onClick={handleAddToCart}
-                style={{
-                  flex: 1, height: "48px",
-                  background: "#1a1a1a", color: "#fff",
-                  border: "none", fontSize: "13px",
-                  fontWeight: 700, letterSpacing: "0.06em",
-                  textTransform: "uppercase", cursor: "pointer",
-                  transition: "background 0.15s",
-                }}
-                onMouseEnter={(e) => { (e.currentTarget as HTMLButtonElement).style.background = "#333"; }}
-                onMouseLeave={(e) => { (e.currentTarget as HTMLButtonElement).style.background = "#1a1a1a"; }}
-              >
-                {t("addToBasket")}
-              </button>
+              {outOfStock ? (
+                <button
+                  onClick={() => { setNotifyModalOpen(true); setNotifySuccess(false); }}
+                  style={{
+                    flex: 1, height: "48px",
+                    background: "#f5f5f5", color: "#555",
+                    border: "1.5px solid #ccc", fontSize: "13px",
+                    fontWeight: 700, letterSpacing: "0.06em",
+                    textTransform: "uppercase", cursor: "pointer",
+                    transition: "background 0.15s",
+                    display: "flex", alignItems: "center", justifyContent: "center", gap: "8px",
+                  }}
+                >
+                  🔔 Notify Me When Back
+                </button>
+              ) : (
+                <button
+                  onClick={handleAddToCart}
+                  style={{
+                    flex: 1, height: "48px",
+                    background: "#1a1a1a", color: "#fff",
+                    border: "none", fontSize: "13px",
+                    fontWeight: 700, letterSpacing: "0.06em",
+                    textTransform: "uppercase", cursor: "pointer",
+                    transition: "background 0.15s",
+                  }}
+                  onMouseEnter={(e) => { (e.currentTarget as HTMLButtonElement).style.background = "#333"; }}
+                  onMouseLeave={(e) => { (e.currentTarget as HTMLButtonElement).style.background = "#1a1a1a"; }}
+                >
+                  {t("addToBasket")}
+                </button>
+              )}
             </div>
 
             {/* Online only + Free returns */}
@@ -924,24 +947,91 @@ export default function ProductDetail() {
         )}
 
         {/* ── Complete the Routine ─────────────────────────── */}
-        {routineProducts.length > 0 && (
-          <div style={{ marginTop: "80px", paddingTop: "56px", borderTop: "1px solid #e5e5e5" }}>
-            <h2 style={{
-              fontSize: "20px", fontWeight: 400, color: "#1a1a1a",
-              marginBottom: "6px", textAlign: "center", letterSpacing: "0.02em",
-            }}>
-              Complete Your Routine
-            </h2>
-            <p style={{ fontSize: "13px", color: "#888", textAlign: "center", margin: "0 0 28px 0" }}>
-              Pair with these to get the full look
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {routineProducts.map((p) => (
-                <ProductCard key={p.id} product={p} />
-              ))}
+        {routineProducts.length > 0 && (() => {
+          const bundleItems = [product, ...routineProducts];
+          const bundleOriginalTotal = bundleItems.reduce((s, p) => s + p.price, 0);
+          const discountPct = bundleItems.length >= 4 ? 15 : bundleItems.length >= 3 ? 10 : 0;
+          const discountAmt = (bundleOriginalTotal * discountPct) / 100;
+          const bundleFinal = bundleOriginalTotal - discountAmt;
+
+          return (
+            <div style={{ marginTop: "80px", paddingTop: "56px", borderTop: "1px solid #e5e5e5" }}>
+              <h2 style={{
+                fontSize: "20px", fontWeight: 400, color: "#1a1a1a",
+                marginBottom: "6px", textAlign: "center", letterSpacing: "0.02em",
+              }}>
+                Complete Your Routine
+              </h2>
+              <p style={{ fontSize: "13px", color: "#888", textAlign: "center", margin: "0 0 28px 0" }}>
+                Pair with these to get the full look
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                {routineProducts.map((p) => (
+                  <ProductCard key={p.id} product={p} />
+                ))}
+              </div>
+
+              {/* Bundle CTA */}
+              <div style={{
+                marginTop: "32px", background: "#fafafa",
+                border: "1px solid #e8e8e8", borderRadius: "10px",
+                padding: "24px 28px",
+              }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "20px" }}>
+                  <div>
+                    <p style={{ fontSize: "13px", fontWeight: 700, color: "#1a1a1a", margin: "0 0 12px", letterSpacing: "0.04em" }}>
+                      Bundle Price — {bundleItems.length} items
+                    </p>
+                    <div style={{ display: "flex", flexDirection: "column", gap: "5px" }}>
+                      <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+                        <span style={{ fontSize: "13px", color: "#aaa", textDecoration: "line-through" }}>
+                          ${bundleOriginalTotal.toFixed(2)}
+                        </span>
+                        {discountPct > 0 && (
+                          <span style={{ fontSize: "12px", fontWeight: 700, color: "#2d7a4a", background: "#e8f5ee", padding: "2px 8px", borderRadius: "10px" }}>
+                            {discountPct}% OFF
+                          </span>
+                        )}
+                      </div>
+                      {discountPct > 0 && (
+                        <p style={{ fontSize: "13px", color: "#888", margin: 0 }}>
+                          You save: ${discountAmt.toFixed(2)}
+                        </p>
+                      )}
+                      <p style={{ fontSize: "22px", fontWeight: 700, color: "#1a1a1a", margin: "4px 0 0", fontFamily: "Georgia, serif" }}>
+                        ${bundleFinal.toFixed(2)}
+                      </p>
+                    </div>
+                  </div>
+                  <button
+                    onClick={() => {
+                      bundleItems.forEach(p => addToCart(p, 1));
+                      toast({
+                        title: "Routine added to bag!",
+                        description: `${bundleItems.length} products added${discountPct > 0 ? ` with ${discountPct}% bundle discount` : ""}.`,
+                        className: "bg-card text-foreground border-border",
+                      });
+                    }}
+                    style={{
+                      background: "#1a1a1a", color: "#fff", border: "none",
+                      padding: "14px 28px", fontSize: "12px", fontWeight: 700,
+                      letterSpacing: "0.08em", textTransform: "uppercase",
+                      cursor: "pointer", borderRadius: "2px", flexShrink: 0,
+                      alignSelf: "flex-end",
+                    }}
+                  >
+                    Add Full Routine to Bag
+                  </button>
+                </div>
+                {discountPct === 0 && bundleItems.length < 3 && (
+                  <p style={{ fontSize: "12px", color: "#aaa", margin: "12px 0 0" }}>
+                    💡 Add 1 more item to unlock 10% off · 2 more for 15% off
+                  </p>
+                )}
+              </div>
             </div>
-          </div>
-        )}
+          );
+        })()}
 
         {/* ── Recently Viewed ──────────────────────────────── */}
         {recentlyViewed.length > 0 && (
@@ -960,6 +1050,129 @@ export default function ProductDetail() {
           </div>
         )}
       </div>
+
+    {/* ── Back in Stock Notification Modal ───────────────────── */}
+    {notifyModalOpen && (
+      <div
+        style={{
+          position: "fixed", inset: 0, zIndex: 9000,
+          background: "rgba(0,0,0,0.55)", display: "flex",
+          alignItems: "center", justifyContent: "center", padding: "24px",
+        }}
+        onClick={() => setNotifyModalOpen(false)}
+      >
+        <div
+          style={{
+            background: "#fff", borderRadius: "12px",
+            padding: "36px 32px", maxWidth: "440px", width: "100%",
+            position: "relative",
+          }}
+          onClick={e => e.stopPropagation()}
+        >
+          <button
+            onClick={() => setNotifyModalOpen(false)}
+            style={{ position: "absolute", top: "14px", right: "16px", background: "none", border: "none", cursor: "pointer", fontSize: "22px", color: "#aaa", lineHeight: 1 }}
+          >×</button>
+
+          {notifySuccess ? (
+            <div style={{ textAlign: "center", padding: "16px 0" }}>
+              <div style={{ fontSize: "48px", marginBottom: "12px" }}>✅</div>
+              <h3 style={{ fontFamily: "Georgia, serif", fontSize: "22px", fontWeight: 400, color: "#1a1a1a", margin: "0 0 8px" }}>
+                You're on the list!
+              </h3>
+              <p style={{ fontSize: "14px", color: "#777", margin: "0 0 20px", lineHeight: 1.6 }}>
+                We'll notify you as soon as <strong>{product.name}</strong> is back in stock.
+              </p>
+              <button
+                onClick={() => setNotifyModalOpen(false)}
+                style={{ background: "#1a1a1a", color: "#fff", border: "none", padding: "12px 28px", fontSize: "12px", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", cursor: "pointer", borderRadius: "2px" }}
+              >
+                Close
+              </button>
+            </div>
+          ) : (
+            <>
+              <p style={{ fontSize: "11px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#C8A45D", margin: "0 0 8px" }}>
+                Out of Stock
+              </p>
+              <h3 style={{ fontFamily: "Georgia, serif", fontSize: "22px", fontWeight: 400, color: "#1a1a1a", margin: "0 0 6px" }}>
+                Notify Me When Back
+              </h3>
+              <p style={{ fontSize: "13px", color: "#888", margin: "0 0 24px", lineHeight: 1.5 }}>
+                We'll let you know as soon as <strong>{product.name}</strong> is restocked.
+              </p>
+
+              {/* Method toggle */}
+              <div style={{ display: "flex", gap: "8px", marginBottom: "18px" }}>
+                {(["email", "whatsapp"] as const).map(m => (
+                  <button
+                    key={m}
+                    onClick={() => setNotifyMethod(m)}
+                    style={{
+                      flex: 1, padding: "9px", border: `1.5px solid ${notifyMethod === m ? "#1a1a1a" : "#e0e0e0"}`,
+                      background: notifyMethod === m ? "#1a1a1a" : "#fff",
+                      color: notifyMethod === m ? "#fff" : "#555",
+                      fontSize: "12px", fontWeight: 700, letterSpacing: "0.05em",
+                      textTransform: "uppercase", cursor: "pointer", borderRadius: "2px",
+                    }}
+                  >
+                    {m === "email" ? "📧 Email" : "📱 WhatsApp"}
+                  </button>
+                ))}
+              </div>
+
+              {notifyMethod === "email" ? (
+                <div style={{ marginBottom: "16px" }}>
+                  <label style={{ fontSize: "11px", fontWeight: 700, letterSpacing: "0.07em", textTransform: "uppercase", color: "#555", display: "block", marginBottom: "8px" }}>
+                    Email Address
+                  </label>
+                  <input
+                    type="email"
+                    value={notifyEmail}
+                    onChange={e => setNotifyEmail(e.target.value)}
+                    placeholder="your@email.com"
+                    style={{ width: "100%", boxSizing: "border-box", border: "1px solid #e0e0e0", borderRadius: "4px", padding: "11px 14px", fontSize: "14px", color: "#1a1a1a", outline: "none" }}
+                  />
+                </div>
+              ) : (
+                <div style={{ marginBottom: "16px" }}>
+                  <label style={{ fontSize: "11px", fontWeight: 700, letterSpacing: "0.07em", textTransform: "uppercase", color: "#555", display: "block", marginBottom: "8px" }}>
+                    WhatsApp Number
+                  </label>
+                  <input
+                    type="tel"
+                    value={notifyPhone}
+                    onChange={e => setNotifyPhone(e.target.value)}
+                    placeholder="+252 65 999 4735"
+                    style={{ width: "100%", boxSizing: "border-box", border: "1px solid #e0e0e0", borderRadius: "4px", padding: "11px 14px", fontSize: "14px", color: "#1a1a1a", outline: "none" }}
+                  />
+                </div>
+              )}
+
+              <button
+                onClick={() => {
+                  const val = notifyMethod === "email" ? notifyEmail : notifyPhone;
+                  if (!val.trim()) return;
+                  setNotifySuccess(true);
+                }}
+                style={{
+                  width: "100%", background: "#1a1a1a", color: "#fff", border: "none",
+                  padding: "14px", fontSize: "12px", fontWeight: 700,
+                  letterSpacing: "0.08em", textTransform: "uppercase",
+                  cursor: "pointer", borderRadius: "2px",
+                }}
+              >
+                Notify Me
+              </button>
+
+              <p style={{ fontSize: "11px", color: "#aaa", textAlign: "center", margin: "12px 0 0" }}>
+                We'll only contact you about this product.
+              </p>
+            </>
+          )}
+        </div>
+      </div>
+    )}
     </div>
   );
 }

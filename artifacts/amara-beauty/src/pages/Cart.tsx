@@ -222,10 +222,25 @@ export default function Cart() {
               </div>
             </div>
 
-            <div className="flex justify-between items-center border-t border-border pt-4 mb-6">
+            <div className="flex justify-between items-center border-t border-border pt-4 mb-4">
               <span className="text-base font-semibold text-foreground">{t("estimatedTotal")}</span>
               <span className="text-2xl text-foreground font-serif">${finalTotal.toFixed(2)}</span>
             </div>
+
+            {/* Amara Rewards points preview */}
+            {items.length > 0 && (
+              <div style={{ background: "#fffbf0", border: "1px solid #f0e0b0", borderRadius: "6px", padding: "12px 16px", marginBottom: "16px", display: "flex", alignItems: "center", gap: "10px" }}>
+                <span style={{ fontSize: "18px" }}>⭐</span>
+                <div>
+                  <p style={{ fontSize: "12px", fontWeight: 700, color: "#8a6200", margin: 0 }}>
+                    You will earn {Math.floor(finalTotal)} Amara Points
+                  </p>
+                  <p style={{ fontSize: "11px", color: "#b8891a", margin: "2px 0 0" }}>
+                    Redeemable on your next order · <a href="/rewards" style={{ color: "#b8891a", fontWeight: 600 }}>View Rewards</a>
+                  </p>
+                </div>
+              </div>
+            )}
 
             <Link
               href="/checkout"

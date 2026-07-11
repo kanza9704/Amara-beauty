@@ -221,13 +221,17 @@ const TRENDING = ["Fenty Beauty Foundation", "COSRX Snail Cream", "Glass skin ro
 // ── Component ────────────────────────────────────────────────────────────────
 
 export default function Header() {
-  const [isScrolled,      setIsScrolled]      = useState(false);
-  const [activeMenu,      setActiveMenu]      = useState<string | null>(null);
-  const [searchOpen,      setSearchOpen]      = useState(false);
-  const [searchQuery,     setSearchQuery]     = useState("");
-  const [mobileOpen,      setMobileOpen]      = useState(false);
-  const [expandedMobile,  setExpandedMobile]  = useState<string | null>(null);
-  const [promoVisible,    setPromoVisible]    = useState(true);
+  const [isScrolled,        setIsScrolled]        = useState(false);
+  const [activeMenu,        setActiveMenu]        = useState<string | null>(null);
+  const [searchOpen,        setSearchOpen]        = useState(false);
+  const [searchQuery,       setSearchQuery]       = useState("");
+  const [mobileOpen,        setMobileOpen]        = useState(false);
+  const [expandedMobile,    setExpandedMobile]    = useState<string | null>(null);
+  const [promoVisible,      setPromoVisible]      = useState(true);
+  const [searchSelectedIdx, setSearchSelectedIdx] = useState(-1);
+  const [recentSearches,    setRecentSearches]    = useState<string[]>(() => {
+    try { return JSON.parse(localStorage.getItem("amara_recent_searches") ?? "[]"); } catch { return []; }
+  });
 
   const menuTimeout    = useRef<ReturnType<typeof setTimeout> | null>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
@@ -251,6 +255,34 @@ export default function Header() {
     if (searchOpen) setTimeout(() => searchInputRef.current?.focus(), 80);
   }, [searchOpen]);
 
+  const searchResults = useMemo(() => {
+    if (searchQuery.length < 2) return { prods: [], brands: [] as string[], categories: [] as string[] };
+    const q = searchQuery.toLowerCase();
+    const prods = products.filter(p =>
+      p.name.toLowerCase().includes(q) ||
+      p.brand.toLowerCase().includes(q) ||
+      p.category.toLowerCase().includes(q) ||
+      (p.subcategory ?? "").toLowerCase().includes(q) ||
+      (p.tags ?? []).some((t: string) => t.toLowerCase().includes(q)) ||
+      (p.shades ?? []).some((s: string) => s.toLowerCase().includes(q)) ||
+      (p.ingredients ?? "").toLowerCase().includes(q)
+    ).slice(0, 6);
+    const allBrands = [...new Set(products.map((p) => p.brand))];
+    const brands = allBrands.filter(b => b.toLowerCase().includes(q)).slice(0, 3);
+    const allCats = [...new Set(products.map((p) => p.category))];
+    const categories = allCats.filter(c => c.toLowerCase().includes(q)).slice(0, 3);
+    return { prods, brands, categories };
+  }, [searchQuery]);
+
+  const saveSearch = (q: string) => {
+    if (!q.trim()) return;
+    setRecentSearches(prev => {
+      const next = [q, ...prev.filter(s => s !== q)].slice(0, 5);
+      localStorage.setItem("amara_recent_searches", JSON.stringify(next));
+      return next;
+    });
+  };
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -258,26 +290,37 @@ export default function Header() {
         setSearchQuery("");
         setActiveMenu(null);
         setMobileOpen(false);
+        setSearchSelectedIdx(-1);
+      }
+      if (!searchOpen) return;
+      const total = searchResults.prods.length + searchResults.brands.length + searchResults.categories.length;
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        setSearchSelectedIdx(i => total > 0 ? (i + 1) % total : -1);
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        setSearchSelectedIdx(i => total > 0 ? (i <= 0 ? total - 1 : i - 1) : -1);
+      } else if (e.key === "Enter" && searchQuery.trim().length >= 2) {
+        e.preventDefault();
+        saveSearch(searchQuery.trim());
+        if (searchSelectedIdx >= 0 && searchSelectedIdx < searchResults.prods.length) {
+          const p = searchResults.prods[searchSelectedIdx];
+          window.location.href = `${import.meta.env.BASE_URL}product/${p.id}`;
+        } else {
+          window.location.href = `${import.meta.env.BASE_URL}shop?q=${encodeURIComponent(searchQuery.trim())}`;
+        }
+        setSearchOpen(false);
+        setSearchQuery("");
+        setSearchSelectedIdx(-1);
       }
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, []);
+  }, [searchOpen, searchQuery, searchResults, searchSelectedIdx]);
 
   const openMenu  = (name: string) => { if (menuTimeout.current) clearTimeout(menuTimeout.current); setActiveMenu(name); };
   const delayClose = () => { menuTimeout.current = setTimeout(() => setActiveMenu(null), 180); };
   const cancelClose = () => { if (menuTimeout.current) clearTimeout(menuTimeout.current); };
-
-  const searchResults = useMemo(() => {
-    if (searchQuery.length < 2) return { prods: [], brands: [] as string[] };
-    const q = searchQuery.toLowerCase();
-    const prods = products.filter(p =>
-      p.name.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q)
-    ).slice(0, 5);
-    const allBrands = [...new Set(products.map(p => p.brand))];
-    const brands = allBrands.filter(b => b.toLowerCase().includes(q)).slice(0, 3);
-    return { prods, brands };
-  }, [searchQuery]);
 
   const currentMenu = activeMenu ? MEGA[activeMenu] : null;
 
@@ -596,6 +639,30 @@ export default function Header() {
               <div style={{ maxWidth: "760px", margin: "20px auto 4px" }}>
                 {searchQuery.length < 2 ? (
                   <div>
+                    {/* Recent searches */}
+                    {recentSearches.length > 0 && (
+                      <div style={{ marginBottom: "20px" }}>
+                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "10px" }}>
+                          <p style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.15em", textTransform: "uppercase", color: "#bbb", margin: 0 }}>
+                            Recent Searches
+                          </p>
+                          <button
+                            onClick={() => { setRecentSearches([]); localStorage.removeItem("amara_recent_searches"); }}
+                            style={{ fontSize: "10px", color: "#bbb", background: "none", border: "none", cursor: "pointer", padding: 0 }}
+                          >
+                            Clear
+                          </button>
+                        </div>
+                        <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
+                          {recentSearches.map((s) => (
+                            <button key={s} onClick={() => setSearchQuery(s)}
+                              style={{ padding: "6px 12px", border: "1px solid #e0e0e0", borderRadius: "2px", fontSize: "12px", color: "#555", background: "#fafafa", cursor: "pointer", display: "flex", alignItems: "center", gap: "5px" }}>
+                              🕐 {s}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    )}
                     <p style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.15em", textTransform: "uppercase", color: "#bbb", margin: "0 0 12px" }}>
                       {t("trendingSearches")}
                     </p>
@@ -610,13 +677,14 @@ export default function Header() {
                   </div>
                 ) : (
                   <div style={{ display: "flex", gap: "40px", flexWrap: "wrap" }}>
+                    {/* Products column */}
                     {searchResults.prods.length > 0 && (
                       <div style={{ flex: "2 1 320px" }}>
                         <p style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.15em", textTransform: "uppercase", color: "#bbb", margin: "0 0 12px" }}>{t("searchProducts")}</p>
-                        {searchResults.prods.map((p) => (
+                        {searchResults.prods.map((p, i) => (
                           <Link key={p.id} href={`/product/${p.id}`}
-                            onClick={() => { setSearchOpen(false); setSearchQuery(""); }}
-                            style={{ display: "flex", alignItems: "center", gap: "12px", padding: "9px 0", textDecoration: "none", borderBottom: "1px solid #f5f5f5" }}>
+                            onClick={() => { saveSearch(searchQuery); setSearchOpen(false); setSearchQuery(""); setSearchSelectedIdx(-1); }}
+                            style={{ display: "flex", alignItems: "center", gap: "12px", padding: "9px 6px", textDecoration: "none", borderBottom: "1px solid #f5f5f5", background: searchSelectedIdx === i ? "#f8f8f8" : "transparent", borderRadius: "4px", transition: "all 0.1s" }}>
                             <img src={p.image} alt={p.name} style={{ width: "40px", height: "40px", objectFit: "cover", background: "#f5f5f5", flexShrink: 0 }} />
                             <div>
                               <p style={{ fontSize: "14px", color: "#1a1a1a", margin: "0 0 2px", fontWeight: 500 }}>{p.name}</p>
@@ -626,25 +694,46 @@ export default function Header() {
                         ))}
                       </div>
                     )}
-                    {searchResults.brands.length > 0 && (
+                    {/* Brands + Categories column */}
+                    {(searchResults.brands.length > 0 || searchResults.categories.length > 0) && (
                       <div style={{ flex: "1 1 180px" }}>
-                        <p style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.15em", textTransform: "uppercase", color: "#bbb", margin: "0 0 12px" }}>{t("searchBrands")}</p>
-                        {searchResults.brands.map((b) => (
-                          <Link key={b} href={`/brand/${b.toLowerCase().replace(/\s+/g, "-")}`}
-                            onClick={() => { setSearchOpen(false); setSearchQuery(""); }}
-                            style={{ display: "flex", alignItems: "center", gap: "10px", padding: "10px 0", textDecoration: "none", borderBottom: "1px solid #f5f5f5" }}>
-                            <div style={{ width: "30px", height: "30px", background: "#f5f5f5", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "11px", fontWeight: 700, color: "#888", flexShrink: 0 }}>
-                              {b.charAt(0)}
-                            </div>
-                            <div>
-                              <p style={{ fontSize: "14px", color: "#1a1a1a", margin: "0 0 1px", fontWeight: 500 }}>{b}</p>
-                              <p style={{ fontSize: "11px", color: "#aaa", margin: 0 }}>{t("viewAllProducts")}</p>
-                            </div>
-                          </Link>
-                        ))}
+                        {searchResults.brands.length > 0 && (
+                          <div style={{ marginBottom: searchResults.categories.length > 0 ? "20px" : "0" }}>
+                            <p style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.15em", textTransform: "uppercase", color: "#bbb", margin: "0 0 12px" }}>{t("searchBrands")}</p>
+                            {searchResults.brands.map((b) => (
+                              <Link key={b} href={`/brand/${b.toLowerCase().replace(/\s+/g, "-")}`}
+                                onClick={() => { saveSearch(searchQuery); setSearchOpen(false); setSearchQuery(""); setSearchSelectedIdx(-1); }}
+                                style={{ display: "flex", alignItems: "center", gap: "10px", padding: "10px 0", textDecoration: "none", borderBottom: "1px solid #f5f5f5" }}>
+                                <div style={{ width: "30px", height: "30px", background: "#f5f5f5", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "11px", fontWeight: 700, color: "#888", flexShrink: 0 }}>
+                                  {b.charAt(0)}
+                                </div>
+                                <div>
+                                  <p style={{ fontSize: "14px", color: "#1a1a1a", margin: "0 0 1px", fontWeight: 500 }}>{b}</p>
+                                  <p style={{ fontSize: "11px", color: "#aaa", margin: 0 }}>{t("viewAllProducts")}</p>
+                                </div>
+                              </Link>
+                            ))}
+                          </div>
+                        )}
+                        {searchResults.categories.length > 0 && (
+                          <div>
+                            <p style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.15em", textTransform: "uppercase", color: "#bbb", margin: "0 0 12px" }}>Categories</p>
+                            {searchResults.categories.map((c) => (
+                              <Link key={c} href={`/shop?category=${encodeURIComponent(c)}`}
+                                onClick={() => { saveSearch(searchQuery); setSearchOpen(false); setSearchQuery(""); setSearchSelectedIdx(-1); }}
+                                style={{ display: "flex", alignItems: "center", gap: "10px", padding: "10px 0", textDecoration: "none", borderBottom: "1px solid #f5f5f5" }}>
+                                <div style={{ width: "30px", height: "30px", background: "#f0f0f0", borderRadius: "4px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "14px", flexShrink: 0 }}>
+                                  🏷️
+                                </div>
+                                <p style={{ fontSize: "14px", color: "#1a1a1a", margin: 0, fontWeight: 500 }}>{c}</p>
+                              </Link>
+                            ))}
+                          </div>
+                        )}
                       </div>
                     )}
-                    {searchResults.prods.length === 0 && searchResults.brands.length === 0 && (
+                    {/* No results */}
+                    {searchResults.prods.length === 0 && searchResults.brands.length === 0 && searchResults.categories.length === 0 && (
                       <p style={{ fontSize: "14px", color: "#888" }}>{t("noResultsFor")} "{searchQuery}"</p>
                     )}
                   </div>
