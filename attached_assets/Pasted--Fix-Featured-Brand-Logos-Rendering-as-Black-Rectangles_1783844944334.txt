@@ -1,0 +1,192 @@
+# Fix Featured Brand Logos Rendering as Black Rectangles
+
+The Featured Brands section is broken after publishing.
+
+Current issue:
+
+* Every brand logo appears as a solid black rectangle.
+* The brand names show correctly underneath.
+* The logo image itself is not visible.
+
+Do not redesign the section. Fix logo rendering only.
+
+## 1. Remove destructive CSS filters
+
+In the BrandCard component, find any logo styles like:
+
+```tsx
+filter: "grayscale(100%) brightness(0)"
+```
+
+or:
+
+```css
+filter: grayscale(100%) brightness(0);
+```
+
+Remove them.
+
+Use:
+
+```tsx
+<img
+  src={logoSrc}
+  alt={`${brandName} logo`}
+  className="h-12 w-full object-contain"
+  style={{
+    maxWidth: "140px",
+    background: "transparent",
+  }}
+/>
+```
+
+Do not apply `brightness(0)` or `invert()`.
+
+---
+
+## 2. Inspect the SVG files
+
+Check every file inside:
+
+```text
+/public/images/brands/
+```
+
+Remove any full-size black background rectangle such as:
+
+```svg
+<rect width="100%" height="100%" fill="#000" />
+```
+
+or:
+
+```svg
+<rect ... fill="black" />
+```
+
+Brand SVGs must use:
+
+* transparent background
+* black/dark text or paths only
+* correct `viewBox`
+
+Example:
+
+```svg
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 240 80"
+  role="img"
+  aria-label="Fenty Beauty"
+>
+  <text
+    x="120"
+    y="48"
+    text-anchor="middle"
+    font-family="Arial, sans-serif"
+    font-size="28"
+    font-weight="700"
+    fill="#111111"
+  >
+    FENTY BEAUTY
+  </text>
+</svg>
+```
+
+Do not add a black rectangle behind the wordmark.
+
+---
+
+## 3. Add a safe fallback
+
+If a logo fails to load, show a clean text wordmark instead.
+
+```tsx
+const [logoFailed, setLogoFailed] = useState(false);
+
+{!logoFailed && logoSrc ? (
+  <img
+    src={logoSrc}
+    alt={`${brandName} logo`}
+    className="h-12 w-full object-contain"
+    onError={() => setLogoFailed(true)}
+  />
+) : (
+  <span className="text-center text-sm font-bold uppercase tracking-wide text-neutral-900">
+    {brandName}
+  </span>
+)}
+```
+
+---
+
+## 4. Fix the card layout
+
+Use:
+
+```tsx
+<Link
+  href={`/shop?brand=${encodeURIComponent(brandName)}`}
+  className="flex min-h-[132px] flex-col items-center justify-center rounded-xl border border-neutral-200 bg-white px-4 py-5 transition duration-300 hover:-translate-y-1 hover:border-[#C8A45D] hover:shadow-lg"
+>
+```
+
+Logo wrapper:
+
+```tsx
+<div className="mb-4 flex h-14 w-full items-center justify-center overflow-hidden bg-white">
+  {/* logo or fallback */}
+</div>
+```
+
+Do not use a dark background on the logo container.
+
+---
+
+## 5. Verify production asset paths
+
+Logo paths must start with:
+
+```text
+/images/brands/
+```
+
+Correct:
+
+```tsx
+const logoSrc = `/images/brands/${slug}.svg`;
+```
+
+Incorrect:
+
+```tsx
+/public/images/brands/${slug}.svg
+```
+
+The browser must not include `/public` in the URL.
+
+---
+
+## 6. Hard refresh and test
+
+After fixing:
+
+* restart the frontend
+* hard refresh the published page
+* verify Aestura
+* Fenty Beauty
+* Huda Beauty
+* Dior
+* Chanel
+* COSRX
+* Beauty of Joseon
+
+Acceptance criteria:
+
+* No black rectangles
+* Logos display clearly on white cards
+* Missing logos fall back to text
+* Cards remain equal height
+* Brand links work
+* TypeScript has 0 errors
+* Console has 0 errors

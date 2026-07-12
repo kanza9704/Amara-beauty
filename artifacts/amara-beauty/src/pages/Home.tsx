@@ -160,6 +160,7 @@ const BRAND_LOGO: Record<string, string> = {
 // ── Brand card helper ──────────────────────────────────────────────────────────
 function BrandCard({ name, href }: { name: string; href: string }) {
   const [hov, setHov] = useState(false);
+  const [logoFailed, setLogoFailed] = useState(false);
   const logoSrc = BRAND_LOGO[name];
 
   return (
@@ -181,19 +182,19 @@ function BrandCard({ name, href }: { name: string; href: string }) {
       onMouseLeave={() => setHov(false)}
     >
       <div style={{
-        width: "100%", height: "48px",
+        width: "100%", height: "56px",
         display: "flex", alignItems: "center", justifyContent: "center",
-        overflow: "hidden",
+        overflow: "hidden", background: "transparent",
       }}>
-        {logoSrc ? (
+        {logoSrc && !logoFailed ? (
           <img
             src={logoSrc}
-            alt={name}
+            alt={`${name} logo`}
+            onError={() => setLogoFailed(true)}
             style={{
-              maxWidth: "100%", maxHeight: "100%",
+              maxWidth: "140px", maxHeight: "100%",
               objectFit: "contain",
-              filter: "grayscale(100%) brightness(0)",
-              transition: "filter 0.2s ease",
+              background: "transparent",
             }}
           />
         ) : (
