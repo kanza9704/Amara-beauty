@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow">
+    <title>Page not found</title>
+  </head>
+  <style>
+    @font-face {
+      font-family: "Gotham-book";
+      src: url(https://assets.sdcdn.io/_fonts/darphin/Gotham/GothamPro-Medium.woff2) format("truetype");
+    }
+    @font-face {
+      font-family: "Gotham-medium";
+      src: url(https://assets.sdcdn.io/_fonts/darphin/Gotham/Gotham-Book.woff2) format("truetype");
+    }
+  </style>
+  <style>
+    html,body{
+      margin: 0;
+      padding: 0;
+      font-family: "Gotham-medium", "Helvetica Neue", Helvetica, sans-serif;
+    }
+    a {
+      color: black;
+    }
+    .main-block {
+      display: flex; 
+      flex-direction: column; 
+      justify-content: center; 
+      align-items: center; 
+      min-height: 100vh; 
+      vertical-align: top; 
+    }
+    .main-block-title{
+      margin-bottom: 1rem; 
+      font-size: 1.5rem;
+      line-height: 2rem; 
+      text-align: center; 
+      text-transform: uppercase; 
+      font-family: "Gotham-book", "Helvetica Neue", Helvetica, sans-serif;
+    }
+    .main-block-text{
+      margin-bottom: 2rem; 
+      width: auto; 
+      text-align: center; 
+
+
+      @media (min-width: 768px) { 
+        width: 30rem;
+      }
+    }
+    .main-block-text a {
+      text-transform: uppercase;
+      text-decoration: underline; 
+    }
+    .main-block-button{
+      padding-top: 0.875rem; 
+      padding-bottom: 0.875rem; 
+      padding-right: 3rem; 
+      padding-left: 3rem; 
+      width: auto; 
+      width: 91.666667%; 
+      font-size: 0.875rem;
+      line-height: 1.25rem; 
+      text-align: center; 
+      color: #ffffff; 
+      text-transform: uppercase; 
+      background-color: #000000; 
+
+
+      @media (min-width: 768px) { 
+        width: auto; 
+      }
+
+    }
+  </style>
+  <body>
+    <div class="main-block">
+      <h2 class="main-block-title">Page not found</h2>
+      <p class="main-block-text">
+        We can't seem to find the page you are looking for.
+      </p>
+      <a
+        class="main-block-button"
+        href="/"
+      >
+        Continue shopping
+      </a>
+    </div>
+    
+  </body>
+</html>
