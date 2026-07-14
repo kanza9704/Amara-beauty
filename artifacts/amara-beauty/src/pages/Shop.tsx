@@ -969,7 +969,7 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
               <button
                 onClick={() => setSidebarOpen(!sidebarOpen)}
                 style={{
-                  display: "flex", alignItems: "center", gap: "7px",
+                  alignItems: "center", gap: "7px",
                   background: "none", border: "1px solid #d9d9d9",
                   padding: "0 16px", height: "44px", cursor: "pointer",
                   fontSize: "11px", fontWeight: 700, color: "#1a1a1a",
