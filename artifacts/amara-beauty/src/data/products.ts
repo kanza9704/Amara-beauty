@@ -313,9 +313,9 @@ export const products: Product[] = [
     images: [
       "/images/fenty-gloss-bomb-closed.jpg",
       "/images/fenty-gloss-bomb-official.png",
-      "/images/fenty-gloss-shade-grid.jpg",
-      "/images/fenty-gloss-before-after-deep.jpg",
       "/images/fenty-gloss-bomb.png",
+      "/images/fenty-gloss-fenty-glow-female-lips.png",
+      "/images/fenty-gloss-shade-grid.jpg",
     ],
     isBestSeller: true,
     description: "The iconic hexagonal Gloss Bomb — a universally flattering, non-sticky formula that plumps and luminizes every lip shade. Infused with shea butter and vitamin E for a cushion-soft feel.",
@@ -345,7 +345,7 @@ export const products: Product[] = [
       "Glass Slipper": "sheer icy shimmer",
     },
     shadeImages: {
-      "Fenty Glow":    ["/images/fenty-gloss-fenty-glow.svg",    "/images/fenty-gloss-bomb-official.png", "/images/fenty-gloss-bomb.png", "/images/fenty-gloss-shade-grid.jpg"],
+      "Fenty Glow":    ["/images/fenty-gloss-fenty-glow.svg",    "/images/fenty-gloss-fenty-glow-female-lips.png"],
       "Fu$$y":         ["/images/fenty-gloss-fussy.svg",         "/images/fenty-gloss-bomb-official.png", "/images/fenty-gloss-bomb.png", "/images/fenty-gloss-shade-grid.jpg"],
       "Hot Cheeks":    ["/images/fenty-gloss-hot-cheeks.svg",    "/images/fenty-gloss-bomb-official.png", "/images/fenty-gloss-bomb.png", "/images/fenty-gloss-shade-grid.jpg"],
       "Hot Chocolit":  ["/images/fenty-gloss-hot-chocolit.svg",  "/images/fenty-gloss-bomb-official.png", "/images/fenty-gloss-bomb.png", "/images/fenty-gloss-shade-grid.jpg"],

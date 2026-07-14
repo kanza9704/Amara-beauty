@@ -1,0 +1,84 @@
+Fix the Fenty Beauty “Gloss Bomb Universal Lip Luminizer” gallery immediately.
+
+Target product:
+- Brand: Fenty Beauty
+- Product: Gloss Bomb Universal Lip Luminizer
+- Shade: Fenty Glow
+- Likely product ID: fenty-3
+
+Current problem:
+One gallery image shows male lips with a visible mustache. Remove that image completely from:
+- product.images
+- shadeImages["Fenty Glow"]
+- any thumbnail, hover-image, lifestyle-image, or gallery mapping that references it
+
+Replacement requirements:
+- Create or add one premium product-specific close-up image of an adult female model’s lips
+- Lips must wear the shimmering rose-nude “Fenty Glow” gloss
+- Clean beauty campaign lighting
+- Natural skin texture
+- Glossy, hydrated lips
+- No facial hair
+- No text overlays
+- No watermark
+- No unrelated product
+- No invented or altered Fenty packaging in the model image
+- Use a local asset path, not a temporary external URL
+
+Save the replacement image as:
+
+/public/images/fenty-gloss-fenty-glow-female-lips.jpg
+
+Update products.ts so the Fenty Glow gallery follows this order:
+
+1. Gloss Bomb product packshot
+2. Applicator/product angle
+3. Gloss texture or smear
+4. Female lips wearing Fenty Glow
+5. Female model beauty image
+6. Lifestyle/product image
+
+Example:
+
+images: [
+  "/images/fenty-gloss-packshot.jpg",
+  "/images/fenty-gloss-applicator.jpg",
+  "/images/fenty-gloss-smear.jpg",
+  "/images/fenty-gloss-fenty-glow-female-lips.jpg",
+  "/images/fenty-gloss-female-model.jpg",
+  "/images/fenty-gloss-lifestyle.jpg",
+],
+
+shadeImages: {
+  "Fenty Glow": [
+    "/images/fenty-gloss-packshot.jpg",
+    "/images/fenty-gloss-applicator.jpg",
+    "/images/fenty-gloss-smear.jpg",
+    "/images/fenty-gloss-fenty-glow-female-lips.jpg",
+    "/images/fenty-gloss-female-model.jpg",
+    "/images/fenty-gloss-lifestyle.jpg",
+  ],
+},
+
+Important:
+- Search products.ts for every occurrence of the old male/mustache image path and remove all occurrences.
+- Do not change product ID, name, price, shade names, reviews, stock, cart logic, wishlist logic, or routing.
+- Do not change Huda Beauty Lip Contour or Fenty Killawatt gallery data unless an image is broken or incorrectly assigned.
+- Keep all galleries product-specific.
+- The first gallery image must remain the product packshot, never a model.
+
+Final verification:
+- Open the Fenty Gloss Bomb PDP
+- Select “Fenty Glow”
+- Confirm the male/mustache image no longer appears in thumbnails, hero, zoom, or lightbox
+- Confirm the new female-lips image appears after the texture image
+- Confirm Huda Lip Contour and Killawatt remain unchanged
+- Run tsc --noEmit
+- Confirm browser console has 0 errors
+
+Report only:
+- old image path removed
+- replacement image path added
+- files changed
+- TypeScript result
+- console result
