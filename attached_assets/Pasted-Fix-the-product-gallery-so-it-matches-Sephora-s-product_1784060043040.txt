@@ -1,0 +1,82 @@
+Fix the product gallery so it matches Sephora's product detail page.
+
+Current problems:
+- Many products use color-circle graphics or shade placeholder images as the FIRST gallery image.
+- Some products show model/lifestyle photos as the hero image.
+- Some products show abstract color balls instead of the actual product.
+
+Requirements:
+
+1. The FIRST image must ALWAYS be the real product packshot.
+   - Foundation → bottle/tube
+   - Lip liner → pencil
+   - Lip gloss → gloss tube
+   - Blush → compact
+   - Bronzer → compact
+   - Perfume → bottle
+   - Skincare → bottle/jar/tube
+
+2. Remove every hero image that is:
+   - color circles
+   - shade balls
+   - SVG placeholders
+   - generated placeholders
+   - abstract swatches
+
+3. Remove any hero image that contains only a person's face.
+   Lifestyle/model images should NEVER be the first image.
+
+4. Gallery order should match Sephora:
+
+Image 1
+→ Product packshot (mandatory)
+
+Image 2
+→ Product at another angle
+
+Image 3
+→ Texture or swatch
+
+Image 4
+→ Model wearing the product
+
+Image 5
+→ Lifestyle/editorial
+
+Image 6+
+→ Campaign, ingredients, comparison charts or videos
+
+5. Every product must have at least 4 real images.
+
+6. Product cards on the Shop page must also use the first packshot image.
+Never use shade circles or placeholders.
+
+7. Specifically fix products like:
+- Huda Lip Contour
+- Fenty Cream Blush
+- Fenty Stunna Lip Paint
+- Fenty Sun Stalk'r Bronzer
+- All products still showing color balls
+- Any product whose first image is a face instead of the product
+
+8. Automatically scan the entire products.ts catalog and detect:
+- *.svg placeholders
+- shade-circle images
+- color-ball images
+- placeholder filenames
+- hero images containing only faces
+
+Replace them with real product packshots from the existing assets.
+If no real packshot exists, download the official packshot from the brand website or Sephora.
+
+9. Do NOT change the PDP layout.
+Only fix gallery content and image ordering.
+
+Goal:
+The entire product gallery should feel identical to Sephora:
+- Packshot first
+- Swatch second/third
+- Model later
+- No color-circle hero images
+- No face-only hero images
+- No placeholder graphics
