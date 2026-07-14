@@ -1,0 +1,142 @@
+Add or update Huda Beauty Easy Blur Natural Airbrush Foundation.
+
+Do not replace or delete the Fenty Beauty foundation.
+Do not create a duplicate Huda product.
+
+Use the existing canonical Huda product ID for Easy Blur, or create one unique ID only if it does not exist.
+
+Product:
+
+Brand:
+Huda Beauty
+
+Name:
+Easy Blur Natural Airbrush Foundation with Niacinamide
+
+Category:
+Makeup
+
+Subcategory:
+Foundation
+
+Price:
+Use the current Amara Beauty catalogue price, or $37 if no price is set.
+
+Important:
+The official Huda and retailer sources currently show different shade counts.
+Do not invent shades, names, codes, undertones, or hex colours.
+
+Verify the current complete shade range from the live official Huda Beauty product page first.
+If the official page exposes 29 shades, use exactly 29.
+If the current official catalogue exposes the expanded 38-shade range, use exactly those verified 38.
+
+For every shade store:
+
+{
+  code: string;
+  name: string;
+  undertone: string;
+  color: string;
+}
+
+Examples of verified Easy Blur naming format include:
+
+- 200 Neutral — Shortbread
+- 255B — Apple Pie
+- 300N — Latte
+- 330N — Butter Pecan
+- 570W — Chocolate Swirl
+
+Do not reuse the previously invented shade list.
+
+Gallery requirements:
+
+1. Product-specific front packshot
+2. Side or 45-degree packshot
+3. Shade-range or swatch image
+4. Model/application image
+5. Texture image, when available
+
+Use only Huda Easy Blur-specific local assets.
+Do not use:
+
+- Fenty foundation images
+- FauxFilter packaging
+- generic black bottles
+- unrelated Huda products
+- AI-generated branded packaging presented as official
+
+Product data structure:
+
+image: correct Easy Blur primary packshot
+
+images: [
+  correct front packshot,
+  correct alternate product view,
+  correct swatch/range image,
+  correct model/application image
+]
+
+shades: verified official shade labels
+
+shadeColors: verified accurate swatch colours
+
+shadeImages: {
+  [shadeLabel]: [
+    shade-specific Easy Blur bottle or swatch,
+    common Easy Blur alternate image,
+    common Easy Blur model/application image
+  ]
+}
+
+PDP requirements:
+
+- Keep the current Amara Beauty layout.
+- Show HUDA BEAUTY above the title.
+- Display the selected shade as:
+  “Color: 200 Neutral — Shortbread”
+- Display all verified shades in a horizontally scrollable selector.
+- Add previous/next controls if shades overflow.
+- Clicking a shade must update:
+  - selected shade label
+  - active swatch
+  - hero image
+  - thumbnails
+  - lightbox
+- Reset selectedImageIndex to 0 after shade selection.
+- Do not render all shades as a huge unbounded grid on desktop.
+
+Shop and search:
+
+- The product must appear under:
+  /shop?category=Makeup&subcategory=Foundation
+- Searching “Huda Beauty Foundation” must return this product.
+- The product card must use the correct Easy Blur packshot.
+- Do not replace Fenty Pro Filt’r in search results or catalogue data.
+
+Final verification:
+
+- no duplicate Huda Easy Blur product
+- no duplicate shade codes
+- no duplicate shade names unless officially verified
+- shade count equals the live verified catalogue
+- all image files exist
+- card image is correct
+- PDP hero is correct
+- thumbnails work
+- shade selector works
+- lightbox works
+- search returns the product
+- TypeScript exits 0
+- browser console has 0 errors
+
+Report:
+
+- canonical product ID used
+- verified shade count
+- full verified shade list
+- source used
+- exact image paths assigned
+- any missing authentic assets
+
+Do not claim the product is complete if authentic product assets or verified shade data are unavailable.

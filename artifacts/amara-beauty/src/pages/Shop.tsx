@@ -68,7 +68,10 @@ const QUICK_PILLS = [
   { label: "SPF",                   special: "spf" },
 ];
 
-// ── Accordion section ──────────────────────────────────────────────────────
+// ── Brand normalizer (case-insensitive matching) ────────────────────────────
+  const normalizeBrand = (value: string) => value.trim().toLowerCase();
+
+  // ── Accordion section ──────────────────────────────────────────────────────
 
 function FilterSection({ label, open, onToggle, children }: {
   label: string; open: boolean; onToggle: () => void; children: React.ReactNode;
@@ -504,7 +507,11 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
     } else if (subcategory !== "all") {
       list = list.filter(p => p.subcategory === subcategory);
     }
-    if (selectedBrands.length > 0) list = list.filter(p => selectedBrands.includes(p.brand));
+    if (selectedBrands.length > 0) {
+        list = list.filter(p =>
+          selectedBrands.some(b => normalizeBrand(b) === normalizeBrand(p.brand))
+        );
+      }
     list = list.filter(p => p.price >= priceRange[0] && p.price <= priceRange[1]);
 
     if (filterVegan)       list = list.filter(p => p.vegan);
@@ -532,14 +539,14 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
       list = list.filter(p => p.sizes && p.sizes.some(s => filterSizes.has(s.ml)));
 
     if (searchText.trim()) {
-      const q = searchText.trim().toLowerCase();
-      list = list.filter(p =>
-        p.name.toLowerCase().includes(q) ||
-        p.brand.toLowerCase().includes(q) ||
-        p.subcategory?.toLowerCase().includes(q) ||
-        p.description?.toLowerCase().includes(q) ||
-        p.tags?.some(t => t.toLowerCase().includes(q))
-      );
+      const words = searchText.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      list = list.filter(p => {
+        const haystack = [
+          p.name, p.brand, p.subcategory, p.description,
+          ...(p.tags ?? [])
+        ].join(' ').toLowerCase();
+        return words.every(w => haystack.includes(w));
+      });
     }
 
     if (sort === "price-low")    list.sort((a, b) => a.price - b.price);
@@ -563,6 +570,7 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
     : defaultFilter === "new-arrivals" ? "New Arrivals"
     : subcategory !== "all" ? subcategory
     : category !== "all" ? category
+    : selectedBrands.length === 1 ? selectedBrands[0]
     : "All Products";
 
   const editorialCopy =
@@ -793,47 +801,101 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
         )}
       </div>
 
-      {/* Quick pills */}
+      {/* Category / Subcategory chip bar */}
       <div style={{
-        display: "flex", alignItems: "center", gap: "8px",
-        padding: "14px 32px", overflowX: "auto",
         borderBottom: "1px solid #efefef",
+        overflowX: "auto",
         scrollbarWidth: "none",
       }}>
-        {QUICK_PILLS.map(pill => {
-          const activeTag = pill.tag ? subcategory === pill.tag : false;
-          const activeSpl = pill.special === "vegan" ? filterVegan
-                          : pill.special === "crueltyFree" ? filterCrueltyFree
-                          : pill.special === "spf" ? filterSPF : false;
-          const active = activeTag || activeSpl;
-
-          const handleClick = () => {
-            if (pill.tag) setSubcategory(activeTag ? "all" : pill.tag);
-            else if (pill.special === "vegan") setFilterVegan(v => !v);
-            else if (pill.special === "crueltyFree") setFilterCrueltyFree(v => !v);
-            else if (pill.special === "spf") setFilterSPF(v => !v);
-          };
-
-          return (
+        {/* Subcategory chips — shown when a category is active */}
+        {subcatsForCat.length > 0 && (
+          <div style={{
+            display: "flex", alignItems: "center", gap: "6px",
+            padding: "12px 32px",
+            borderBottom: "1px solid #f2f2f2",
+          }}>
             <button
-              key={pill.label}
-              onClick={handleClick}
+              onClick={() => setSubcategory("all")}
               style={{
                 flexShrink: 0,
-                padding: "9px 18px",
-                border: `1.5px solid ${active ? "#1a1a1a" : "#d9d9d9"}`,
-                background: active ? "#1a1a1a" : "#fff",
-                color: active ? "#fff" : "#1a1a1a",
+                padding: "8px 16px",
+                border: `1.5px solid ${subcategory === "all" ? "#1a1a1a" : "#d9d9d9"}`,
+                background: subcategory === "all" ? "#1a1a1a" : "#fff",
+                color: subcategory === "all" ? "#fff" : "#1a1a1a",
                 fontSize: "11px", fontWeight: 700,
-                letterSpacing: "0.07em",
+                letterSpacing: "0.06em",
                 cursor: "pointer", transition: "all 0.14s",
                 whiteSpace: "nowrap",
               }}
             >
-              {pill.label}
+              All {category}
             </button>
-          );
-        })}
+            {subcatsForCat.map(sub => {
+              const active = subcategory === sub;
+              return (
+                <button
+                  key={sub}
+                  onClick={() => setSubcategory(active ? "all" : sub)}
+                  style={{
+                    flexShrink: 0,
+                    padding: "8px 16px",
+                    border: `1.5px solid ${active ? "#1a1a1a" : "#d9d9d9"}`,
+                    background: active ? "#1a1a1a" : "#fff",
+                    color: active ? "#fff" : "#1a1a1a",
+                    fontSize: "11px", fontWeight: 700,
+                    letterSpacing: "0.06em",
+                    cursor: "pointer", transition: "all 0.14s",
+                    whiteSpace: "nowrap",
+                  }}
+                >
+                  {sub}
+                </button>
+              );
+            })}
+          </div>
+        )}
+
+        {/* Special filter pills — always visible */}
+        <div style={{
+          display: "flex", alignItems: "center", gap: "8px",
+          padding: "11px 32px",
+        }}>
+          {QUICK_PILLS.map(pill => {
+            const activeTag = pill.tag ? subcategory === pill.tag : false;
+            const activeSpl = pill.special === "vegan" ? filterVegan
+                            : pill.special === "crueltyFree" ? filterCrueltyFree
+                            : pill.special === "spf" ? filterSPF : false;
+            const active = activeTag || activeSpl;
+
+            const handleClick = () => {
+              if (pill.tag) setSubcategory(activeTag ? "all" : pill.tag);
+              else if (pill.special === "vegan") setFilterVegan(v => !v);
+              else if (pill.special === "crueltyFree") setFilterCrueltyFree(v => !v);
+              else if (pill.special === "spf") setFilterSPF(v => !v);
+            };
+
+            return (
+              <button
+                key={pill.label}
+                onClick={handleClick}
+                style={{
+                  flexShrink: 0,
+                  padding: "7px 16px",
+                  border: `1.5px solid ${active ? "#1a1a1a" : "#e0e0e0"}`,
+                  background: active ? "#1a1a1a" : "#fafafa",
+                  color: active ? "#fff" : "#555",
+                  fontSize: "10px", fontWeight: 700,
+                  letterSpacing: "0.07em",
+                  cursor: "pointer", transition: "all 0.14s",
+                  whiteSpace: "nowrap",
+                  borderRadius: "20px",
+                }}
+              >
+                {pill.label}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* Layout */}
@@ -1045,22 +1107,36 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
           {/* Product grid */}
           {filteredProducts.length === 0 ? (
             <div style={{ textAlign: "center", padding: "100px 24px" }}>
-              <p style={{ fontSize: "20px", color: "#888", fontFamily: "Georgia, serif", marginBottom: "8px" }}>
+              <p style={{ fontSize: "22px", color: "#888", fontFamily: "Georgia, serif", marginBottom: "8px" }}>
                 {t("noProductsFound")}
               </p>
-              <p style={{ fontSize: "14px", color: "#aaa", marginBottom: "24px" }}>
-                Try adjusting or clearing your filters.
+              <p style={{ fontSize: "14px", color: "#aaa", marginBottom: "28px", lineHeight: 1.6 }}>
+                Try removing some filters or{category !== "all" ? ` browse all ${category} products` : " browse all products"}.
               </p>
-              <button
-                onClick={clearAll}
-                style={{
-                  padding: "14px 32px", background: "#000", color: "#fff",
-                  border: "none", cursor: "pointer",
-                  fontSize: "13px", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase",
-                }}
-              >
-                {t("clearFilters")}
-              </button>
+              <div style={{ display: "flex", gap: "12px", justifyContent: "center", flexWrap: "wrap" }}>
+                <button
+                  onClick={clearAll}
+                  style={{
+                    padding: "13px 28px", background: "#000", color: "#fff",
+                    border: "none", cursor: "pointer",
+                    fontSize: "12px", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase",
+                  }}
+                >
+                  {t("clearFilters")}
+                </button>
+                {category !== "all" && (
+                  <button
+                    onClick={() => { setSubcategory("all"); setSelectedBrands([]); setPriceRange([0, 500]); setFilterVegan(false); setFilterCrueltyFree(false); setFilterSPF(false); setSkinTypes(new Set()); setSkinConcerns(new Set()); setFinishes(new Set()); setCoverages(new Set()); setUndertones(new Set()); setKeyIngredients(new Set()); setPage(1); }}
+                    style={{
+                      padding: "13px 28px", background: "#fff", color: "#1a1a1a",
+                      border: "1.5px solid #1a1a1a", cursor: "pointer",
+                      fontSize: "12px", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase",
+                    }}
+                  >
+                    View All {category}
+                  </button>
+                )}
+              </div>
             </div>
           ) : (
             <>

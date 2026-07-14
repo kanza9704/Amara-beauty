@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 380" width="280" height="380">
+    <rect width="280" height="380" fill="#f7f4f0"/>
+    <!-- Huda Beauty flat rectangular tube -->
+    <rect x="85" y="95" width="110" height="230" rx="5" fill="#BC7050"/>
+    <!-- cap with gold band (Huda signature) -->
+    <rect x="85" y="68" width="110" height="32" rx="4" fill="#1a0808"/>
+    <rect x="85" y="94" width="110" height="6" rx="0" fill="#D4AF60"/>
+    <!-- shine strip -->
+    <rect x="89" y="99" width="9" height="218" rx="4" fill="white" opacity="0.08"/>
+    <!-- label -->
+    <rect x="91" y="138" width="98" height="112" rx="3" fill="white" opacity="0.88"/>
+    <text x="140" y="159" font-family="serif" font-size="6" fill="#8a1a1a" text-anchor="middle" letter-spacing="1.2">HUDA BEAUTY</text>
+    <line x1="98" y1="165" x2="182" y2="165" stroke="#D4AF60" stroke-width="0.5"/>
+    <text x="140" y="178" font-family="serif" font-size="5.5" fill="#1a0808" text-anchor="middle">Easy Blur</text>
+    <text x="140" y="189" font-family="serif" font-size="5" fill="#1a0808" text-anchor="middle">Natural Airbrush</text>
+    <text x="140" y="200" font-family="serif" font-size="5" fill="#1a0808" text-anchor="middle">Foundation</text>
+    <text x="140" y="218" font-family="sans-serif" font-size="10" font-weight="bold" fill="#1a0808" text-anchor="middle">307N</text>
+    <rect x="113" y="228" width="54" height="10" rx="5" fill="#BC7050" stroke="#9a6a4a" stroke-width="0.5"/>
+    <text x="140" y="248" font-family="sans-serif" font-size="5.5" fill="#5a4444" text-anchor="middle">Golden Milk</text>
+  </svg>

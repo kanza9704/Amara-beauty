@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+    <rect width="400" height="400" fill="#fdf6f0"/>
+    <!-- bottle body -->
+    <rect x="148" y="100" width="104" height="200" rx="12" fill="#e8d5c4"/>
+    <rect x="160" y="88" width="80" height="20" rx="6" fill="#d4b89a"/>
+    <!-- cap -->
+    <rect x="168" y="70" width="64" height="24" rx="8" fill="#8b6a4e"/>
+    <!-- label area -->
+    <rect x="156" y="140" width="88" height="100" rx="4" fill="white" opacity="0.85"/>
+    <!-- brand name -->
+    <text x="200" y="168" font-family="serif" font-size="9" fill="#4a3728" text-anchor="middle" letter-spacing="1">BEAUTY OF JOSEON</text>
+    <!-- divider -->
+    <line x1="165" y1="175" x2="235" y2="175" stroke="#c4a882" stroke-width="0.5"/>
+    <!-- product name -->
+    <text x="200" y="192" font-family="serif" font-size="8.5" fill="#4a3728" text-anchor="middle">Moist &amp; Firm</text>
+    <text x="200" y="205" font-family="serif" font-size="8.5" fill="#4a3728" text-anchor="middle">Toner</text>
+    <!-- peach illustration -->
+    <circle cx="200" cy="227" r="10" fill="#f4a06a" opacity="0.7"/>
+    <path d="M200 217 Q204 214 200 220" stroke="#7d5a3c" stroke-width="1" fill="none"/>
+    <!-- volume -->
+    <text x="200" y="248" font-family="sans-serif" font-size="7" fill="#7d6250" text-anchor="middle">150 ml</text>
+    <!-- peach accent at bottom -->
+    <ellipse cx="200" cy="335" rx="28" ry="8" fill="#f4a06a" opacity="0.15"/>
+  </svg>

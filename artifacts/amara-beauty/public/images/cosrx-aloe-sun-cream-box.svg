@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" fill="none">
+    <rect width="400" height="500" fill="#eef6ee"/>
+    <!-- Box -->
+    <rect x="90" y="130" width="160" height="240" rx="8" fill="#f0f8f0" stroke="#c0d8c0" stroke-width="2"/>
+    <!-- Box top flap -->
+    <rect x="90" y="120" width="160" height="20" rx="4" fill="#d8ecd8" stroke="#b0ceb0" stroke-width="1.5"/>
+    <!-- Box label area -->
+    <rect x="100" y="145" width="140" height="200" rx="4" fill="#e8f4e8"/>
+    <!-- Green stripe -->
+    <rect x="90" y="210" width="160" height="28" fill="#4a8a5a" opacity="0.9"/>
+    <text x="170" y="228" font-family="Arial,sans-serif" font-size="9" font-weight="700" fill="#fff" text-anchor="middle" letter-spacing="1">SPF50+ PA+++</text>
+    <!-- Brand on box -->
+    <text x="170" y="175" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#2a5a3a" text-anchor="middle" letter-spacing="1">COSRX</text>
+    <text x="170" y="192" font-family="Arial,sans-serif" font-size="8" fill="#4a7a5a" text-anchor="middle">ALOE SOOTHING SUN CREAM</text>
+    <!-- Aloe icon on box -->
+    <path d="M150 260 Q170 242 190 260 Q185 285 170 290 Q155 285 150 260Z" fill="#5aaa6a" opacity="0.5"/>
+    <!-- Tube peeking out beside box -->
+    <rect x="255" y="155" width="60" height="180" rx="30" fill="#fff" stroke="#dde8dd" stroke-width="1.5"/>
+    <rect x="256" y="143" width="58" height="24" rx="12" fill="#4a8a5a"/>
+    <rect x="256" y="242" width="58" height="14" fill="#e0f0e0" opacity="0.8"/>
+  </svg>

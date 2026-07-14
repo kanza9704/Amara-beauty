@@ -1,0 +1,195 @@
+Redesign the Product Detail Page to match the premium shopping experience of Sephora while keeping Amara Beauty branding.
+
+DO NOT change:
+- Routing
+- Product data
+- Cart logic
+- Wishlist logic
+- Search
+- Reviews
+- Shade functionality
+
+Only redesign the UI.
+
+=========================
+TOP SECTION
+=========================
+
+Desktop:
+
+Left 55%
+------------
+• Vertical thumbnail gallery
+• Large hero image
+• Zoom button
+• Fullscreen gallery
+• Video thumbnail support
+• Before/After image support
+• Lifestyle images
+• Ingredient image
+• Shade family image
+
+Right 45%
+------------
+Brand
+
+Product Name
+
+★★★★★ Rating
+
+Price
+
+Installment text
+
+Stock
+
+Color selector
+
+Shade swatches
+
+Quantity
+
+Add to Basket
+
+Wishlist
+
+Delivery estimate
+
+Returns
+
+=========================
+GALLERY
+=========================
+
+Support image types:
+
+1. Product packshot
+2. Product open
+3. Swatches
+4. Shade lineup
+5. Lifestyle
+6. Before / After
+7. Texture
+8. Ingredients
+9. Video thumbnail
+
+=========================
+SUNSCREEN PRODUCTS
+=========================
+
+For all sunscreens (Beauty of Joseon, Round Lab, ISDIN, La Roche-Posay, Anua, COSRX etc.)
+
+Add extra gallery images:
+
+• Texture close-up
+• Cream spread
+• On-face application
+• UV protection infographic
+• Packaging front
+• Packaging back
+• Ingredients
+• Lifestyle image
+
+Show:
+
+SPF
+PA rating
+Skin type
+Finish
+White cast
+Water resistant
+Dermatologist tested
+
+=========================
+FOUNDATIONS
+=========================
+
+Show
+
+Shade finder
+
+Undertone
+
+Coverage
+
+Finish
+
+Wear time
+
+Shade swatches
+
+Model photos
+
+Before/After
+
+=========================
+BLUSH
+=========================
+
+Gallery includes
+
+Packshot
+
+Swatch
+
+Cheek application
+
+Shade family
+
+Video thumbnail
+
+=========================
+LIP PRODUCTS
+=========================
+
+Gallery includes
+
+Lip swatches
+
+Texture
+
+On lips
+
+Shade lineup
+
+=========================
+RELATED PRODUCTS
+=========================
+
+Complete Your Routine
+
+Frequently Bought Together
+
+Customers Also Bought
+
+Recently Viewed
+
+=========================
+STYLE
+=========================
+
+Luxury spacing
+
+White background
+
+Black typography
+
+Gold accents only
+
+Soft shadows
+
+Premium cards
+
+Responsive
+
+No overflow
+
+Large images
+
+Fast loading
+
+Keep Amara Beauty identity.
+
+Run TypeScript.
+
+Confirm zero console errors.

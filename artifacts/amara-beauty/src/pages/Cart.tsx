@@ -6,6 +6,7 @@ import { Minus, Plus, X, ArrowRight, Tag, Check, ShoppingBag } from "lucide-reac
 import { useLanguage } from "../contexts/LanguageContext";
 
 const FREE_SHIPPING_THRESHOLD = 75;
+  const getShippingCost = (subtotal: number) => subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : 8;
 const PROMO_CODES: Record<string, number> = {
   AMARA10: 10,
   BEAUTY15: 15,
@@ -33,6 +34,8 @@ export default function Cart() {
 
   const discountAmount = appliedPromo ? (totalPrice * appliedPromo.discount) / 100 : 0;
   const finalTotal = totalPrice - discountAmount;
+    const shippingCost = getShippingCost(finalTotal);
+    const estimatedTotal = finalTotal + shippingCost;
   const shippingProgress = Math.min((finalTotal / FREE_SHIPPING_THRESHOLD) * 100, 100);
   const amountToFree = Math.max(FREE_SHIPPING_THRESHOLD - finalTotal, 0);
 
@@ -224,7 +227,7 @@ export default function Cart() {
 
             <div className="flex justify-between items-center border-t border-border pt-4 mb-4">
               <span className="text-base font-semibold text-foreground">{t("estimatedTotal")}</span>
-              <span className="text-2xl text-foreground font-serif">${finalTotal.toFixed(2)}</span>
+              <span className="text-2xl text-foreground font-serif">${estimatedTotal.toFixed(2)}</span>
             </div>
 
             {/* Amara Rewards points preview */}

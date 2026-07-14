@@ -1,0 +1,87 @@
+/* ProductDetail — premium Sephora-inspired responsive layout */
+
+  .pdp-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 440px);
+    gap: 72px;
+    align-items: start;
+  }
+
+  .pdp-thumb-strip {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 82px;
+    flex-shrink: 0;
+  }
+
+  .pdp-thumb-mobile {
+    display: none;
+  }
+
+  .pdp-shade-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    max-height: 252px;
+    overflow-y: auto;
+    padding-right: 4px;
+    scrollbar-width: thin;
+    scrollbar-color: #e0e0e0 transparent;
+  }
+
+  .pdp-shade-grid::-webkit-scrollbar { width: 4px; }
+  .pdp-shade-grid::-webkit-scrollbar-track { background: transparent; }
+  .pdp-shade-grid::-webkit-scrollbar-thumb { background-color: #e0e0e0; border-radius: 2px; }
+
+  .pdp-add-btn {
+    flex: 1;
+    height: 52px;
+    background: #1a1a1a;
+    color: #fff;
+    border: none;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .pdp-add-btn:hover { background: #333; }
+
+  .pdp-wishlist-btn {
+    width: 100%;
+    height: 46px;
+    background: transparent;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: border-color 0.15s, color 0.15s;
+  }
+
+  @media (max-width: 1024px) {
+    .pdp-grid { grid-template-columns: 1fr; gap: 28px; }
+    .pdp-thumb-strip { display: none; }
+    .pdp-thumb-mobile {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-top: 10px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .pdp-thumb-mobile::-webkit-scrollbar { display: none; }
+    .pdp-add-btn { font-size: 13px; }
+  }
+
+  @media (max-width: 768px) {
+    .pdp-shade-grid { max-height: 200px; }
+  }
+  

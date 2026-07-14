@@ -1,0 +1,300 @@
+Upgrade the global search to a premium Sephora-style search experience.
+
+Do not redesign the rest of the website.
+
+Only improve the search overlay.
+
+====================================================
+1. Premium Search Layout
+====================================================
+
+Desktop:
+
+------------------------------------------------------------
+| Search field                                             |
+------------------------------------------------------------
+
+| Products (left 70%) | Suggestions / Brands (right 30%)  |
+
+Products:
+
+Image
+Brand
+Product name
+Category
+Price
+
+Maximum 6 products.
+
+Right side:
+
+Suggested Searches
+
+Brands
+
+Categories
+
+Popular Searches
+
+Bottom:
+
+Black button:
+
+View All Results →
+
+====================================================
+2. Instant Search
+====================================================
+
+Do not wait for Enter.
+
+Update results while typing.
+
+Examples:
+
+H
+Hu
+Hud
+Huda
+Huda Beauty
+Huda Beauty Foundation
+
+Results should update instantly.
+
+====================================================
+3. Smart Search
+====================================================
+
+Ignore words like:
+
+search
+find
+show
+products
+items
+for
+
+So all of these produce identical results:
+
+Search Huda Beauty Foundation
+
+Find Huda Beauty Foundation
+
+Huda Beauty Foundation
+
+Show Huda Foundation
+
+====================================================
+4. Search Ranking
+====================================================
+
+Highest priority:
+
+1 Brand exact match
+
+2 Product exact match
+
+3 Product starts with query
+
+4 Category match
+
+5 Description
+
+6 Tags
+
+7 Ingredients
+
+====================================================
+5. Brand Suggestions
+====================================================
+
+Searching:
+
+Huda Beauty
+
+should show
+
+Brands
+
+Huda Beauty
+
+Suggestions
+
+Huda Beauty Foundation
+
+Huda Beauty Concealer
+
+Huda Beauty Powder
+
+Huda Beauty Primer
+
+Huda Beauty Blush
+
+Huda Beauty Lip Liner
+
+Huda Beauty Eyeshadow
+
+====================================================
+6. Product Card
+====================================================
+
+Each search result shows:
+
+64x64 image
+
+Brand
+
+Product Name
+
+Subcategory
+
+Price
+
+Hover:
+
+light gray background
+
+Click:
+
+opens Product Detail
+
+====================================================
+7. Recent Searches
+====================================================
+
+Save last 6 searches.
+
+localStorage:
+
+amara_recent_searches
+
+When search box is empty:
+
+Recent Searches
+
+Popular Brands
+
+Fenty Beauty
+
+Huda Beauty
+
+Rare Beauty
+
+COSRX
+
+Beauty of Joseon
+
+Round Lab
+
+====================================================
+8. Keyboard Navigation
+====================================================
+
+Arrow Down
+
+Arrow Up
+
+Enter
+
+Esc closes search
+
+====================================================
+9. Mobile
+====================================================
+
+One column
+
+Sticky search input
+
+Scrollable results
+
+Suggestions below products
+
+====================================================
+10. Highlight Matching Text
+====================================================
+
+Searching:
+
+Huda Found
+
+Shows
+
+HUDA BEAUTY
+
+FauxFilter Foundation
+
+with matching letters highlighted.
+
+====================================================
+11. Better Empty State
+====================================================
+
+Instead of
+
+No results found
+
+show
+
+"No products matched."
+
+Then show
+
+Popular Brands
+
+Trending Products
+
+====================================================
+12. Search Analytics
+====================================================
+
+Track
+
+Most searched brands
+
+Most searched products
+
+using localStorage only.
+
+====================================================
+13. Verify
+
+Search:
+
+Huda Beauty
+
+Huda Beauty Foundation
+
+Huda Beauty Concealer
+
+Fenty Beauty
+
+Fenty Foundation
+
+Rare Beauty Blush
+
+COSRX Toner
+
+Beauty of Joseon
+
+Round Lab Sunscreen
+
+Expected:
+
+Instant results
+
+Correct ranking
+
+Brand suggestions
+
+Category suggestions
+
+Product images
+
+Correct prices
+
+View All Results
+
+0 TypeScript errors
+
+0 Console errors

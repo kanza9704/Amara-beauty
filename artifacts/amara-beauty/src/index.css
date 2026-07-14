@@ -150,3 +150,28 @@
     @apply font-serif font-medium;
   }
 }
+
+  /* ── Auth modal: force white background + dark text on browser autofill ── */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #111111 !important;
+    -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
+    box-shadow: 0 0 0 1000px #ffffff inset !important;
+    caret-color: #111111;
+  }
+  
+  /* Search overlay — mobile single-column */
+  @media (max-width: 768px) {
+    .search-results-grid {
+      grid-template-columns: 1fr !important;
+    }
+    .search-right-col {
+      border-left: none !important;
+      padding-left: 0 !important;
+      margin-top: 24px;
+      border-top: 1px solid #f0f0f0;
+      padding-top: 24px;
+    }
+  }
+  

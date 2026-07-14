@@ -1,0 +1,88 @@
+You are now in Build Mode.
+
+Execute the Sephora-style Product Detail Page redesign immediately.
+
+Do not change product data, routing, cart logic, gallery logic, shade logic, search logic, or checkout logic.
+
+Only improve the PDP layout and styling.
+
+Requirements:
+
+1. Desktop layout
+- Two-column premium layout.
+- Left: vertical thumbnails + large hero image.
+- Right: brand, product title, rating, price, stock, shade selector, quantity, Add to Basket, wishlist.
+- Keep content aligned and spacious.
+- Use the current Amara Beauty header and branding.
+
+2. Product gallery
+- Keep the current validGallery and selectedImage logic.
+- Keep thumbnail click, arrows, zoom, and lightbox working.
+- Large hero must use object-contain.
+- Keep image background white or very light neutral.
+
+3. Product details panel
+Order:
+- Brand
+- Product name
+- Rating and review count
+- Price
+- VAT message
+- Stock/social proof
+- Selected shade label
+- Shade swatches
+- Quantity selector
+- Add to Basket
+- Wishlist
+- Online only
+- Returns
+- Delivery estimate
+
+4. Shade selector
+- Preserve handleShadeSelect.
+- Active shade should have a clear black outer ring.
+- Shade grid should scroll horizontally or wrap neatly.
+- Do not show an excessively tall unbounded grid.
+- Show shade code and name where available.
+
+5. Mobile
+- Stack gallery above product information.
+- Keep thumbnails horizontally scrollable.
+- Full-width Add to Basket button.
+- No horizontal page overflow.
+- Keep the WhatsApp button unobstructed.
+
+6. Styling
+- White background.
+- Black typography.
+- Gold accent only for ratings, focus, or selected states.
+- Premium Sephora-inspired spacing.
+- Do not copy Sephora branding, text, or assets.
+- Preserve Amara Beauty identity.
+
+7. Do not modify:
+- products.ts
+- shade counts
+- product IDs
+- image paths
+- add-to-cart logic
+- wishlist logic
+- lightbox logic
+- search
+- checkout
+
+8. Final verification
+- Run tsc --noEmit
+- Confirm exit code 0
+- Confirm browser console has 0 errors
+- Verify /product/fenty-1
+- Verify Huda Easy Blur PDP
+- Verify Lip Contour PDP
+- Verify mobile layout
+
+Report only:
+- files changed
+- TypeScript result
+- console result
+- pages verified
+- any remaining visual issue

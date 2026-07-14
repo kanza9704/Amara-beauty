@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" fill="none">
+    <rect width="400" height="500" fill="#f9f5f2"/>
+    <!-- Open compact left half (lid) -->
+    <rect x="50" y="120" width="140" height="200" rx="12" fill="#e8ddd5" stroke="#c8b8ac" stroke-width="2" transform="rotate(-15,120,220)"/>
+    <rect x="62" y="132" width="116" height="172" rx="8" fill="#d8cec5" transform="rotate(-15,120,220)"/>
+    <!-- Brand text on lid -->
+    <text x="90" y="228" font-family="Georgia,serif" font-size="9" fill="#8a7a70" text-anchor="middle" letter-spacing="2" transform="rotate(-15,90,228)" font-style="italic">FENTY BEAUTY</text>
+    <!-- Right half (tray with papers) -->
+    <rect x="210" y="130" width="150" height="200" rx="12" fill="#f0e8e0" stroke="#c8b8ac" stroke-width="2"/>
+    <!-- Paper sheets fanned -->
+    <rect x="222" y="150" width="126" height="160" rx="6" fill="#fff" opacity="0.6"/>
+    <rect x="222" y="155" width="126" height="8" rx="2" fill="#fff" opacity="0.95"/>
+    <rect x="222" y="167" width="126" height="8" rx="2" fill="#fff" opacity="0.9"/>
+    <rect x="222" y="179" width="126" height="8" rx="2" fill="#fff" opacity="0.85"/>
+    <rect x="222" y="191" width="126" height="8" rx="2" fill="#fff" opacity="0.8"/>
+    <rect x="222" y="203" width="126" height="8" rx="2" fill="#fff" opacity="0.75"/>
+    <rect x="222" y="215" width="126" height="8" rx="2" fill="#fff" opacity="0.7"/>
+    <rect x="222" y="227" width="126" height="8" rx="2" fill="#fff" opacity="0.65"/>
+    <rect x="222" y="239" width="126" height="8" rx="2" fill="#fff" opacity="0.6"/>
+    <!-- "Perfects Skin" badge -->
+    <circle cx="285" cy="356" r="24" fill="#e0d4c8"/>
+    <text x="285" y="352" font-family="Arial,sans-serif" font-size="7" fill="#7a6a60" text-anchor="middle">OIL</text>
+    <text x="285" y="362" font-family="Arial,sans-serif" font-size="7" fill="#7a6a60" text-anchor="middle">CONTROL</text>
+    <!-- Label -->
+    <text x="200" y="450" font-family="Arial,sans-serif" font-size="9" fill="#a09080" text-anchor="middle" letter-spacing="2">INVISIMATTE — OPEN</text>
+  </svg>

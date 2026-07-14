@@ -402,3 +402,57 @@ id = "oXdkAwTjwQlR-mnrjlhQM"
 uri = "file://artifacts/amara-beauty/public/images/hero-editorial.png"
 type = "image"
 title = "generated_image"
+
+[[generated]]
+id = "0vrVpzbkUxKOBrbnokjr5"
+uri = "file://artifacts/amara-beauty/public/images/fenty-cheeks-out-packshot.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "koG049yljRbLUHQ25I5p8"
+uri = "file://artifacts/amara-beauty/public/images/fenty-killawatt-packshot.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "AiQ_gSHLfPmT5gPaf5PQo"
+uri = "file://artifacts/amara-beauty/public/images/fenty-fdn-packshot.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "CQpkoMYp36J0rJVlpcfQl"
+uri = "file://artifacts/amara-beauty/public/images/fenty-fdn-angle.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "OzhRrgyZ8_MBximR_d1Lj"
+uri = "file://artifacts/amara-beauty/public/images/fenty-fdn-texture.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "0oYwV_oXU9_WO7nAGsGUZ"
+uri = "file://artifacts/amara-beauty/public/images/fenty-fdn-lineup.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "f-0K2J1HSSVcLhOV144Vy"
+uri = "file://artifacts/amara-beauty/public/images/fenty-fdn-model.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "0IXVbvihHDV_PHPNURXov"
+uri = "file://artifacts/amara-beauty/public/images/fenty-fdn-before-after.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "KThX_sAJHfVMMSvl0z4t1"
+uri = "file://artifacts/amara-beauty/public/images/fenty-fdn-lifestyle.png"
+type = "image"
+title = "generated_image"

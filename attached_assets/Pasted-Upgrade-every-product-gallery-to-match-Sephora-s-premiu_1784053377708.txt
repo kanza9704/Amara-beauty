@@ -1,0 +1,191 @@
+Upgrade every product gallery to match Sephora's premium gallery experience.
+
+This is now the gallery standard for the entire website.
+
+For every product use ONLY official brand images.
+
+Gallery order:
+
+1. Official product packshot
+2. Alternate product angle
+3. Lifestyle / campaign image
+4. Arm swatches
+5. Shade guide (Fair / Medium / Tan / Deep if available)
+6. Model wearing the product
+7. Texture / smear
+8. Packaging or ingredient image
+9. Video thumbnail (if available)
+
+Requirements:
+
+• Large hero image
+• Vertical thumbnails
+• Clicking thumbnails updates hero
+• Same gallery opens in lightbox
+• White background
+• object-fit: contain
+• High resolution images only
+
+Never use:
+
+❌ SVG circles
+❌ Placeholder graphics
+❌ AI product illustrations
+❌ Generic color balls
+❌ Wrong product photos
+❌ Different brand assets
+
+================================================
+
+FOUNDATIONS
+
+Gallery:
+
+• Bottle packshot
+• Bottle angle
+• Shade lineup
+• Arm swatches
+• Before / After
+• Models
+• Texture
+• Lifestyle
+
+================================================
+
+BRONZERS
+
+Gallery:
+
+• Closed compact
+• Open compact
+• Lifestyle campaign
+• Arm swatches
+• Fair / Medium / Tan / Deep shade guide
+• Model wearing bronzer
+• Texture close-up
+
+Exactly like Sephora.
+
+================================================
+
+BLUSH
+
+Gallery:
+
+• Closed compact
+• Open compact
+• Model
+• Arm swatches
+• Texture
+• Lifestyle
+
+================================================
+
+HIGHLIGHTER
+
+Gallery:
+
+• Compact
+• Open compact
+• Glow swatches
+• Model
+• Lifestyle
+
+================================================
+
+LIPSTICK
+
+Gallery:
+
+• Packshot
+• Open lipstick
+• Smear
+• Lips
+• Model
+• Shade lineup
+• Lifestyle
+
+================================================
+
+LIP GLOSS
+
+Gallery:
+
+• Tube
+• Applicator
+• Gloss texture
+• Lips
+• Model
+• Lifestyle
+
+================================================
+
+LIP LINER
+
+Gallery:
+
+• Pencil
+• Pencil tip
+• Swatches
+• Lip outline
+• Finished lips
+• Model
+
+================================================
+
+EYESHADOW
+
+Gallery:
+
+• Closed palette
+• Open palette
+• Arm swatches
+• Eye look
+• Texture
+• Lifestyle
+
+================================================
+
+MASCARA
+
+Gallery:
+
+• Tube
+• Brush
+• Before / After
+• Eye close-up
+• Model
+• Lifestyle
+
+================================================
+
+SKINCARE
+
+Gallery:
+
+• Front packshot
+• Back packaging
+• Texture
+• Ingredients
+• Model
+• Lifestyle
+• Clinical result
+
+================================================
+
+SUNSCREEN
+
+Gallery:
+
+• Product packshot
+• Texture
+• Applied on skin
+• Model outdoors
+• UV protection illustration
+• Lifestyle
+
+================================================
+
+Every product must have a premium Sephora-quality gallery.
+
+The gallery should tell the complete product story using official images only.

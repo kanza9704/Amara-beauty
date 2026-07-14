@@ -6,6 +6,9 @@ import { useToast } from "@/hooks/use-toast";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLanguage } from "../contexts/LanguageContext";
 
+const FREE_SHIPPING_THRESHOLD = 75;
+const getShippingCost = (subtotal: number) => subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : 8;
+
 const PAYMENT_METHODS = [
   { id: "zaad", name: "ZAAD" },
   { id: "edahab", name: "eDahab" },
@@ -16,6 +19,8 @@ const PAYMENT_METHODS = [
 
 export default function Checkout() {
   const { items, totalPrice, clearCart } = useCart();
+  const shipping = getShippingCost(totalPrice);
+  const orderTotal = totalPrice + shipping;
   const [, setLocation] = useLocation();
   const { toast } = useToast();
   const { t } = useLanguage();
@@ -207,7 +212,7 @@ export default function Checkout() {
                           />
                         </div>
                         <div className="text-center my-2">
-                          <span className="text-3xl font-serif text-foreground">Total: ${totalPrice.toFixed(2)} USD</span>
+                          <span className="text-3xl font-serif text-foreground">Total: ${orderTotal.toFixed(2)} USD</span>
                         </div>
                         <p className="text-sm text-center text-muted-foreground mb-2 italic">
                           Riix badhanka si aad u ogaato codsiga lacag bixinta
@@ -279,7 +284,7 @@ export default function Checkout() {
                         </motion.div>
                         <h3 className="text-2xl font-serif text-foreground">{t("paymentConfirmedTitle")}</h3>
                         <p className="text-sm text-muted-foreground">
-                          Your {paymentMethod === "zaad" ? "ZAAD" : "eDahab"} payment of ${totalPrice.toFixed(2)} has been verified.
+                          Your {paymentMethod === "zaad" ? "ZAAD" : "eDahab"} payment of ${orderTotal.toFixed(2)} has been verified.
                         </p>
                       </motion.div>
                     )}
@@ -337,11 +342,11 @@ export default function Checkout() {
               </div>
               <div className="flex justify-between items-center mb-4 text-muted-foreground text-sm">
                 <span>{t("shipping")}</span>
-                <span>$0.00</span>
+                <span className={shipping === 0 ? "text-green-600 font-medium" : ""}>{shipping === 0 ? "Free" : `${shipping.toFixed(2)}`}</span>
               </div>
               <div className="flex justify-between items-center">
                 <span className="text-lg text-foreground font-medium">{t("total")}</span>
-                <span className="text-2xl text-foreground font-serif">${totalPrice.toFixed(2)}</span>
+                <span className="text-2xl text-foreground font-serif">${orderTotal.toFixed(2)}</span>
               </div>
             </div>
 

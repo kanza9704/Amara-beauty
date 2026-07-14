@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useLanguage } from "../contexts/LanguageContext";
 
 const FREE_SHIPPING_THRESHOLD = 75;
+  const getShippingCost = (subtotal: number) => subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : 8;
 const PROMO_CODES: Record<string, number> = {
   AMARA10: 10,
   BEAUTY15: 15,
@@ -45,7 +46,8 @@ export default function CartDrawer() {
 
   const discountAmount = appliedPromo ? (totalPrice * appliedPromo.discount) / 100 : 0;
   const finalTotal = totalPrice - discountAmount;
-  const shippingProgress = Math.min((finalTotal / FREE_SHIPPING_THRESHOLD) * 100, 100);
+  const shippingCost = getShippingCost(finalTotal);
+    const shippingProgress = Math.min((finalTotal / FREE_SHIPPING_THRESHOLD) * 100, 100);
   const amountToFree = Math.max(FREE_SHIPPING_THRESHOLD - finalTotal, 0);
 
   const cartProductIds = new Set(items.map(i => i.product.id));
@@ -417,7 +419,7 @@ export default function CartDrawer() {
                     <div style={{ display: "flex", justifyContent: "space-between" }}>
                       <span style={{ fontSize: "13px", color: "#888" }}>{t("shipping")}</span>
                       <span style={{ fontSize: "13px", color: amountToFree <= 0 ? "#1a6b45" : "#888" }}>
-                        {amountToFree <= 0 ? t("free") : "From $5"}
+                        {amountToFree <= 0 ? t("free") : `${shippingCost.toFixed(2)}`}
                       </span>
                     </div>
                     <div style={{
@@ -426,7 +428,7 @@ export default function CartDrawer() {
                     }}>
                       <span style={{ fontSize: "14px", fontWeight: 600, color: "#1a1a1a" }}>{t("estimatedTotal")}</span>
                       <span style={{ fontSize: "17px", fontWeight: 700, color: "#1a1a1a", fontFamily: "Georgia, serif" }}>
-                        ${finalTotal.toFixed(2)}
+                        ${(finalTotal + shippingCost).toFixed(2)}
                       </span>
                     </div>
                   </div>

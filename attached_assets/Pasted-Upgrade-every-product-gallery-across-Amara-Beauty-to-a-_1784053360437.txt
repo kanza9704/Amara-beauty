@@ -1,0 +1,150 @@
+Upgrade every product gallery across Amara Beauty to a premium Sephora-style gallery.
+
+Do not redesign the whole website.
+
+Do not change:
+- product IDs
+- routes
+- cart logic
+- wishlist logic
+- search logic
+- checkout logic
+- prices
+- stock
+- reviews
+- shade counts
+
+Update only:
+- product gallery data
+- ProductDetail gallery rendering
+- product-specific gallery styling
+- fallbacks for missing assets
+
+====================================================
+1. APPLY TO ALL PRODUCTS
+====================================================
+
+Every product must have a complete gallery with these image types:
+
+1. Product packshot
+2. Alternate product angle
+3. Model/application image
+4. Swatch image
+5. Product texture
+6. Lifestyle image
+7. Packaging or ingredient image
+8. Optional video thumbnail
+
+Every product must use product-specific images only.
+
+Do not reuse unrelated images between products.
+
+====================================================
+2. STANDARD GALLERY STRUCTURE
+====================================================
+
+Use this gallery order:
+
+images: [
+  product packshot,
+  alternate angle,
+  model or application image,
+  swatch image,
+  texture image,
+  lifestyle image,
+  packaging or ingredient image,
+]
+
+The first image must always be the correct product packshot.
+
+Never use:
+- SVG color circles as hero images
+- generic black bottles
+- another product’s image
+- another brand’s image
+- unrelated model images
+- AI-generated branded packaging presented as official
+- empty strings
+- broken URLs
+
+====================================================
+3. PRODUCT TYPE RULES
+====================================================
+
+FOUNDATION
+
+Gallery must include:
+- front bottle packshot
+- angled bottle
+- shade lineup
+- swatch or texture
+- model before/after
+- model application
+- lifestyle image
+
+Do not use illustrated or cartoon bottles.
+
+LIPSTICK / LIQUID LIPSTICK
+
+Gallery must include:
+- real lipstick or tube packshot
+- open product
+- smear texture
+- lips wearing the shade
+- model image
+- shade lineup
+- lifestyle image
+
+LIP LINER
+
+Gallery must include:
+- pencil packshot
+- sharpened tip or open pencil
+- liner texture
+- lip outline application
+- finished lips
+- model image
+- shade lineup
+
+LIP GLOSS / LIP OIL
+
+Gallery must include:
+- gloss tube packshot
+- applicator
+- glossy texture
+- lips wearing the gloss
+- model image
+- shade lineup
+- lifestyle image
+
+BRONZER / BLUSH / HIGHLIGHTER / POWDER / CONTOUR
+
+Gallery must include:
+- closed compact
+- open compact
+- model shade guide: Fair / Medium / Tan / Deep
+- arm swatches
+- face application
+- product texture
+- lifestyle image
+
+Do not use large color spheres or circles as hero images.
+
+EYESHADOW
+
+Gallery must include:
+- closed palette
+- open palette
+- palette close-up
+- eye look on model
+- arm swatches
+- texture close-up
+- lifestyle image
+
+MASCARA
+
+Gallery must include:
+- tube packshot
+- wand close-up
+- brush detail
+- eye before/after

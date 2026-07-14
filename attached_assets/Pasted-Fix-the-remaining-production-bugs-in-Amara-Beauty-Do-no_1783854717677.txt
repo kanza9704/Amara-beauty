@@ -1,0 +1,141 @@
+Fix the remaining production bugs in Amara Beauty.
+
+Do not redesign the site. Make targeted logic and data fixes only.
+
+1. Fix free shipping logic everywhere
+
+Current problem:
+- Promo bar says free shipping on orders over $75.
+- Checkout gives $0 shipping for a $20 order.
+
+Create one shared constant:
+
+const FREE_SHIPPING_THRESHOLD = 75;
+
+Create one shared shipping calculator:
+
+const getShippingCost = (subtotal: number) => {
+  if (subtotal >= FREE_SHIPPING_THRESHOLD) return 0;
+  return 8;
+};
+
+Use the same logic in:
+- CartDrawer
+- Cart page
+- Checkout
+- Order summary
+- Shipping progress bar
+
+Expected:
+- $20 subtotal → $8 shipping
+- $74 subtotal → $8 shipping
+- $75 subtotal → free shipping
+- $100 subtotal → free shipping
+
+Also show:
+“Add $X more for free shipping”
+when subtotal is below $75.
+
+2. Fix checkout totals
+
+Use:
+
+const shipping = getShippingCost(subtotal);
+const total = subtotal - discount + shipping;
+
+Do not hardcode shipping as 0.
+
+3. Fix duplicate product card images
+
+Current issue:
+Multiple different products show the same generic black bottle image.
+
+Audit src/data/products.ts and correct the primary image for every affected product.
+
+At minimum fix:
+- Pro Filt'r Soft Matte Longwear Foundation
+- Pro Filt'r Hydrating Longwear Foundation
+- Gloss Bomb Universal Lip Luminizer
+- Stunna Lip Paint Longwear Fluid Lip Color
+- Lip Contour 2.0 Longwear Lip Liner
+- Pro Filt'r Setting Powder
+
+Each product must use its own product-specific primary image.
+
+Do not reuse one black luxury bottle for unrelated products.
+
+4. Fix product gallery image mapping
+
+For each product:
+
+image = correct primary card image
+
+images = [
+  correct hero packshot,
+  correct second angle,
+  correct texture or swatch,
+  correct lifestyle image
+]
+
+Do not mix assets from other product types.
+
+Examples:
+- Lip liner must show a pencil.
+- Lip gloss must show a gloss tube.
+- Lipstick must show the correct lipstick vial.
+- Foundation must show a foundation bottle.
+- Setting powder must show a powder jar.
+
+5. Fix ProductCard fallback behavior
+
+If a product image fails, do not fall back to the generic black bottle.
+
+Use a neutral placeholder:
+
+/images/product-placeholder.svg
+
+Example:
+
+<img
+  src={product.image}
+  alt={`${product.brand} ${product.name}`}
+  onError={(e) => {
+    e.currentTarget.onerror = null;
+    e.currentTarget.src = "/images/product-placeholder.svg";
+  }}
+/>
+
+6. Fix hero image fallback
+
+In ProductDetail.tsx, use the selected gallery image only.
+
+If it fails:
+- try the next valid image
+- then use product-placeholder.svg
+
+Never fall back to another product’s image.
+
+7. Verify these exact pages
+
+- /shop?category=Makeup
+- Lip Contour 2.0 Longwear Lip Liner PDP
+- Pro Filt'r Soft Matte Foundation PDP
+- Gloss Bomb PDP
+- Stunna Lip Paint PDP
+- Pro Filt'r Setting Powder PDP
+- Checkout with $20 subtotal
+- Checkout with $75 subtotal
+
+Acceptance criteria:
+
+- $20 order is not free shipping
+- $75+ order gets free shipping
+- Totals are correct
+- No unrelated products share the same black bottle image
+- Lip liner shows a pencil
+- Gloss shows a gloss tube
+- Foundation shows foundation packaging
+- Powder shows powder packaging
+- No broken images
+- TypeScript has 0 errors
+- Console has 0 errors

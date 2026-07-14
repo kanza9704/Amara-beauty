@@ -1,0 +1,228 @@
+Continue the complete Amara Beauty production QA.
+
+Do not stop after testing the home page.
+
+Split the test into focused sections if needed, but finish every section before reporting.
+
+Test all of the following:
+
+1. Home Page
+- Hero carousel
+- Previous/next arrows
+- Slide dots
+- Shop Now buttons
+- Featured Brands
+- Category cards
+- Best Sellers
+- Makeup Collection
+- Korean Skincare
+- Fragrance
+- Body Care
+- Recently Viewed
+- Beauty Quiz
+- Footer links
+- WhatsApp button
+
+2. Global Search
+Test:
+- Huda Beauty
+- Huda Beauty Foundation
+- Huda Beauty Concealer
+- Fenty Beauty
+- Fenty Foundation
+- Rare Beauty Blush
+- COSRX Toner
+- Beauty of Joseon
+- Round Lab Sunscreen
+
+Verify:
+- instant results
+- correct ranking
+- correct product images
+- correct prices
+- suggestions
+- brand links
+- category links
+- View All Results
+- recent searches
+- keyboard navigation
+- empty state
+- mobile layout
+
+3. Shop Page
+Test:
+- category filters
+- subcategory filters
+- brand filters
+- price filter
+- sorting
+- pagination
+- search field
+- Clear All
+- product count
+- wishlist
+- compare
+- quick view
+- add to bag
+
+Verify URL query parameters continue working after refresh.
+
+4. Product Detail Pages
+Test at minimum:
+- /product/fenty-1
+- /product/fenty-2
+- /product/fenty-4
+- /product/fenty-12
+- /product/huda-4
+- /product/rare-1
+- /product/cosrx-1
+- Round Lab sunscreen PDP
+
+Verify:
+- hero image visible
+- thumbnails work
+- arrows work
+- lightbox works
+- shade selection changes hero
+- active thumbnail sync
+- selected shade label updates
+- add to basket
+- wishlist
+- quantity selector
+- tabs
+- delivery estimate
+- related products
+- complete your routine
+- recently viewed
+
+5. Product Image Audit
+Verify:
+- no black generic bottle on unrelated products
+- no cross-brand images
+- no broken image paths
+- no blank hero images
+- no incorrect fallback images
+- product cards and PDP galleries match the correct product
+
+6. Cart
+Test:
+- add item
+- remove item
+- increase quantity
+- decrease quantity
+- promo codes
+- shipping progress bar
+- subtotal
+- discount
+- shipping
+- total
+
+Shipping rules:
+- subtotal $20 → shipping $8
+- subtotal $74 → shipping $8
+- subtotal $75 → free shipping
+- subtotal $100 → free shipping
+
+7. Checkout
+Test:
+- shipping form validation
+- city selector
+- address details
+- payment method selection
+- order summary
+- shipping calculation
+- total calculation
+- Place Order button
+
+Verify:
+total = subtotal - discount + shipping
+
+8. Authentication
+Test:
+- Sign In modal
+- Create Account
+- browser autofill
+- visible email text
+- visible password dots
+- show/hide password
+- empty-field validation
+- successful demo sign-in if supported
+- Sign Out
+- session persistence
+
+9. Wishlist
+Test:
+- add product
+- remove product
+- move to bag
+- persistence after refresh
+
+10. Compare
+Test:
+- add products to compare
+- remove products
+- compare page layout
+- prevent duplicate compare items
+
+11. Responsive QA
+Test:
+- desktop
+- tablet
+- mobile
+
+Verify:
+- no horizontal overflow
+- mobile navigation
+- search overlay
+- product gallery swipe
+- sticky controls
+- cart drawer
+- checkout layout
+- footer layout
+
+12. Accessibility
+Verify:
+- keyboard navigation
+- visible focus states
+- alt text on images
+- labels for form fields
+- buttons have accessible names
+- modal close buttons work with keyboard
+- Esc closes overlays
+
+13. Technical QA
+Verify:
+- TypeScript exits with code 0
+- browser console has 0 errors
+- no React warnings
+- no 404 image requests
+- no failed API requests
+- no duplicate product IDs
+- no duplicate product names
+- no missing required product fields
+
+At the end, return one final table:
+
+Section | Status | Issues Found | Notes
+
+Use only:
+PASS
+FAIL
+BLOCKED
+
+Then provide:
+
+Critical issues
+High-priority issues
+Medium-priority issues
+Low-priority polish
+
+Do not claim Production Ready unless every critical flow passes.
+
+Final line must be exactly one of:
+
+✅ Amara Beauty Production QA PASSED
+
+or
+
+❌ Amara Beauty Production QA FAILED

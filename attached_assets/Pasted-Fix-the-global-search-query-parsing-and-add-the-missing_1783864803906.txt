@@ -1,0 +1,131 @@
+Fix the global search query parsing and add the missing Huda Beauty products.
+
+Do not redesign the search overlay.
+
+## 1. Remove search command words
+
+Current bug:
+
+Typing:
+
+Search Huda Beauty Foundation
+
+returns no results because the word "search" is treated as a required product token.
+
+Update normalizeSearch:
+
+const normalizeSearch = (value: string) =>
+  value
+    .toLowerCase()
+    .replace(/[#'’\-_/]/g, " ")
+    .replace(/\b(search|find|show|for|products?|items?)\b/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+Expected normalization:
+
+"Search Huda Beauty Foundation"
+→ "huda beauty foundation"
+
+"Find Fenty Beauty products"
+→ "fenty beauty"
+
+"Show COSRX Toner"
+→ "cosrx toner"
+
+## 2. Do not require command words
+
+Token matching must use only the normalized query:
+
+const queryTokens = normalizeSearch(searchQuery)
+  .split(" ")
+  .filter(Boolean);
+
+const productResults = products.filter((product) => {
+  const searchableText = getProductSearchText(product);
+
+  return queryTokens.every((token) =>
+    searchableText.includes(token)
+  );
+});
+
+## 3. Add missing Huda Beauty products
+
+The search can only return products that exist in product data.
+
+Audit src/data/products.ts and add the missing Huda Beauty products shown in the reference list, including:
+
+- Easy Blur Silicone-Free Smoothing Primer
+- Blush Filter Liquid Blush
+- Faux Filler Jelly Oil
+- additional Huda Beauty foundation products
+- additional Huda Beauty concealers
+- additional Huda Beauty lip products
+- additional Huda Beauty powders
+- additional Huda Beauty blushes
+
+Each new product must include:
+
+- unique id
+- brand: "Huda Beauty"
+- correct product name
+- category
+- subcategory
+- description
+- price
+- rating
+- reviewCount
+- correct primary image
+- product-specific images[]
+- tags
+- shades and shadeColors where applicable
+- stock
+- ingredients
+- howToUse
+- benefits
+
+Do not use generic black bottles or images from unrelated products.
+
+## 4. Search fallback behavior
+
+If the full query returns zero products, try brand + category detection.
+
+Example:
+
+const knownBrands = Array.from(
+  new Set(products.map((product) => product.brand))
+);
+
+const matchedBrand = knownBrands.find((brand) =>
+  normalizeSearch(searchQuery).includes(
+    normalizeSearch(brand)
+  )
+);
+
+If matchedBrand exists, show that brand's products even when extra command words were typed.
+
+## 5. Verify these searches
+
+Test:
+
+- Search Huda Beauty Foundation
+- Huda Beauty Foundation
+- Search Huda Beauty products
+- Find Fenty Beauty products
+- Show COSRX Toner
+- Rare Beauty Blush
+
+Expected:
+
+- Huda Foundation search returns Huda foundations only
+- Huda products search returns all Huda products
+- newly added Huda products appear
+- no unrelated brands
+- no "No results found" for valid searches
+- TypeScript 0 errors
+- console 0 errors
+
+After completion, report:
+- all new Huda products added
+- all product IDs
+- search result counts for each test query

@@ -1,0 +1,313 @@
+# Fix Product Gallery + Global Search
+
+Apply these targeted fixes only.
+
+Do not redesign the site.
+
+## 1. Fix Product Gallery Main Image
+
+Current bug:
+
+* Thumbnails render correctly.
+* The main product image area is blank.
+* Lightbox also opens with a dark overlay but no visible selected image.
+
+Open:
+
+`src/pages/ProductDetail.tsx`
+
+Use one reliable gallery array:
+
+```tsx
+const gallery =
+  product.shadeImages?.[selectedShade] ??
+  product.images ??
+  [product.image];
+```
+
+Make sure empty or invalid entries are removed:
+
+```tsx
+const validGallery = gallery.filter(
+  (src): src is string => typeof src === "string" && src.trim().length > 0
+);
+```
+
+Clamp the selected image index:
+
+```tsx
+useEffect(() => {
+  if (selectedImageIndex >= validGallery.length) {
+    setSelectedImageIndex(0);
+  }
+}, [selectedImageIndex, validGallery.length]);
+```
+
+Create the selected image source:
+
+```tsx
+const selectedImage =
+  validGallery[selectedImageIndex] ??
+  product.image ??
+  "/images/product-placeholder.svg";
+```
+
+Render the hero image from `selectedImage` only:
+
+```tsx
+<img
+  key={selectedImage}
+  src={selectedImage}
+  alt={`${product.brand} ${product.name}`}
+  className="h-full w-full object-contain"
+  loading="eager"
+  onError={(event) => {
+    const image = event.currentTarget;
+
+    if (selectedImageIndex < validGallery.length - 1) {
+      setSelectedImageIndex((current) => current + 1);
+      return;
+    }
+
+    image.onerror = null;
+    image.src = "/images/product-placeholder.svg";
+  }}
+/>
+```
+
+Do not render the hero from:
+
+```tsx
+product.images[selectedImageIndex]
+```
+
+or from any stale variable.
+
+## 2. Fix Thumbnail Selection
+
+Render thumbnails from `validGallery`:
+
+```tsx
+{validGallery.map((src, index) => (
+  <button
+    key={`${src}-${index}`}
+    type="button"
+    onClick={() => setSelectedImageIndex(index)}
+    className={
+      selectedImageIndex === index
+        ? "border-2 border-black"
+        : "border border-neutral-200"
+    }
+  >
+    <img
+      src={src}
+      alt={`${product.name} image ${index + 1}`}
+      className="h-full w-full object-contain"
+    />
+  </button>
+))}
+```
+
+## 3. Fix Gallery Arrows
+
+Use:
+
+```tsx
+const showPreviousImage = () => {
+  setSelectedImageIndex((current) =>
+    current === 0 ? validGallery.length - 1 : current - 1
+  );
+};
+
+const showNextImage = () => {
+  setSelectedImageIndex((current) =>
+    current === validGallery.length - 1 ? 0 : current + 1
+  );
+};
+```
+
+Disable arrows if fewer than 2 images exist.
+
+## 4. Fix Shade Switching
+
+When a shade is clicked:
+
+```tsx
+const handleShadeSelect = (shade: string) => {
+  setSelectedShade(shade);
+  setSelectedImageIndex(0);
+};
+```
+
+Also reset gallery when product changes:
+
+```tsx
+useEffect(() => {
+  setSelectedShade(product?.shades?.[0] ?? "");
+  setSelectedImageIndex(0);
+}, [product?.id]);
+```
+
+## 5. Fix Lightbox
+
+The fullscreen lightbox must use the same `selectedImage`.
+
+```tsx
+{isLightboxOpen && (
+  <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90">
+    <button
+      type="button"
+      onClick={() => setIsLightboxOpen(false)}
+      className="absolute right-6 top-6 text-white"
+    >
+      Close
+    </button>
+
+    <img
+      src={selectedImage}
+      alt={`${product.brand} ${product.name}`}
+      className="max-h-[90vh] max-w-[90vw] object-contain"
+    />
+  </div>
+)}
+```
+
+Do not open the lightbox without rendering the selected image.
+
+---
+
+# Fix Global Search
+
+Open:
+
+`src/components/Header.tsx`
+
+Create normalized search text:
+
+```tsx
+const normalize = (value: string) =>
+  value
+    .toLowerCase()
+    .replace(/[#'’\-_/]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+```
+
+Create searchable text per product:
+
+```tsx
+const getSearchText = (product: Product) =>
+  normalize(
+    [
+      product.name,
+      product.brand,
+      product.category,
+      product.subcategory,
+      product.description,
+      ...(product.tags ?? []),
+      ...(product.shades ?? []),
+      product.ingredients,
+    ]
+      .filter(Boolean)
+      .join(" ")
+  );
+```
+
+Tokenize the search query:
+
+```tsx
+const queryTokens = normalize(searchQuery)
+  .split(" ")
+  .filter(Boolean);
+```
+
+Match all query words independently:
+
+```tsx
+const searchResults = products
+  .filter((product) => {
+    const searchableText = getSearchText(product);
+
+    return queryTokens.every((token) =>
+      searchableText.includes(token)
+    );
+  })
+  .sort((a, b) => {
+    const aName = normalize(a.name);
+    const bName = normalize(b.name);
+    const query = normalize(searchQuery);
+
+    const aExact = aName.includes(query) ? 1 : 0;
+    const bExact = bName.includes(query) ? 1 : 0;
+
+    return bExact - aExact;
+  })
+  .slice(0, 8);
+```
+
+This must return correct results for:
+
+```text
+Fenty Beauty Foundation
+Fenty Foundation
+COSRX Toner
+Rare Beauty Blush
+Huda Concealer
+Round Lab Sunscreen
+```
+
+## 6. Search UI
+
+If products exist, show them.
+
+Do not show:
+
+```text
+No results found
+```
+
+when matching products exist.
+
+Use:
+
+```tsx
+{searchResults.length > 0 ? (
+  <div>
+    {searchResults.map((product) => (
+      <Link
+        key={product.id}
+        href={`/product/${product.id}`}
+        onClick={() => setSearchOpen(false)}
+      >
+        {product.brand} — {product.name}
+      </Link>
+    ))}
+  </div>
+) : (
+  <p>No results found for "{searchQuery}"</p>
+)}
+```
+
+## 7. Final QA
+
+Verify these pages:
+
+* `/product/fenty-1`
+* `/product/fenty-2`
+* `/product/fenty-4`
+* `/product/fenty-12`
+* COSRX toner PDP
+* Skincare toner category
+
+Verify:
+
+* Main hero image always appears
+* Thumbnail click changes hero
+* Arrows work
+* Lightbox shows the selected image
+* Shade click resets to image 1
+* Search returns Fenty foundations
+* Search returns COSRX toners
+* No broken image paths
+* TypeScript has 0 errors
+* Console has 0 errors

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" fill="none">
+    <rect width="400" height="500" fill="#f0f7f0"/>
+    <!-- Tube body -->
+    <rect x="140" y="100" width="120" height="280" rx="60" fill="#fff" stroke="#e0e8e0" stroke-width="2"/>
+    <!-- Cap -->
+    <rect x="145" y="88" width="110" height="40" rx="20" fill="#4a8a5a" stroke="#3a7a4a" stroke-width="1.5"/>
+    <!-- Green accent band -->
+    <rect x="140" y="190" width="120" height="24" fill="#e0f0e0" opacity="0.8"/>
+    <!-- Aloe leaf graphic -->
+    <path d="M185 220 Q200 200 215 220 Q210 255 200 260 Q190 255 185 220Z" fill="#5aaa6a" opacity="0.7"/>
+    <path d="M175 230 Q200 215 225 230 Q220 248 200 252 Q180 248 175 230Z" fill="#4a9a5a" opacity="0.5"/>
+    <!-- Brand label -->
+    <rect x="150" y="275" width="100" height="70" rx="4" fill="#f8fff8"/>
+    <text x="200" y="295" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#2a5a3a" text-anchor="middle" letter-spacing="1">COSRX</text>
+    <text x="200" y="309" font-family="Arial,sans-serif" font-size="7" fill="#4a7a5a" text-anchor="middle">ALOE SOOTHING</text>
+    <text x="200" y="321" font-family="Arial,sans-serif" font-size="7" fill="#4a7a5a" text-anchor="middle">SUN CREAM</text>
+    <rect x="168" y="328" width="64" height="12" rx="6" fill="#4a8a5a"/>
+    <text x="200" y="337" font-family="Arial,sans-serif" font-size="8" font-weight="700" fill="#fff" text-anchor="middle">SPF50+</text>
+    <!-- PA+++ label -->
+    <text x="200" y="420" font-family="Arial,sans-serif" font-size="9" fill="#4a7a5a" text-anchor="middle" letter-spacing="1">PA+++ · 50ml</text>
+  </svg>

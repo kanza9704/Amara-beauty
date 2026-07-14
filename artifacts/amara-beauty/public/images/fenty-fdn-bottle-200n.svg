@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400">
+    <rect width="300" height="400" fill="#f8f5f0"/>
+    <!-- bottle body -->
+    <rect x="90" y="110" width="120" height="240" rx="10" fill="#F0C8A0"/>
+    <!-- pump top -->
+    <rect x="132" y="60" width="36" height="60" rx="4" fill="#2a1a0a"/>
+    <rect x="143" y="48" width="14" height="20" rx="3" fill="#1a0a02"/>
+    <!-- pump head -->
+    <ellipse cx="150" cy="48" rx="20" ry="8" fill="#1a0a02"/>
+    <!-- label panel -->
+    <rect x="95" y="150" width="110" height="130" rx="4" fill="white" opacity="0.9"/>
+    <!-- FB logo area -->
+    <text x="150" y="177" font-family="serif" font-size="8" fill="#8a5a2a" text-anchor="middle" letter-spacing="1.5">FENTY BEAUTY</text>
+    <line x1="103" y1="183" x2="197" y2="183" stroke="#c8a060" stroke-width="0.5"/>
+    <text x="150" y="200" font-family="serif" font-size="7.5" fill="#1a0a04" text-anchor="middle">Pro Filt'r</text>
+    <text x="150" y="213" font-family="serif" font-size="7.5" fill="#1a0a04" text-anchor="middle">Soft Matte</text>
+    <!-- shade number -->
+    <text x="150" y="238" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1a0a04" text-anchor="middle">200N</text>
+    <!-- shade swatch -->
+    <rect x="120" y="250" width="60" height="16" rx="8" fill="#F0C8A0" stroke="#8a6a4a" stroke-width="0.5"/>
+    <!-- volume -->
+    <text x="150" y="287" font-family="sans-serif" font-size="7" fill="#6a5a4a" text-anchor="middle">35 mL / 1.18 FL OZ</text>
+  </svg>

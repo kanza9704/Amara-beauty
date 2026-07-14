@@ -1,0 +1,110 @@
+Fix the remaining product-image data contamination.
+
+Do not change layout, shipping, search, or gallery logic. Those are already working.
+
+The remaining problem is incorrect product-specific image mapping in products.ts.
+
+1. COSRX Aloe Soothing Sun Cream SPF50+
+
+Current incorrect assets:
+- generic white spray bottle
+- unrelated cream jar
+- unrelated skincare packaging
+
+Replace the complete gallery with Aloe Soothing Sun Cream assets only:
+
+image:
+- official sunscreen tube packshot
+
+images:
+1. front sunscreen tube
+2. tube with outer packaging
+3. sunscreen cream texture
+4. lifestyle/application image
+
+Every thumbnail must belong to this exact COSRX sunscreen.
+Do not use spray bottles, jars, toners, cleansers, or generic skincare bottles.
+
+2. Fenty Invisimatte Blotting Paper
+
+Current incorrect assets:
+- coffee/liquid macro image
+- foundation-shaped bottle images
+
+Replace the complete gallery with blotting-paper assets only:
+
+image:
+- official Invisimatte compact/dispenser packshot
+
+images:
+1. closed compact/dispenser
+2. open compact with blotting paper
+3. paper sheet texture/detail
+4. lifestyle usage image
+
+Do not use foundation bottles, liquid textures, coffee images, powder jars, or generic bottles.
+
+3. Fenty Killawatt Freestyle Highlighter
+
+Current incorrect Shop card image:
+- black luxury pump bottle
+
+Replace with:
+- official Killawatt highlighter compact as the primary image
+
+Gallery:
+1. closed compact
+2. open compact showing highlighter pans
+3. powder texture/swatches
+4. model/lifestyle highlight image
+
+4. Full catalogue contamination audit
+
+Audit every product entry in src/data/products.ts.
+
+For each product verify:
+- image belongs to that exact product
+- every item in images[] belongs to that exact product
+- every item in shadeImages belongs to that exact product/shade
+- no unrelated product type appears
+- no generic black luxury bottle is used as a fallback
+- no image from another brand/product is reused unless it genuinely depicts that exact item
+
+Prioritize:
+- all Fenty Beauty products
+- all Huda Beauty products
+- all COSRX products
+- all sunscreen products
+- all powder/highlighter products
+
+5. ProductCard fallback
+
+Keep fallback as:
+/images/product-placeholder.svg
+
+Never use a real product image as a fallback.
+
+6. Verification
+
+Manually verify:
+
+- COSRX Aloe Soothing Sun Cream PDP
+- Fenty Invisimatte Blotting Paper PDP
+- Fenty Killawatt Highlighter Shop card and PDP
+- Makeup Shop page
+- Skincare Sunscreens page
+- Recently Viewed cards
+
+Acceptance criteria:
+
+- Aloe sunscreen shows only a sunscreen tube/product-specific assets
+- Invisimatte shows only blotting-paper compact and sheets
+- Killawatt shows only highlighter compact/powder assets
+- no coffee macro on blotting paper
+- no foundation bottle on blotting paper
+- no black pump bottle on highlighter
+- no unrelated thumbnails
+- TypeScript 0 errors
+- console 0 errors
+
+After completion, report the exact old and new image paths for each corrected product.

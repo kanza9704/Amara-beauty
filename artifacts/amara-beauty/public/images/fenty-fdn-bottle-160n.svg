@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 380" width="280" height="380">
+    <rect width="280" height="380" fill="#f9f6f2"/>
+    <rect x="96" y="105" width="88" height="210" rx="8" fill="#D7A388"/>
+    <rect x="116" y="78" width="48" height="36" rx="4" fill="#1a0a00"/>
+    <rect x="128" y="64" width="24" height="20" rx="3" fill="#0d0500"/>
+    <ellipse cx="140" cy="64" rx="16" ry="6" fill="#0d0500"/>
+    <rect x="101" y="140" width="78" height="110" rx="3" fill="white" opacity="0.88"/>
+    <text x="140" y="162" font-family="serif" font-size="6" fill="#8a5a2a" text-anchor="middle" letter-spacing="1.2">FENTY BEAUTY</text>
+    <line x1="108" y1="168" x2="172" y2="168" stroke="#c8a060" stroke-width="0.4"/>
+    <text x="140" y="181" font-family="serif" font-size="6" fill="#1a0a04" text-anchor="middle">Pro Filt'r</text>
+    <text x="140" y="193" font-family="serif" font-size="6" fill="#1a0a04" text-anchor="middle">Soft Matte</text>
+    <text x="140" y="212" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1a0a04" text-anchor="middle">160N</text>
+    <rect x="112" y="222" width="56" height="12" rx="6" fill="#D7A388" stroke="#8a6a4a" stroke-width="0.5"/>
+    <text x="140" y="248" font-family="sans-serif" font-size="6" fill="#6a5a4a" text-anchor="middle">32 mL</text>
+  </svg>
