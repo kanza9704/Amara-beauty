@@ -239,7 +239,7 @@ import { useState, useEffect, useRef, useMemo } from "react";
       ? product.images
       : (product.image ? [product.image] : []);
     const _gallSeen = new Set<string>();
-    const gallery: string[] = [...shadeImgs, ...productImgs].filter((src): src is string => {
+    const gallery: string[] = [...productImgs, ...shadeImgs].filter((src): src is string => {
       if (!src || typeof src !== "string" || !src.trim()) return false;
       if (_gallSeen.has(src)) return false;
       _gallSeen.add(src);
