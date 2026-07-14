@@ -174,4 +174,24 @@
       padding-top: 24px;
     }
   }
+
+  /* Shop product grid — responsive 4/3/2 columns */
+  .shop-product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 24px;
+    row-gap: 36px;
+  }
+  @media (max-width: 1100px) {
+    .shop-product-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 640px) {
+    .shop-product-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 12px;
+      row-gap: 24px;
+    }
+  }
   

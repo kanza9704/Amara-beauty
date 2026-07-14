@@ -1,0 +1,364 @@
+Improve the Amara Beauty Shop page at:
+
+/shop?category=Makeup
+
+Do not redesign the whole website.
+Do not change product IDs, routing, prices, cart logic, wishlist logic, search logic, or checkout logic.
+
+Update only:
+- src/pages/Shop.tsx
+- src/components/ProductCard.tsx
+- related Shop/ProductCard CSS files
+
+====================================================
+1. SHOP PAGE LAYOUT
+====================================================
+
+Create a premium Sephora-style shop layout.
+
+Desktop:
+- Left sidebar filters
+- Right product grid
+- 4 products per row
+- Consistent card height
+- Large product images
+- Clean spacing
+
+Tablet:
+- 3 products per row
+
+Mobile:
+- 2 products per row
+- Filters open in a bottom sheet or drawer
+- No horizontal overflow
+
+Use:
+
+grid-template-columns: repeat(4, minmax(0, 1fr));
+
+Responsive:
+
+@media (max-width: 1100px) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 640px) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+====================================================
+2. SHOP HEADER
+====================================================
+
+At the top show:
+
+Makeup
+
+Discover complexion, lip, eye and glow essentials from the world’s most-loved beauty brands.
+
+Below that show category chips:
+
+- All Makeup
+- Foundation
+- Concealer
+- Powder
+- Primer
+- Setting Spray
+- Blush
+- Bronzer
+- Highlighter
+- Contour
+- Lipstick
+- Lip Gloss
+- Lip Liner
+- Eyeshadow
+- Eyeliner
+- Mascara
+- Brows
+
+Active chip:
+- black background
+- white text
+
+Inactive chip:
+- white background
+- subtle border
+- black text
+
+====================================================
+3. FILTER SIDEBAR
+====================================================
+
+Keep the existing filters, but improve the UI.
+
+Sections:
+
+Category
+Subcategory
+Brand
+Price
+Rating
+Finish
+Skin Type
+Benefits
+
+Brand list:
+- searchable
+- checkboxes
+- show selected count
+- include Clear All
+
+Price:
+- range slider
+- show $0 to selected max
+
+Filters must update the URL without reloading.
+
+Examples:
+
+/shop?category=Makeup
+/shop?category=Makeup&subcategory=Foundation
+/shop?category=Makeup&brand=Fenty%20Beauty
+
+====================================================
+4. SORTING
+====================================================
+
+Add sorting options:
+
+- Recommended
+- Best Selling
+- Newest
+- Price: Low to High
+- Price: High to Low
+- Highest Rated
+
+Do not mutate the original products array.
+
+Use:
+
+const sortedProducts = [...filteredProducts].sort(...);
+
+====================================================
+5. PRODUCT CARD DESIGN
+====================================================
+
+Every card must show:
+
+- Product image
+- NEW or BESTSELLER badge where applicable
+- Wishlist heart
+- Brand
+- Product name
+- Subcategory
+- Rating
+- Review count
+- Price
+- Shade count if available
+- Quick View
+- Add to Bag
+
+Card layout must remain equal height.
+
+Use a fixed image area:
+
+.product-card-image {
+  aspect-ratio: 4 / 5;
+  background: #f7f7f7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.product-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+====================================================
+6. PRODUCT IMAGE RULES
+====================================================
+
+The primary product card image must always be:
+
+1. Correct product packshot
+2. Official product image where available
+3. Product-specific
+4. Never a generic circle
+5. Never another product image
+6. Never a generic black bottle
+
+Fallback:
+
+onError={(event) => {
+  event.currentTarget.onerror = null;
+  event.currentTarget.src = "/images/product-placeholder.svg";
+}}
+
+Do not use SVG color circles as product card images.
+
+====================================================
+7. HOVER EXPERIENCE
+====================================================
+
+On desktop hover:
+
+- Switch from product.image to product.images[1] if valid
+- Show Quick View button
+- Show Add to Bag button
+- Slight image zoom
+- Soft shadow
+- Lift card by 3px
+
+Example:
+
+const hoverImage =
+  product.images?.find(
+    (src) =>
+      typeof src === "string" &&
+      src.trim().length > 0 &&
+      src !== product.image
+  ) ?? product.image;
+
+Do not switch to an unrelated image.
+
+====================================================
+8. QUICK VIEW
+====================================================
+
+Quick View modal must show:
+
+- Product image
+- Brand
+- Product name
+- Price
+- Rating
+- Shade selector if available
+- Quantity
+- Add to Basket
+- Link to full product page
+
+Closing methods:
+- close button
+- click outside
+- Escape key
+
+====================================================
+9. RESULTS BAR
+====================================================
+
+Above the grid show:
+
+- Hide Filters / Show Filters
+- Search products input
+- Product count
+- Sort dropdown
+
+Example:
+
+50 Products
+
+Show active filters as removable chips:
+
+Makeup ×
+Foundation ×
+Fenty Beauty ×
+
+====================================================
+10. EMPTY STATE
+====================================================
+
+If no products match:
+
+Show:
+
+No products found
+
+Try removing some filters or browsing all Makeup products.
+
+Buttons:
+- Clear Filters
+- View All Makeup
+
+Do not leave a blank page.
+
+====================================================
+11. PAGINATION
+====================================================
+
+Use 24 products per page.
+
+Show:
+
+Prev
+1
+2
+3
+Next
+
+Reset page to 1 when filters or sorting change.
+
+====================================================
+12. PERFORMANCE
+====================================================
+
+- Use useMemo for filtered and sorted products
+- Lazy load product images
+- Do not run expensive filters on every render
+- Use stable keys: product.id
+- Avoid duplicate product cards
+
+====================================================
+13. MOBILE
+====================================================
+
+Mobile requirements:
+
+- 2-column product grid
+- Filter button fixed above grid
+- Filter drawer
+- Full-width sort dropdown
+- Product cards remain readable
+- No clipped text
+- No horizontal page scrolling
+- WhatsApp button must not cover controls
+
+====================================================
+14. FINAL QA
+====================================================
+
+Verify:
+
+- /shop?category=Makeup
+- /shop?category=Makeup&subcategory=Foundation
+- /shop?category=Makeup&subcategory=Lipstick
+- /shop?category=Makeup&brand=Fenty%20Beauty
+- /shop?category=Makeup&brand=Huda%20Beauty
+
+Check:
+
+- filters work
+- sorting works
+- pagination works
+- search works
+- quick view works
+- Add to Bag works
+- wishlist works
+- hover image is correct
+- no duplicate cards
+- no broken images
+- no SVG color circles as product images
+- mobile layout works
+- TypeScript has 0 errors
+- console has 0 errors
+
+Report only:
+
+- files changed
+- filters verified
+- pages verified
+- TypeScript result
+- console result
+- any products still missing authentic packshots

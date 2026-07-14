@@ -443,6 +443,7 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
   const [fragranceFamilies,  setFragranceFamilies] = useState<Set<string>>(new Set());
   const [fragranceGenders,   setFragranceGenders]  = useState<Set<string>>(new Set());
   const [filterSizes,        setFilterSizes]       = useState<Set<number>>(new Set());
+  const [brandSearch,        setBrandSearch]        = useState("");
 
   useEffect(() => {
     const cat = searchParams.get("category") || "all";
@@ -549,21 +550,25 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
       });
     }
 
+    return list;
+  }, [category, subcategory, selectedBrands, priceRange, defaultFilter, filterVegan, filterCrueltyFree, filterSPF, skinTypes, skinConcerns, finishes, coverages, undertones, keyIngredients, searchText, fragranceFamilies, fragranceGenders, filterSizes]);
+
+  const sortedProducts = useMemo(() => {
+    const list = [...filteredProducts];
     if (sort === "price-low")    list.sort((a, b) => a.price - b.price);
     else if (sort === "price-high")   list.sort((a, b) => b.price - a.price);
     else if (sort === "newest")       list.sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0));
     else if (sort === "best-sellers") list.sort((a, b) => (b.isBestSeller ? 1 : 0) - (a.isBestSeller ? 1 : 0));
     else if (sort === "top-rated")    list.sort((a, b) => b.rating - a.rating);
-
     return list;
-  }, [category, subcategory, selectedBrands, priceRange, sort, defaultFilter, filterVegan, filterCrueltyFree, filterSPF, skinTypes, skinConcerns, finishes, coverages, undertones, keyIngredients, searchText, fragranceFamilies, fragranceGenders, filterSizes]);
+  }, [filteredProducts, sort]);
 
-  const pageCount = Math.ceil(filteredProducts.length / PER_PAGE);
+  const pageCount = Math.ceil(sortedProducts.length / PER_PAGE);
 
   const paginatedProducts = useMemo(() => {
     const start = (page - 1) * PER_PAGE;
-    return filteredProducts.slice(start, start + PER_PAGE);
-  }, [filteredProducts, page]);
+    return sortedProducts.slice(start, start + PER_PAGE);
+  }, [sortedProducts, page]);
 
   const pageTitle =
     defaultFilter === "best-sellers" ? "Best Sellers"
@@ -636,10 +641,43 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
 
       {/* Brand */}
       <FilterSection label="Brand" open={openSections.has("brand")} onToggle={() => toggleSection("brand")}>
+        {/* Brand search */}
+        <div style={{ position: "relative", marginBottom: "10px" }}>
+          <svg style={{ position: "absolute", left: "9px", top: "50%", transform: "translateY(-50%)", width: "12px", height: "12px", color: "#aaa", pointerEvents: "none" }}
+            viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2">
+            <circle cx="8.5" cy="8.5" r="5.5" /><path d="M13 13l3 3" strokeLinecap="round" />
+          </svg>
+          <input
+            type="text"
+            placeholder="Search brands..."
+            value={brandSearch}
+            onChange={e => setBrandSearch(e.target.value)}
+            style={{
+              width: "100%", height: "34px",
+              paddingLeft: "28px", paddingRight: "8px",
+              border: "1px solid #e0e0e0", background: "#fafafa",
+              fontSize: "12px", color: "#1a1a1a", outline: "none",
+              boxSizing: "border-box", borderRadius: "2px",
+            }}
+          />
+        </div>
+        {selectedBrands.length > 0 && (
+          <button
+            onClick={() => setSelectedBrands([])}
+            style={{
+              fontSize: "11px", color: "#888", background: "none", border: "none",
+              cursor: "pointer", padding: "0 0 8px", textDecoration: "underline",
+            }}
+          >
+            Clear brands ({selectedBrands.length})
+          </button>
+        )}
         <div style={{ maxHeight: "220px", overflowY: "auto", paddingRight: "4px" }}>
-          {brands.map(b => (
-            <CheckItem key={b} label={b} checked={selectedBrands.includes(b)} onChange={() => toggleBrand(b)} />
-          ))}
+          {brands
+            .filter(b => !brandSearch.trim() || b.toLowerCase().includes(brandSearch.trim().toLowerCase()))
+            .map(b => (
+              <CheckItem key={b} label={b} checked={selectedBrands.includes(b)} onChange={() => toggleBrand(b)} />
+            ))}
         </div>
       </FilterSection>
 
@@ -994,7 +1032,7 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
               {/* Product count */}
               <span style={{ flexShrink: 0, display: "flex", alignItems: "baseline", gap: "6px" }}>
                 <span style={{ fontSize: "24px", fontWeight: 700, color: "#1a1a1a", lineHeight: 1 }}>{filteredProducts.length}</span>
-                <span style={{ fontSize: "13px", fontWeight: 400, color: "#888" }}>Products</span>
+                <span style={{ fontSize: "13px", fontWeight: 400, color: "#888" }}>{filteredProducts.length === 1 ? "Product" : "Products"}</span>
               </span>
             </div>
 
@@ -1105,7 +1143,7 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
           )}
 
           {/* Product grid */}
-          {filteredProducts.length === 0 ? (
+          {sortedProducts.length === 0 ? (
             <div style={{ textAlign: "center", padding: "100px 24px" }}>
               <p style={{ fontSize: "22px", color: "#888", fontFamily: "Georgia, serif", marginBottom: "8px" }}>
                 {t("noProductsFound")}
@@ -1141,8 +1179,8 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
           ) : (
             <>
               <div
-                className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4"
-                style={{ columnGap: "32px", rowGap: "40px", paddingTop: "32px" }}
+                className="shop-product-grid"
+                style={{ paddingTop: "32px" }}
               >
                 {paginatedProducts.map(product => (
                   <ProductCard
@@ -1212,7 +1250,7 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
                 fontSize: "14px", fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase",
               }}
             >
-              View {filteredProducts.length} Products
+              View {sortedProducts.length} Products
             </button>
           </div>
         </div>
