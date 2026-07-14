@@ -232,19 +232,20 @@ import { useState, useEffect, useRef, useMemo } from "react";
       );
     }
 
-    const gallery: string[] = (() => {
-      if (product.shadeImages && selectedShade && product.shadeImages[selectedShade]) {
-        return product.shadeImages[selectedShade];
-      }
-      return product.images && product.images.length > 0 ? product.images : [product.image];
-    })();
-    const validGallery = gallery.filter(
-      (src): src is string => typeof src === "string" && src.trim().length > 0
-    );
-    const selectedImage =
-      validGallery[selectedImageIndex] ??
-      product.image ??
-      "/images/product-placeholder.svg";
+    const shadeImgs: string[] = (product.shadeImages && selectedShade && product.shadeImages[selectedShade])
+      ? product.shadeImages[selectedShade]
+      : [];
+    const productImgs: string[] = (product.images && product.images.length > 0)
+      ? product.images
+      : (product.image ? [product.image] : []);
+    const _gallSeen = new Set<string>();
+    const gallery: string[] = [...shadeImgs, ...productImgs].filter((src): src is string => {
+      if (!src || typeof src !== "string" || !src.trim()) return false;
+      if (_gallSeen.has(src)) return false;
+      _gallSeen.add(src);
+      return true;
+    });
+    const selectedImage = gallery[selectedImageIndex] ?? product.image ?? "/images/product-placeholder.svg";
 
     const relatedProducts = getProductsByCategory(product.category)
       .filter((p) => p.id !== product.id)
@@ -280,7 +281,11 @@ import { useState, useEffect, useRef, useMemo } from "react";
 
     useEffect(() => {
       if (!zoomOpen) return;
-      const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setZoomOpen(false); };
+      const onKey = (e: KeyboardEvent) => {
+        if (e.key === "Escape") { setZoomOpen(false); return; }
+        if (e.key === "ArrowLeft")  setSelectedImageIndex(i => i === 0 ? gallery.length - 1 : i - 1);
+        if (e.key === "ArrowRight") setSelectedImageIndex(i => i === gallery.length - 1 ? 0 : i + 1);
+      };
       document.addEventListener("keydown", onKey);
       return () => document.removeEventListener("keydown", onKey);
     }, [zoomOpen]);
@@ -312,9 +317,9 @@ import { useState, useEffect, useRef, useMemo } from "react";
               <X style={{ width: "18px", height: "18px" }} />
             </button>
 
-            {validGallery.length > 1 && (
+            {gallery.length > 1 && (
               <button
-                onClick={(e) => { e.stopPropagation(); setSelectedImageIndex(i => i === 0 ? validGallery.length - 1 : i - 1); }}
+                onClick={(e) => { e.stopPropagation(); setSelectedImageIndex(i => i === 0 ? gallery.length - 1 : i - 1); }}
                 style={{
                   position: "absolute", left: "24px", top: "50%", transform: "translateY(-50%)",
                   width: "44px", height: "44px", borderRadius: "50%",
@@ -335,9 +340,9 @@ import { useState, useEffect, useRef, useMemo } from "react";
               onError={(e) => { const img = e.currentTarget; img.onerror = null; img.src = "/images/product-placeholder.svg"; }}
             />
 
-            {validGallery.length > 1 && (
+            {gallery.length > 1 && (
               <button
-                onClick={(e) => { e.stopPropagation(); setSelectedImageIndex(i => i === validGallery.length - 1 ? 0 : i + 1); }}
+                onClick={(e) => { e.stopPropagation(); setSelectedImageIndex(i => i === gallery.length - 1 ? 0 : i + 1); }}
                 style={{
                   position: "absolute", right: "24px", top: "50%", transform: "translateY(-50%)",
                   width: "44px", height: "44px", borderRadius: "50%",
@@ -350,11 +355,48 @@ import { useState, useEffect, useRef, useMemo } from "react";
               </button>
             )}
 
+            {/* Lightbox thumbnail strip */}
+            {gallery.length > 1 && (
+              <div
+                onClick={(e) => e.stopPropagation()}
+                style={{
+                  position: "absolute", bottom: "16px", left: "50%", transform: "translateX(-50%)",
+                  display: "flex", gap: "6px", alignItems: "center",
+                  maxWidth: "min(90vw, 600px)", overflowX: "auto",
+                  padding: "6px 8px",
+                  scrollbarWidth: "none",
+                }}
+              >
+                {gallery.map((src, i) => (
+                  <button
+                    key={`lb-th-${i}`}
+                    onClick={(e) => { e.stopPropagation(); setSelectedImageIndex(i); }}
+                    style={{
+                      width: "52px", height: "60px", flexShrink: 0, padding: 0,
+                      background: "rgba(255,255,255,0.08)",
+                      border: selectedImageIndex === i
+                        ? "2px solid #fff"
+                        : "1px solid rgba(255,255,255,0.25)",
+                      cursor: "pointer", overflow: "hidden",
+                      transition: "border-color 0.12s",
+                    }}
+                  >
+                    <img
+                      src={src}
+                      alt={`View ${i + 1}`}
+                      style={{ width: "100%", height: "100%", objectFit: "contain", padding: "4px" }}
+                      onError={(e) => { const img = e.currentTarget; img.onerror = null; img.src = "/images/product-placeholder.svg"; }}
+                    />
+                  </button>
+                ))}
+              </div>
+            )}
             <p style={{
-              position: "absolute", bottom: "24px", left: "50%", transform: "translateX(-50%)",
-              fontSize: "12px", color: "rgba(255,255,255,0.5)", margin: 0, letterSpacing: "0.1em",
+              position: "absolute", bottom: "84px", left: "50%", transform: "translateX(-50%)",
+              fontSize: "11px", color: "rgba(255,255,255,0.4)", margin: 0, letterSpacing: "0.1em",
+              whiteSpace: "nowrap", pointerEvents: "none",
             }}>
-              {selectedImageIndex + 1} / {validGallery.length}
+              {selectedImageIndex + 1} / {gallery.length}
             </p>
           </div>
         )}
@@ -379,9 +421,9 @@ import { useState, useEffect, useRef, useMemo } from "react";
               <div style={{ display: "flex", gap: "12px" }}>
 
                 {/* Desktop vertical thumbnail strip */}
-                {validGallery.length > 1 && (
+                {gallery.length > 1 && (
                   <div className="pdp-thumb-strip">
-                    {validGallery.map((src, i) => (
+                    {gallery.map((src, i) => (
                       <button
                         key={`th-${i}`}
                         onClick={() => setSelectedImageIndex(i)}
@@ -401,7 +443,7 @@ import { useState, useEffect, useRef, useMemo } from "react";
                           src={src}
                           alt={GALLERY_LABELS[i] ?? `View ${i + 1}`}
                           style={{ width: "100%", height: "100%", objectFit: "contain", display: "block", padding: "6px" }}
-                          onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
+                          onError={(e) => { const img = e.currentTarget; img.onerror = null; img.src = "/images/product-placeholder.svg"; }}
                         />
                       </button>
                     ))}
@@ -430,8 +472,8 @@ import { useState, useEffect, useRef, useMemo } from "react";
                     const dx = e.changedTouches[0].clientX - touchStartX.current;
                     touchStartX.current = null;
                     if (Math.abs(dx) < 40) return;
-                    if (dx < 0) setSelectedImageIndex(i => i === validGallery.length - 1 ? 0 : i + 1);
-                    else setSelectedImageIndex(i => i === 0 ? validGallery.length - 1 : i - 1);
+                    if (dx < 0) setSelectedImageIndex(i => i === gallery.length - 1 ? 0 : i + 1);
+                    else setSelectedImageIndex(i => i === 0 ? gallery.length - 1 : i - 1);
                   }}
                 >
                   <img
@@ -446,7 +488,7 @@ import { useState, useEffect, useRef, useMemo } from "react";
                     }}
                     onError={(e) => {
                       const img = e.currentTarget;
-                      if (selectedImageIndex < validGallery.length - 1) {
+                      if (selectedImageIndex < gallery.length - 1) {
                         setSelectedImageIndex(curr => curr + 1); return;
                       }
                       img.onerror = null;
@@ -466,10 +508,10 @@ import { useState, useEffect, useRef, useMemo } from "react";
                   </div>
 
                   {/* Prev / Next */}
-                  {validGallery.length > 1 && (
+                  {gallery.length > 1 && (
                     <>
                       <button
-                        onClick={(e) => { e.stopPropagation(); setSelectedImageIndex(i => i === 0 ? validGallery.length - 1 : i - 1); }}
+                        onClick={(e) => { e.stopPropagation(); setSelectedImageIndex(i => i === 0 ? gallery.length - 1 : i - 1); }}
                         style={{
                           position: "absolute", left: "10px", top: "50%", transform: "translateY(-50%)",
                           width: "36px", height: "36px",
@@ -481,7 +523,7 @@ import { useState, useEffect, useRef, useMemo } from "react";
                         <ChevronLeft style={{ width: "16px", height: "16px", color: "#1a1a1a" }} />
                       </button>
                       <button
-                        onClick={(e) => { e.stopPropagation(); setSelectedImageIndex(i => i === validGallery.length - 1 ? 0 : i + 1); }}
+                        onClick={(e) => { e.stopPropagation(); setSelectedImageIndex(i => i === gallery.length - 1 ? 0 : i + 1); }}
                         style={{
                           position: "absolute", right: "10px", top: "50%", transform: "translateY(-50%)",
                           width: "36px", height: "36px",
@@ -496,7 +538,7 @@ import { useState, useEffect, useRef, useMemo } from "react";
                   )}
 
                   {/* Label + counter */}
-                  {validGallery.length > 1 && (
+                  {gallery.length > 1 && (
                     <span style={{
                       position: "absolute", bottom: "12px", left: "12px",
                       fontSize: "10px", fontWeight: 600, letterSpacing: "0.07em",
@@ -504,16 +546,16 @@ import { useState, useEffect, useRef, useMemo } from "react";
                       background: "rgba(255,255,255,0.92)", padding: "3px 9px",
                       pointerEvents: "none",
                     }}>
-                      {GALLERY_LABELS[selectedImageIndex] ?? `${selectedImageIndex + 1}`} · {selectedImageIndex + 1}/{validGallery.length}
+                      {GALLERY_LABELS[selectedImageIndex] ?? `${selectedImageIndex + 1}`} · {selectedImageIndex + 1}/{gallery.length}
                     </span>
                   )}
                 </div>
               </div>
 
               {/* Mobile horizontal thumbnail strip */}
-              {validGallery.length > 1 && (
+              {gallery.length > 1 && (
                 <div className="pdp-thumb-mobile">
-                  {validGallery.map((src, i) => (
+                  {gallery.map((src, i) => (
                     <button
                       key={`mob-${i}`}
                       onClick={() => setSelectedImageIndex(i)}
@@ -528,7 +570,7 @@ import { useState, useEffect, useRef, useMemo } from "react";
                         src={src}
                         alt={GALLERY_LABELS[i] ?? `View ${i + 1}`}
                         style={{ width: "100%", height: "100%", objectFit: "contain", padding: "4px" }}
-                        onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
+                        onError={(e) => { const img = e.currentTarget; img.onerror = null; img.src = "/images/product-placeholder.svg"; }}
                       />
                     </button>
                   ))}

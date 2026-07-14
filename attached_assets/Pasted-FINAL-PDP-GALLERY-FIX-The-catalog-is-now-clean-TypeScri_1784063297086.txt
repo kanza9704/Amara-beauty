@@ -1,0 +1,208 @@
+FINAL PDP GALLERY FIX
+
+The catalog is now clean.
+
+TypeScript passes.
+
+Console passes.
+
+Do NOT touch:
+- products
+- prices
+- routes
+- search
+- cart
+- checkout
+- wishlist
+- reviews
+
+Only fix ProductDetail gallery behaviour.
+
+================================================
+
+Current issue
+
+Product cards are correct.
+
+But inside the Product Detail Page:
+
+• some thumbnails disappear
+
+• hero image changes incorrectly
+
+• gallery is not behaving like Sephora
+
+================================================
+
+Build a true Sephora gallery.
+
+Hero image
+
+↓
+
+Vertical thumbnails
+
+↓
+
+Zoom
+
+↓
+
+Lightbox
+
+↓
+
+Keyboard navigation
+
+================================================
+
+Gallery source
+
+Build gallery like this:
+
+const gallery = [
+...(shadeImages[selectedShade] ?? []),
+...(product.images ?? [])
+];
+
+Remove duplicates.
+
+Remove empty values.
+
+Never lose thumbnails.
+
+================================================
+
+Hero image
+
+Always:
+
+gallery[activeIndex]
+
+Never:
+
+model
+
+lifestyle
+
+campaign
+
+face
+
+placeholder
+
+================================================
+
+Thumbnail click
+
+Thumbnail click updates:
+
+hero
+
+zoom
+
+lightbox
+
+selected border
+
+================================================
+
+Shade change
+
+When shade changes:
+
+hero updates
+
+gallery updates
+
+lightbox updates
+
+active thumbnail resets to first product image
+
+================================================
+
+Gallery order
+
+1 Product packshot
+
+2 Alternate angle
+
+3 Swatch
+
+4 Texture
+
+5 Model
+
+6 Lifestyle
+
+7 Packaging
+
+8 Video
+
+================================================
+
+Do NOT hide thumbnails.
+
+If gallery has 7 images,
+
+show all 7.
+
+================================================
+
+Every PDP should behave exactly like Sephora.
+
+Verify:
+
+✔ Foundation
+
+✔ Concealer
+
+✔ Lipstick
+
+✔ Lip Gloss
+
+✔ Lip Liner
+
+✔ Blush
+
+✔ Bronzer
+
+✔ Powder
+
+✔ Mascara
+
+✔ Eyeshadow
+
+✔ Skincare
+
+✔ Perfume
+
+Run QA:
+
+✔ Hero always product
+
+✔ Thumbnails always visible
+
+✔ Zoom works
+
+✔ Lightbox works
+
+✔ Shade switch updates gallery
+
+✔ No blank images
+
+✔ No duplicate images
+
+✔ No broken paths
+
+✔ TypeScript 0 errors
+
+✔ Console 0 errors
+
+Return only:
+
+files changed
+
+products verified
+
+remaining gallery issues
