@@ -1,0 +1,603 @@
+MISSION
+
+Upgrade the entire Amara Beauty storefront to a premium Sephora-quality experience.
+
+DO NOT redesign the architecture.
+
+DO NOT break:
+- routes
+- cart
+- checkout
+- wishlist
+- search
+- authentication
+- reviews
+- stock
+- prices
+- IDs
+- APIs
+- contexts
+- business logic
+
+Only improve:
+- galleries
+- product images
+- product cards
+- PDP image experience
+- category presentation
+- brand presentation
+- UI polish
+
+====================================================
+GLOBAL STANDARD
+====================================================
+
+Every product must look like an official Sephora product.
+
+No placeholder images.
+
+No SVG color circles.
+
+No giant color balls.
+
+No AI fake packaging.
+
+No unrelated model photos.
+
+No duplicated gallery images.
+
+No broken URLs.
+
+No empty gallery slots.
+
+Every image must belong to that exact product.
+
+====================================================
+PRODUCT GALLERY
+====================================================
+
+Every product gallery must contain:
+
+1.
+Official product packshot
+
+2.
+Alternate packshot
+
+3.
+Swatch
+
+4.
+Texture
+
+5.
+Model wearing product
+
+6.
+Lifestyle image
+
+7.
+Packaging / ingredients
+
+8.
+Video thumbnail if available
+
+Gallery order must always be:
+
+1 Product
+
+2 Product angle
+
+3 Swatch
+
+4 Texture
+
+5 Model
+
+6 Lifestyle
+
+7 Packaging
+
+8 Video
+
+The FIRST image must ALWAYS be the official product.
+
+Never use:
+
+- color circles
+- color balls
+- shade placeholders
+- SVG placeholders
+- faces
+- models
+- lifestyle photos
+
+as the hero image.
+
+====================================================
+PRODUCT TYPE RULES
+====================================================
+
+FOUNDATION
+
+Use:
+
+Bottle
+
+Bottle angle
+
+Shade lineup
+
+Swatch
+
+Texture
+
+Model
+
+Before/After
+
+Lifestyle
+
+----------------------------------------------------
+
+CONCEALER
+
+Tube
+
+Applicator
+
+Texture
+
+Swatch
+
+Model
+
+Lifestyle
+
+----------------------------------------------------
+
+LIP LINER
+
+Pencil
+
+Open pencil
+
+Swatch
+
+Lip outline
+
+Finished lips
+
+Model
+
+Lifestyle
+
+----------------------------------------------------
+
+LIPSTICK
+
+Closed lipstick
+
+Opened lipstick
+
+Texture smear
+
+Lips
+
+Model
+
+Lifestyle
+
+----------------------------------------------------
+
+LIP GLOSS
+
+Tube
+
+Applicator
+
+Gloss texture
+
+Lips
+
+Model
+
+Lifestyle
+
+----------------------------------------------------
+
+BLUSH
+
+Closed compact
+
+Open compact
+
+Swatches
+
+Texture
+
+Face application
+
+Model
+
+Lifestyle
+
+----------------------------------------------------
+
+BRONZER
+
+Closed compact
+
+Open compact
+
+Face application
+
+Swatches
+
+Texture
+
+Lifestyle
+
+----------------------------------------------------
+
+HIGHLIGHTER
+
+Closed compact
+
+Open compact
+
+Glow swatch
+
+Face application
+
+Lifestyle
+
+----------------------------------------------------
+
+POWDER
+
+Closed
+
+Open
+
+Texture
+
+Model
+
+Lifestyle
+
+----------------------------------------------------
+
+CONTOUR
+
+Product
+
+Swatches
+
+Texture
+
+Model
+
+Lifestyle
+
+----------------------------------------------------
+
+EYESHADOW
+
+Closed palette
+
+Open palette
+
+Eye look
+
+Arm swatches
+
+Texture
+
+Lifestyle
+
+----------------------------------------------------
+
+MASCARA
+
+Tube
+
+Brush
+
+Before/After
+
+Eye
+
+Model
+
+Lifestyle
+
+----------------------------------------------------
+
+EYELINER
+
+Pen
+
+Tip
+
+Swatches
+
+Eye
+
+Model
+
+Lifestyle
+
+----------------------------------------------------
+
+BROWS
+
+Product
+
+Applicator
+
+Before/After
+
+Model
+
+Texture
+
+Lifestyle
+
+----------------------------------------------------
+
+LASHES
+
+Packaging
+
+Lashes
+
+Eye
+
+Before/After
+
+Model
+
+Lifestyle
+
+----------------------------------------------------
+
+SKINCARE
+
+Front packshot
+
+Back packaging
+
+Texture
+
+Application
+
+Ingredients
+
+Lifestyle
+
+----------------------------------------------------
+
+PERFUME
+
+Bottle front
+
+Bottle angle
+
+Bottle close-up
+
+Lifestyle
+
+Campaign
+
+Packaging
+
+====================================================
+REMOVE THESE IMMEDIATELY
+====================================================
+
+Remove every:
+
+SVG placeholder
+
+Color sphere
+
+Shade ball
+
+Generated placeholder
+
+Random model image
+
+Wrong product
+
+Wrong brand image
+
+Broken image
+
+Hero image containing only a face
+
+====================================================
+PRODUCT CARDS
+====================================================
+
+Cards must show:
+
+Product packshot only.
+
+Hover:
+
+Second gallery image.
+
+Badges:
+
+NEW
+
+BESTSELLER
+
+LIMITED
+
+EXCLUSIVE
+
+Show:
+
+Rating
+
+Price
+
+Brand
+
+Category
+
+Shade count
+
+Quick View
+
+Wishlist
+
+Add to Bag
+
+====================================================
+PRODUCT DETAIL PAGE
+====================================================
+
+Keep layout.
+
+Improve gallery only.
+
+Gallery must behave like Sephora:
+
+Vertical thumbnails
+
+Large hero image
+
+Image zoom
+
+Lightbox
+
+Keyboard navigation
+
+Thumbnail active border
+
+Smooth transitions
+
+Preload next image
+
+====================================================
+COLORS
+====================================================
+
+Keep official shade names.
+
+Keep shade codes.
+
+Translate only descriptions into Somali.
+
+Example:
+
+Color
+
+100B
+
+Caddaan khafiif ah
+
+undertone dhexdhexaad ah
+
+----------------------------------------------------
+
+315N
+
+Bunni tan ah
+
+undertone dhexdhexaad ah
+
+----------------------------------------------------
+
+490W
+
+Bunni aad u madow
+
+undertone dahabi diirran ah
+
+----------------------------------------------------
+
+Trendy
+
+Pink mauve boodh leh
+
+----------------------------------------------------
+
+Bombshell
+
+Pink dhalaalaya
+
+----------------------------------------------------
+
+Bajan Gyal
+
+Bronzer dahabi diirran ah
+
+----------------------------------------------------
+
+Trophy Wife
+
+Dahab shimmer leh
+
+----------------------------------------------------
+
+Dolce Vita
+
+Rose nude ah
+
+====================================================
+IMAGE QUALITY
+====================================================
+
+Use official assets whenever possible.
+
+Priority:
+
+1 Official brand assets
+
+2 Sephora
+
+3 Brand CDN
+
+4 Existing project assets
+
+Never upscale blurry images.
+
+Never crop products incorrectly.
+
+Use white or clean premium backgrounds.
+
+====================================================
+FINAL QA
+====================================================
+
+Before finishing:
+
+✔ No SVG placeholders
+
+✔ No color circles
+
+✔ No color balls
+
+✔ No wrong brand images
+
+✔ No duplicated images
+
+✔ No broken URLs
+
+✔ Hero image is always product
+
+✔ Models appear later in gallery
+
+✔ Swatches are correct
+
+✔ Texture images exist
+
+✔ Lifestyle images exist
+
+✔ Every gallery feels identical to Sephora quality.
+
+The final result should look and behave like a premium beauty retailer similar to Sephora, while preserving Amara Beauty branding and all existing functionality.

@@ -1,0 +1,259 @@
+Fix the Product Detail Page gallery to behave exactly like Sephora.
+
+DO NOT translate every shade into Somali.
+
+====================================================
+SHADE RULES
+====================================================
+
+ONLY Foundation products should display Somali shade descriptions.
+
+Example:
+
+Color
+
+100B
+
+Caddaan aad u khafiif ah
+undertone dhexdhexaad ah
+
+315N
+
+Bunni tan ah
+undertone dhexdhexaad ah
+
+490W
+
+Bunni aad u madow
+undertone dahabi diirran ah
+
+DO NOT translate:
+
+Lipstick shades
+
+Lip Gloss shades
+
+Lip Liner shades
+
+Blush shades
+
+Bronzer shades
+
+Powder shades
+
+Contour shades
+
+Highlighter shades
+
+Mascara shades
+
+Eyeshadow palette names
+
+Keep official names like:
+
+Bombshell
+
+Trendy
+
+Icon
+
+Muse
+
+Dolce Vita
+
+Trophy Wife
+
+Bajan Gyal
+
+Crush on Cupid
+
+Hot Cherry
+
+Etc.
+
+====================================================
+FIX PRODUCT DETAIL GALLERY
+====================================================
+
+Current bug:
+
+Product card image is correct.
+
+But after opening the PDP,
+the gallery becomes incorrect.
+
+Some gallery images disappear.
+
+Some hero images become models.
+
+Some thumbnails don't appear.
+
+Fix this.
+
+====================================================
+
+Every PDP gallery must behave exactly like Sephora.
+
+Image order:
+
+1.
+Official product packshot
+
+2.
+Alternate product angle
+
+3.
+Swatch
+
+4.
+Texture
+
+5.
+Model wearing product
+
+6.
+Lifestyle
+
+7.
+Packaging / ingredients
+
+8.
+Video thumbnail if available
+
+====================================================
+
+The FIRST image must ALWAYS be the product.
+
+Never:
+
+model
+
+face
+
+campaign
+
+lifestyle
+
+color circle
+
+shade ball
+
+SVG placeholder
+
+====================================================
+
+Every thumbnail must be visible.
+
+Clicking any thumbnail must immediately:
+
+update hero image
+
+update zoom image
+
+update lightbox image
+
+keep selected thumbnail highlighted
+
+====================================================
+
+When changing shades:
+
+Hero image changes.
+
+Gallery changes.
+
+Thumbnails change.
+
+Lightbox changes.
+
+No blank thumbnails.
+
+No missing images.
+
+====================================================
+
+Do NOT filter gallery images away.
+
+If a product has:
+
+images[]
+
+and
+
+shadeImages[]
+
+merge them correctly.
+
+Rules:
+
+Hero =
+shadeImages[selectedShade][0]
+
+Gallery =
+[
+shadeImages[selectedShade][0],
+...remaining shadeImages,
+...product.images
+]
+
+Remove duplicates.
+
+Never lose thumbnails.
+
+====================================================
+
+Fix every product in products.ts automatically.
+
+Verify:
+
+Foundation
+
+Concealer
+
+Lipstick
+
+Lip Gloss
+
+Lip Liner
+
+Blush
+
+Bronzer
+
+Powder
+
+Mascara
+
+Eyeshadow
+
+Skincare
+
+Perfume
+
+====================================================
+
+Run final QA.
+
+Verify:
+
+✔ Hero image is always the product
+
+✔ All thumbnails visible
+
+✔ Clicking thumbnail updates hero
+
+✔ Lightbox works
+
+✔ Shade switch updates gallery
+
+✔ No blank gallery
+
+✔ No duplicated images
+
+✔ No broken image paths
+
+✔ TypeScript = 0 errors
+
+✔ Console = 0 errors
+
+The final PDP gallery should behave and look like Sephora.
