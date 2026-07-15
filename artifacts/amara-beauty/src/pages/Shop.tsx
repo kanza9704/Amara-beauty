@@ -21,7 +21,7 @@ const SKINCARE_SUBCATS = ["Cleansers","Toners","Serums","Essences","Moisturizers
 const PERFUME_SUBCATS  = ["Fruity","Floral","Gourmand","Woody","Fresh","Chypre"];
 const FRAGRANCE_FAMILIES = ["Floral","Fruity","Gourmand","Woody","Fresh","Chypre","Oriental"];
 const FRAGRANCE_GENDERS  = ["Feminine","Masculine","Unisex"];
-const PERFUME_SIZES      = [30, 50, 75, 100, 150, 200];
+const PERFUME_SIZES      = ["30 ml", "50 ml", "75 ml", "100 ml", "150 ml", "200 ml"];
 const BODY_SUBCATS     = ["Body Lotion","Body Milk","Body SPF","Body Scrub","Body Oil"];
 
 const SUBCATS_BY_CAT: Record<string, string[]> = {
@@ -442,7 +442,7 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
   // ── Fragrance-specific filter states ─────────────────────────────────
   const [fragranceFamilies,  setFragranceFamilies] = useState<Set<string>>(new Set());
   const [fragranceGenders,   setFragranceGenders]  = useState<Set<string>>(new Set());
-  const [filterSizes,        setFilterSizes]       = useState<Set<number>>(new Set());
+  const [filterSizes,        setFilterSizes]       = useState<Set<string>>(new Set());
   const [brandSearch,        setBrandSearch]        = useState("");
 
   useEffect(() => {
@@ -537,7 +537,7 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
     if (fragranceGenders.size > 0)
       list = list.filter(p => p.gender && fragranceGenders.has(p.gender));
     if (filterSizes.size > 0)
-      list = list.filter(p => p.sizes && p.sizes.some(s => filterSizes.has(s.ml)));
+      list = list.filter(p => p.sizes && p.sizes.some(s => filterSizes.has(s.label)));
 
     if (searchText.trim()) {
       const words = searchText.trim().toLowerCase().split(/\s+/).filter(Boolean);
@@ -685,19 +685,19 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
       {category === "Perfume" && (
         <FilterSection label="Size" open={openSections.has("perfSize")} onToggle={() => toggleSection("perfSize")}>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
-            {PERFUME_SIZES.map(ml => (
+            {PERFUME_SIZES.map(sizeLabel => (
               <button
-                key={ml}
-                onClick={() => setFilterSizes(prev => { const n = new Set(prev); n.has(ml) ? n.delete(ml) : n.add(ml); return n; })}
+                key={sizeLabel}
+                onClick={() => setFilterSizes(prev => { const n = new Set(prev); n.has(sizeLabel) ? n.delete(sizeLabel) : n.add(sizeLabel); return n; })}
                 style={{
                   padding: "4px 12px", fontSize: "12px", border: "1px solid",
-                  borderColor: filterSizes.has(ml) ? "#1a1a1a" : "#d1d1d1",
-                  background: filterSizes.has(ml) ? "#1a1a1a" : "transparent",
-                  color: filterSizes.has(ml) ? "#fff" : "#555",
+                  borderColor: filterSizes.has(sizeLabel) ? "#1a1a1a" : "#d1d1d1",
+                  background: filterSizes.has(sizeLabel) ? "#1a1a1a" : "transparent",
+                  color: filterSizes.has(sizeLabel) ? "#fff" : "#555",
                   cursor: "pointer", transition: "all 0.15s",
                 }}
               >
-                {ml}ml
+                {sizeLabel}
               </button>
             ))}
           </div>
@@ -1097,11 +1097,11 @@ export default function Shop({ defaultFilter = "all" }: ShopProps) {
                   ${priceRange[0]}–${priceRange[1]} <X style={{ width: "10px", height: "10px" }} />
                 </button>
               )}
-              {[...filterSizes].map(ml => (
-                <button key={ml} onClick={() => setFilterSizes(prev => { const n = new Set(prev); n.delete(ml); return n; })}
+              {[...filterSizes].map(sizeLabel => (
+                <button key={sizeLabel} onClick={() => setFilterSizes(prev => { const n = new Set(prev); n.delete(sizeLabel); return n; })}
                   style={{ display: "flex", alignItems: "center", gap: "5px", padding: "5px 12px", border: "1px solid #1a1a1a", background: "#fff", fontSize: "12px", color: "#1a1a1a", cursor: "pointer" }}
                 >
-                  {ml}ml <X style={{ width: "10px", height: "10px" }} />
+                  {sizeLabel} <X style={{ width: "10px", height: "10px" }} />
                 </button>
               ))}
               {filterVegan && (

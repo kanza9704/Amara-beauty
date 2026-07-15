@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useMemo } from "react";
   import { useParams } from "wouter";
-  import { products, getProductsByCategory, Product } from "../data/products";
+  import { products, getProductsByCategory, Product, ProductSize } from "../data/products";
   import { useCart } from "../contexts/CartContext";
   import { useWishlist } from "../contexts/WishlistContext";
   import { Heart, Star, ChevronDown, ChevronUp, RotateCcw, ZoomIn, X, ChevronLeft, ChevronRight, Truck } from "lucide-react";
@@ -137,7 +137,7 @@ import { useState, useEffect, useRef, useMemo } from "react";
     const [notifyMethod, setNotifyMethod] = useState<"email" | "whatsapp">("email");
     const [notifySuccess, setNotifySuccess] = useState(false);
     const touchStartX = useRef<number | null>(null);
-    const [selectedSize, setSelectedSize] = useState<{ ml: number; price: number } | null>(
+    const [selectedSize, setSelectedSize] = useState<ProductSize | null>(
       product?.sizes?.[1] ?? product?.sizes?.[0] ?? null
     );
 
@@ -232,14 +232,18 @@ import { useState, useEffect, useRef, useMemo } from "react";
       );
     }
 
+    const sizeImgs: string[] = (product.sizeImages && selectedSize && product.sizeImages[selectedSize.label])
+      ? product.sizeImages[selectedSize.label]
+      : [];
     const shadeImgs: string[] = (product.shadeImages && selectedShade && product.shadeImages[selectedShade])
       ? product.shadeImages[selectedShade]
       : [];
-    const productImgs: string[] = (product.images && product.images.length > 0)
+    const variantImgs = sizeImgs.length > 0 ? sizeImgs : shadeImgs;
+    const baseImgs: string[] = (product.images && product.images.length > 0)
       ? product.images
       : (product.image ? [product.image] : []);
     const _gallSeen = new Set<string>();
-    const gallery: string[] = [...productImgs, ...shadeImgs].filter((src): src is string => {
+    const gallery: string[] = [...variantImgs, ...baseImgs].filter((src): src is string => {
       if (!src || typeof src !== "string" || !src.trim()) return false;
       if (_gallSeen.has(src)) return false;
       _gallSeen.add(src);
@@ -262,6 +266,11 @@ import { useState, useEffect, useRef, useMemo } from "react";
 
     const handleShadeSelect = (shade: string) => {
       setSelectedShade(shade);
+      setSelectedImageIndex(0);
+    };
+
+    const handleSizeSelect = (size: ProductSize) => {
+      setSelectedSize(size);
       setSelectedImageIndex(0);
     };
 
@@ -696,15 +705,15 @@ import { useState, useEffect, useRef, useMemo } from "react";
               {product.sizes && product.sizes.length > 0 && (
                 <div style={{ marginBottom: "20px" }}>
                   <p style={{ fontSize: "11px", fontWeight: 700, color: "#888", margin: "0 0 10px 0", letterSpacing: "0.08em", textTransform: "uppercase" }}>
-                    Size: <span style={{ color: "#1a1a1a", fontWeight: 400 }}>{selectedSize ? `${selectedSize.ml} ml` : "Select"}</span>
+                    Size: <span style={{ color: "#1a1a1a", fontWeight: 400 }}>{selectedSize ? selectedSize.label : "Select"}</span>
                   </p>
                   <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
                     {product.sizes.map((size) => {
-                      const active = selectedSize?.ml === size.ml;
+                      const active = selectedSize?.label === size.label;
                       return (
                         <button
-                          key={size.ml}
-                          onClick={() => setSelectedSize(size)}
+                          key={size.label}
+                          onClick={() => handleSizeSelect(size)}
                           style={{
                             padding: "9px 16px",
                             border: `1.5px solid ${active ? "#1a1a1a" : "#e0e0e0"}`,
@@ -715,7 +724,7 @@ import { useState, useEffect, useRef, useMemo } from "react";
                             display: "flex", flexDirection: "column", alignItems: "center", gap: "2px",
                           }}
                         >
-                          <span>{size.ml} ml</span>
+                          <span>{size.label}</span>
                           <span style={{ fontSize: "11px", fontWeight: 400, opacity: 0.8 }}>${size.price}</span>
                         </button>
                       );

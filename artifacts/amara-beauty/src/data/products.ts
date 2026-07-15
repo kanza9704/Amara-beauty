@@ -1,3 +1,8 @@
+export interface ProductSize {
+  label: string;
+  price: number;
+}
+
 export interface Product {
   id: string;
   name: string;
@@ -21,6 +26,8 @@ export interface Product {
   shadeDescriptions?: Record<string, string>;
   images?: string[];
   shadeImages?: Record<string, string[]>;
+  sizes?: ProductSize[];
+  sizeImages?: Record<string, string[]>;
   tags?: string[];
   vegan?: boolean;
   crueltyFree?: boolean;
@@ -41,7 +48,6 @@ export interface Product {
   occasion?: string[];
   season?: string[];
   gender?: "Feminine" | "Masculine" | "Unisex";
-  sizes?: Array<{ ml: number; price: number }>;
   // ── Sunscreen-specific fields ─────────────────────────────────────────────
   spfRating?: string;
   paRating?: string;
@@ -197,56 +203,56 @@ export const products: Product[] = [
       "#490": "ugu mugdida badan, undertone kulul ah",
     },
     shadeImages: {
-      "#100": ["/images/fenty-foundation-official.jpg", "/images/fenty-sm-210-alt.jpg", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-swatches-330.jpg", "/images/fenty-sm-fb30031.jpg", "/images/fenty-fdn-lifestyle.png"],
-      "#110": ["/images/fenty-foundation-official.jpg", "/images/fenty-sm-210-alt.jpg", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-swatches-330.jpg", "/images/fenty-sm-fb30031.jpg", "/images/fenty-fdn-lifestyle.png"],
-      "#120": ["/images/fenty-foundation-official.jpg", "/images/fenty-sm-210-alt.jpg", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-swatches-330.jpg", "/images/fenty-sm-fb30031.jpg", "/images/fenty-fdn-lifestyle.png"],
-      "#125": ["/images/fenty-foundation-official.jpg", "/images/fenty-sm-210-alt.jpg", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-swatches-330.jpg", "/images/fenty-sm-fb30031.jpg", "/images/fenty-fdn-lifestyle.png"],
-      "#130": ["/images/fenty-foundation-official.jpg", "/images/fenty-sm-210-alt.jpg", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-swatches-330.jpg", "/images/fenty-sm-fb30031.jpg", "/images/fenty-fdn-lifestyle.png"],
-      "#140": ["/images/fenty-foundation-official.jpg", "/images/fenty-sm-210-alt.jpg", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-swatches-330.jpg", "/images/fenty-sm-fb30031.jpg", "/images/fenty-fdn-lifestyle.png"],
-      "#150": ["/images/fenty-foundation-official.jpg", "/images/fenty-sm-210-alt.jpg", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-swatches-330.jpg", "/images/fenty-sm-fb30031.jpg", "/images/fenty-fdn-lifestyle.png"],
-      "#160": ["/images/fenty-foundation-official.jpg", "/images/fenty-sm-210-alt.jpg", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-swatches-330.jpg", "/images/fenty-sm-fb30031.jpg", "/images/fenty-fdn-lifestyle.png"],
-      "#170": ["/images/fenty-foundation-official.jpg", "/images/fenty-sm-210-alt.jpg", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-swatches-330.jpg", "/images/fenty-sm-fb30031.jpg", "/images/fenty-fdn-lifestyle.png"],
-      "#175": ["/images/fenty-foundation-official.jpg", "/images/fenty-sm-210-alt.jpg", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-swatches-330.jpg", "/images/fenty-sm-fb30031.jpg", "/images/fenty-fdn-lifestyle.png"],
-      "#180": ["/images/fenty-foundation-official.jpg", "/images/fenty-sm-210-alt.jpg", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-swatches-330.jpg", "/images/fenty-sm-fb30031.jpg", "/images/fenty-fdn-lifestyle.png"],
-      "#185": ["/images/fenty-foundation-official.jpg", "/images/fenty-sm-210-alt.jpg", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-swatches-330.jpg", "/images/fenty-sm-fb30031.jpg", "/images/fenty-fdn-lifestyle.png"],
-      "#190": ["/images/fenty-foundation-official.jpg", "/images/fenty-sm-210-alt.jpg", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-swatches-330.jpg", "/images/fenty-sm-fb30031.jpg", "/images/fenty-fdn-lifestyle.png"],
-      "#200": ["/images/fenty-foundation-official.jpg", "/images/fenty-sm-210-alt.jpg", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-swatches-330.jpg", "/images/fenty-sm-fb30031.jpg", "/images/fenty-fdn-lifestyle.png"],
-      "#210": ["/images/fenty-foundation-official.jpg", "/images/fenty-sm-210-alt.jpg", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-swatches-330.jpg", "/images/fenty-sm-fb30031.jpg", "/images/fenty-fdn-lifestyle.png"],
-      "#220": ["/images/fenty-foundation-official.jpg", "/images/fenty-sm-210-alt.jpg", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-swatches-330.jpg", "/images/fenty-sm-fb30031.jpg", "/images/fenty-fdn-lifestyle.png"],
-      "#225": ["/images/fenty-foundation-official.jpg", "/images/fenty-sm-210-alt.jpg", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-swatches-330.jpg", "/images/fenty-sm-fb30031.jpg", "/images/fenty-fdn-lifestyle.png"],
-      "#230": ["/images/fenty-foundation-official.jpg", "/images/fenty-sm-210-alt.jpg", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-swatches-330.jpg", "/images/fenty-sm-fb30031.jpg", "/images/fenty-fdn-lifestyle.png"],
-      "#235": ["/images/fenty-foundation-official.jpg", "/images/fenty-sm-210-alt.jpg", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-swatches-330.jpg", "/images/fenty-sm-fb30031.jpg", "/images/fenty-fdn-lifestyle.png"],
-      "#240": ["/images/fenty-foundation-official.jpg", "/images/fenty-sm-210-alt.jpg", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-swatches-330.jpg", "/images/fenty-sm-fb30031.jpg", "/images/fenty-fdn-lifestyle.png"],
-      "#250": ["/images/fenty-foundation-official.jpg", "/images/fenty-sm-210-alt.jpg", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-swatches-330.jpg", "/images/fenty-sm-fb30031.jpg", "/images/fenty-fdn-lifestyle.png"],
-      "#260": ["/images/fenty-foundation-official.jpg", "/images/fenty-sm-210-alt.jpg", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-swatches-330.jpg", "/images/fenty-sm-fb30031.jpg", "/images/fenty-fdn-lifestyle.png"],
-      "#265": ["/images/fenty-foundation-official.jpg", "/images/fenty-sm-210-alt.jpg", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-swatches-330.jpg", "/images/fenty-sm-fb30031.jpg", "/images/fenty-fdn-lifestyle.png"],
-      "#270": ["/images/fenty-foundation-official.jpg", "/images/fenty-sm-210-alt.jpg", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-swatches-330.jpg", "/images/fenty-sm-fb30031.jpg", "/images/fenty-fdn-lifestyle.png"],
-      "#280": ["/images/fenty-foundation-official.jpg", "/images/fenty-sm-210-alt.jpg", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-swatches-330.jpg", "/images/fenty-sm-fb30031.jpg", "/images/fenty-fdn-lifestyle.png"],
-      "#290": ["/images/fenty-foundation-official.jpg", "/images/fenty-sm-210-alt.jpg", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-swatches-330.jpg", "/images/fenty-sm-fb30031.jpg", "/images/fenty-fdn-lifestyle.png"],
-      "#295": ["/images/fenty-foundation-official.jpg", "/images/fenty-sm-210-alt.jpg", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-swatches-330.jpg", "/images/fenty-sm-fb30031.jpg", "/images/fenty-fdn-lifestyle.png"],
-      "#300": ["/images/fenty-foundation-official.jpg", "/images/fenty-sm-210-alt.jpg", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-swatches-330.jpg", "/images/fenty-sm-fb30031.jpg", "/images/fenty-fdn-lifestyle.png"],
-      "#310": ["/images/fenty-foundation-official.jpg", "/images/fenty-sm-210-alt.jpg", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-swatches-330.jpg", "/images/fenty-sm-fb30031.jpg", "/images/fenty-fdn-lifestyle.png"],
-      "#315": ["/images/fenty-foundation-official.jpg", "/images/fenty-sm-210-alt.jpg", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-swatches-330.jpg", "/images/fenty-sm-fb30031.jpg", "/images/fenty-fdn-lifestyle.png"],
-      "#330": ["/images/fenty-foundation-official.jpg", "/images/fenty-sm-210-alt.jpg", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-swatches-330.jpg", "/images/fenty-sm-fb30031.jpg", "/images/fenty-fdn-lifestyle.png"],
-      "#335": ["/images/fenty-foundation-official.jpg", "/images/fenty-sm-210-alt.jpg", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-swatches-330.jpg", "/images/fenty-sm-fb30031.jpg", "/images/fenty-fdn-lifestyle.png"],
-      "#345": ["/images/fenty-foundation-official.jpg", "/images/fenty-sm-210-alt.jpg", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-swatches-330.jpg", "/images/fenty-sm-fb30031.jpg", "/images/fenty-fdn-lifestyle.png"],
-      "#350": ["/images/fenty-foundation-official.jpg", "/images/fenty-sm-210-alt.jpg", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-swatches-330.jpg", "/images/fenty-sm-fb30031.jpg", "/images/fenty-fdn-lifestyle.png"],
-      "#360": ["/images/fenty-foundation-official.jpg", "/images/fenty-sm-210-alt.jpg", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-swatches-330.jpg", "/images/fenty-sm-fb30031.jpg", "/images/fenty-fdn-lifestyle.png"],
-      "#370": ["/images/fenty-foundation-official.jpg", "/images/fenty-sm-210-alt.jpg", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-swatches-330.jpg", "/images/fenty-sm-fb30031.jpg", "/images/fenty-fdn-lifestyle.png"],
-      "#385": ["/images/fenty-foundation-official.jpg", "/images/fenty-sm-210-alt.jpg", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-swatches-330.jpg", "/images/fenty-sm-fb30031.jpg", "/images/fenty-fdn-lifestyle.png"],
-      "#390": ["/images/fenty-foundation-official.jpg", "/images/fenty-sm-210-alt.jpg", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-swatches-330.jpg", "/images/fenty-sm-fb30031.jpg", "/images/fenty-fdn-lifestyle.png"],
-      "#400": ["/images/fenty-foundation-official.jpg", "/images/fenty-sm-210-alt.jpg", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-swatches-330.jpg", "/images/fenty-sm-fb30031.jpg", "/images/fenty-fdn-lifestyle.png"],
-      "#410": ["/images/fenty-foundation-official.jpg", "/images/fenty-sm-210-alt.jpg", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-swatches-330.jpg", "/images/fenty-sm-fb30031.jpg", "/images/fenty-fdn-lifestyle.png"],
-      "#420": ["/images/fenty-foundation-official.jpg", "/images/fenty-sm-210-alt.jpg", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-swatches-330.jpg", "/images/fenty-sm-fb30031.jpg", "/images/fenty-fdn-lifestyle.png"],
-      "#425": ["/images/fenty-foundation-official.jpg", "/images/fenty-sm-210-alt.jpg", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-swatches-330.jpg", "/images/fenty-sm-fb30031.jpg", "/images/fenty-fdn-lifestyle.png"],
-      "#430": ["/images/fenty-foundation-official.jpg", "/images/fenty-sm-210-alt.jpg", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-swatches-330.jpg", "/images/fenty-sm-fb30031.jpg", "/images/fenty-fdn-lifestyle.png"],
-      "#440": ["/images/fenty-foundation-official.jpg", "/images/fenty-sm-210-alt.jpg", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-swatches-330.jpg", "/images/fenty-sm-fb30031.jpg", "/images/fenty-fdn-lifestyle.png"],
-      "#445": ["/images/fenty-foundation-official.jpg", "/images/fenty-sm-210-alt.jpg", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-swatches-330.jpg", "/images/fenty-sm-fb30031.jpg", "/images/fenty-fdn-lifestyle.png"],
-      "#450": ["/images/fenty-foundation-official.jpg", "/images/fenty-sm-210-alt.jpg", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-swatches-330.jpg", "/images/fenty-sm-fb30031.jpg", "/images/fenty-fdn-lifestyle.png"],
-      "#470": ["/images/fenty-foundation-official.jpg", "/images/fenty-sm-210-alt.jpg", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-swatches-330.jpg", "/images/fenty-sm-fb30031.jpg", "/images/fenty-fdn-lifestyle.png"],
-      "#480": ["/images/fenty-foundation-official.jpg", "/images/fenty-sm-210-alt.jpg", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-swatches-330.jpg", "/images/fenty-sm-fb30031.jpg", "/images/fenty-fdn-lifestyle.png"],
-      "#485": ["/images/fenty-foundation-official.jpg", "/images/fenty-sm-210-alt.jpg", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-swatches-330.jpg", "/images/fenty-sm-fb30031.jpg", "/images/fenty-fdn-lifestyle.png"],
-      "#490": ["/images/fenty-foundation-official.jpg", "/images/fenty-sm-210-alt.jpg", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-swatches-330.jpg", "/images/fenty-sm-fb30031.jpg", "/images/fenty-fdn-lifestyle.png"],
+      "#100": ["/images/fenty-fdn-bottle-100.svg", "/images/fenty-fdn-model.png", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-texture.png", "/images/fenty-fdn-lifestyle.png"],
+      "#110": ["/images/fenty-fdn-bottle-110.svg", "/images/fenty-fdn-model.png", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-texture.png", "/images/fenty-fdn-lifestyle.png"],
+      "#120": ["/images/fenty-fdn-bottle-120.svg", "/images/fenty-fdn-model.png", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-texture.png", "/images/fenty-fdn-lifestyle.png"],
+      "#125": ["/images/fenty-fdn-bottle-125.svg", "/images/fenty-fdn-model.png", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-texture.png", "/images/fenty-fdn-lifestyle.png"],
+      "#130": ["/images/fenty-fdn-bottle-130.svg", "/images/fenty-fdn-model.png", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-texture.png", "/images/fenty-fdn-lifestyle.png"],
+      "#140": ["/images/fenty-fdn-bottle-140.svg", "/images/fenty-fdn-model.png", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-texture.png", "/images/fenty-fdn-lifestyle.png"],
+      "#150": ["/images/fenty-fdn-bottle-150.svg", "/images/fenty-fdn-model.png", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-texture.png", "/images/fenty-fdn-lifestyle.png"],
+      "#160": ["/images/fenty-fdn-bottle-160.svg", "/images/fenty-fdn-model.png", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-texture.png", "/images/fenty-fdn-lifestyle.png"],
+      "#170": ["/images/fenty-fdn-bottle-170.svg", "/images/fenty-fdn-model.png", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-texture.png", "/images/fenty-fdn-lifestyle.png"],
+      "#175": ["/images/fenty-fdn-bottle-175.svg", "/images/fenty-fdn-model.png", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-texture.png", "/images/fenty-fdn-lifestyle.png"],
+      "#180": ["/images/fenty-fdn-bottle-180.svg", "/images/fenty-fdn-model.png", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-texture.png", "/images/fenty-fdn-lifestyle.png"],
+      "#185": ["/images/fenty-fdn-bottle-185.svg", "/images/fenty-fdn-model.png", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-texture.png", "/images/fenty-fdn-lifestyle.png"],
+      "#190": ["/images/fenty-fdn-bottle-190.svg", "/images/fenty-fdn-model.png", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-texture.png", "/images/fenty-fdn-lifestyle.png"],
+      "#200": ["/images/fenty-fdn-bottle-200.svg", "/images/fenty-fdn-model.png", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-texture.png", "/images/fenty-fdn-lifestyle.png"],
+      "#210": ["/images/fenty-fdn-bottle-210.svg", "/images/fenty-fdn-model.png", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-texture.png", "/images/fenty-fdn-lifestyle.png"],
+      "#220": ["/images/fenty-fdn-bottle-220.svg", "/images/fenty-fdn-model.png", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-texture.png", "/images/fenty-fdn-lifestyle.png"],
+      "#225": ["/images/fenty-fdn-bottle-225.svg", "/images/fenty-fdn-model.png", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-texture.png", "/images/fenty-fdn-lifestyle.png"],
+      "#230": ["/images/fenty-fdn-bottle-230.svg", "/images/fenty-fdn-model.png", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-texture.png", "/images/fenty-fdn-lifestyle.png"],
+      "#235": ["/images/fenty-fdn-bottle-235.svg", "/images/fenty-fdn-model.png", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-texture.png", "/images/fenty-fdn-lifestyle.png"],
+      "#240": ["/images/fenty-fdn-bottle-240.svg", "/images/fenty-fdn-model.png", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-texture.png", "/images/fenty-fdn-lifestyle.png"],
+      "#250": ["/images/fenty-fdn-bottle-250.svg", "/images/fenty-fdn-model.png", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-texture.png", "/images/fenty-fdn-lifestyle.png"],
+      "#260": ["/images/fenty-fdn-bottle-260.svg", "/images/fenty-fdn-model.png", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-texture.png", "/images/fenty-fdn-lifestyle.png"],
+      "#265": ["/images/fenty-fdn-bottle-265.svg", "/images/fenty-fdn-model.png", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-texture.png", "/images/fenty-fdn-lifestyle.png"],
+      "#270": ["/images/fenty-fdn-bottle-270.svg", "/images/fenty-fdn-model.png", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-texture.png", "/images/fenty-fdn-lifestyle.png"],
+      "#280": ["/images/fenty-fdn-bottle-280.svg", "/images/fenty-fdn-model.png", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-texture.png", "/images/fenty-fdn-lifestyle.png"],
+      "#290": ["/images/fenty-fdn-bottle-290.svg", "/images/fenty-fdn-model.png", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-texture.png", "/images/fenty-fdn-lifestyle.png"],
+      "#295": ["/images/fenty-fdn-bottle-295.svg", "/images/fenty-fdn-model.png", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-texture.png", "/images/fenty-fdn-lifestyle.png"],
+      "#300": ["/images/fenty-fdn-bottle-300.svg", "/images/fenty-fdn-model.png", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-texture.png", "/images/fenty-fdn-lifestyle.png"],
+      "#310": ["/images/fenty-fdn-bottle-310.svg", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-foundation-310.jpg", "/images/fenty-fdn-model.png", "/images/fenty-fdn-texture.png", "/images/fenty-fdn-lifestyle.png"],
+      "#315": ["/images/fenty-fdn-bottle-315.svg", "/images/fenty-fdn-model.png", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-texture.png", "/images/fenty-fdn-lifestyle.png"],
+      "#330": ["/images/fenty-fdn-bottle-330.svg", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-foundation-330.jpg", "/images/fenty-fdn-model.png", "/images/fenty-fdn-texture.png", "/images/fenty-fdn-lifestyle.png"],
+      "#335": ["/images/fenty-fdn-bottle-335.svg", "/images/fenty-fdn-model.png", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-texture.png", "/images/fenty-fdn-lifestyle.png"],
+      "#345": ["/images/fenty-fdn-bottle-345.svg", "/images/fenty-fdn-model.png", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-texture.png", "/images/fenty-fdn-lifestyle.png"],
+      "#350": ["/images/fenty-fdn-bottle-350.svg", "/images/fenty-fdn-model.png", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-texture.png", "/images/fenty-fdn-lifestyle.png"],
+      "#360": ["/images/fenty-fdn-bottle-360.svg", "/images/fenty-fdn-model.png", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-texture.png", "/images/fenty-fdn-lifestyle.png"],
+      "#370": ["/images/fenty-fdn-bottle-370.svg", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-foundation-370.jpg", "/images/fenty-fdn-model.png", "/images/fenty-fdn-texture.png", "/images/fenty-fdn-lifestyle.png"],
+      "#385": ["/images/fenty-fdn-bottle-385.svg", "/images/fenty-fdn-model.png", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-texture.png", "/images/fenty-fdn-lifestyle.png"],
+      "#390": ["/images/fenty-fdn-bottle-390.svg", "/images/fenty-fdn-model.png", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-texture.png", "/images/fenty-fdn-lifestyle.png"],
+      "#400": ["/images/fenty-fdn-bottle-400.svg", "/images/fenty-fdn-model.png", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-texture.png", "/images/fenty-fdn-lifestyle.png"],
+      "#410": ["/images/fenty-fdn-bottle-410.svg", "/images/fenty-fdn-model.png", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-texture.png", "/images/fenty-fdn-lifestyle.png"],
+      "#420": ["/images/fenty-fdn-bottle-420.svg", "/images/fenty-fdn-model.png", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-texture.png", "/images/fenty-fdn-lifestyle.png"],
+      "#425": ["/images/fenty-fdn-bottle-425.svg", "/images/fenty-fdn-model.png", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-texture.png", "/images/fenty-fdn-lifestyle.png"],
+      "#430": ["/images/fenty-fdn-bottle-430.svg", "/images/fenty-fdn-model.png", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-texture.png", "/images/fenty-fdn-lifestyle.png"],
+      "#440": ["/images/fenty-fdn-bottle-440.svg", "/images/fenty-fdn-model.png", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-texture.png", "/images/fenty-fdn-lifestyle.png"],
+      "#445": ["/images/fenty-fdn-bottle-445.svg", "/images/fenty-fdn-model.png", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-texture.png", "/images/fenty-fdn-lifestyle.png"],
+      "#450": ["/images/fenty-fdn-bottle-450.svg", "/images/fenty-fdn-model.png", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-texture.png", "/images/fenty-fdn-lifestyle.png"],
+      "#470": ["/images/fenty-fdn-bottle-470.svg", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-foundation-470.jpg", "/images/fenty-fdn-model.png", "/images/fenty-fdn-texture.png", "/images/fenty-fdn-lifestyle.png"],
+      "#480": ["/images/fenty-fdn-bottle-480.svg", "/images/fenty-fdn-model.png", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-texture.png", "/images/fenty-fdn-lifestyle.png"],
+      "#485": ["/images/fenty-fdn-bottle-485.svg", "/images/fenty-fdn-model.png", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-texture.png", "/images/fenty-fdn-lifestyle.png"],
+      "#490": ["/images/fenty-fdn-bottle-490.svg", "/images/fenty-fdn-model.png", "/images/fenty-fdn-swatches-official.jpg", "/images/fenty-fdn-texture.png", "/images/fenty-fdn-lifestyle.png"],
     },
   },
   {
@@ -3361,9 +3367,9 @@ export const products: Product[] = [
     season: ["Spring", "Summer", "Autumn"],
     gender: "Feminine",
     sizes: [
-      { ml: 30, price: 78 },
-      { ml: 50, price: 118 },
-      { ml: 100, price: 175 },
+      { label: "30 ml", price: 78 },
+      { label: "50 ml", price: 118 },
+      { label: "100 ml", price: 175 },
     ],
   },
   {
@@ -3406,9 +3412,9 @@ export const products: Product[] = [
     season: ["Autumn", "Winter", "Spring"],
     gender: "Feminine",
     sizes: [
-      { ml: 30, price: 82 },
-      { ml: 50, price: 125 },
-      { ml: 100, price: 185 },
+      { label: "30 ml", price: 82 },
+      { label: "50 ml", price: 125 },
+      { label: "100 ml", price: 185 },
     ],
   },
 
@@ -3451,9 +3457,23 @@ export const products: Product[] = [
     season: ["Spring", "Summer"],
     gender: "Feminine",
     sizes: [
-      { ml: 50, price: 135 },
-      { ml: 100, price: 185 },
+      { label: "50 ml", price: 135 },
+      { label: "100 ml", price: 185 },
     ],
+    sizeImages: {
+      "50 ml": [
+        "/images/chanel-chance-official.jpg",
+        "/images/chanel-chance-angle.svg",
+        "/images/chanel-chance-bottle.svg",
+        "/images/chanel-chance-box.svg",
+      ],
+      "100 ml": [
+        "/images/chanel-chance-official.jpg",
+        "/images/chanel-chance-bottle.svg",
+        "/images/chanel-chance-angle.svg",
+        "/images/chanel-chance-box.svg",
+      ],
+    },
   },
   {
     id: "perf-16",
@@ -3494,9 +3514,9 @@ export const products: Product[] = [
     season: ["Autumn", "Winter", "All Season"],
     gender: "Feminine",
     sizes: [
-      { ml: 35, price: 98 },
-      { ml: 50, price: 148 },
-      { ml: 100, price: 195 },
+      { label: "35 ml", price: 98 },
+      { label: "50 ml", price: 148 },
+      { label: "100 ml", price: 195 },
     ],
   },
 
@@ -3538,9 +3558,9 @@ export const products: Product[] = [
     season: ["Autumn", "Winter"],
     gender: "Feminine",
     sizes: [
-      { ml: 30, price: 72 },
-      { ml: 50, price: 105 },
-      { ml: 90, price: 148 },
+      { label: "30 ml", price: 72 },
+      { label: "50 ml", price: 105 },
+      { label: "90 ml", price: 148 },
     ],
   },
   {
@@ -3581,10 +3601,30 @@ export const products: Product[] = [
     season: ["Spring", "Summer", "Autumn"],
     gender: "Feminine",
     sizes: [
-      { ml: 30, price: 65 },
-      { ml: 50, price: 95 },
-      { ml: 90, price: 132 },
+      { label: "30 ml", price: 65 },
+      { label: "50 ml", price: 95 },
+      { label: "90 ml", price: 132 },
     ],
+    sizeImages: {
+      "30 ml": [
+        "/images/ysl-mon-paris-packshot.jpg",
+        "/images/ysl-mon-paris-box.jpg",
+        "/images/ysl-mon-paris-angle.jpg",
+        "/images/ysl-mon-paris-lifestyle.jpg",
+      ],
+      "50 ml": [
+        "/images/ysl-mon-paris-packshot.jpg",
+        "/images/ysl-mon-paris-angle.jpg",
+        "/images/ysl-mon-paris-box.jpg",
+        "/images/ysl-mon-paris-lifestyle.jpg",
+      ],
+      "90 ml": [
+        "/images/ysl-mon-paris-packshot.jpg",
+        "/images/ysl-mon-paris-lifestyle.jpg",
+        "/images/ysl-mon-paris-angle.jpg",
+        "/images/ysl-mon-paris-box.jpg",
+      ],
+    },
   },
 
   // ── PERFUME — KAYALI ─────────────────────────────────────────────────────
@@ -3627,8 +3667,8 @@ export const products: Product[] = [
     season: ["Spring", "Summer"],
     gender: "Feminine",
     sizes: [
-      { ml: 50, price: 68 },
-      { ml: 100, price: 110 },
+      { label: "50 ml", price: 68 },
+      { label: "100 ml", price: 110 },
     ],
   },
   {
@@ -3670,8 +3710,8 @@ export const products: Product[] = [
     season: ["Autumn", "Winter", "All Season"],
     gender: "Feminine",
     sizes: [
-      { ml: 50, price: 72 },
-      { ml: 100, price: 118 },
+      { label: "50 ml", price: 72 },
+      { label: "100 ml", price: 118 },
     ],
   },
 
@@ -3714,9 +3754,9 @@ export const products: Product[] = [
     season: ["Spring", "Summer", "Autumn"],
     gender: "Feminine",
     sizes: [
-      { ml: 30, price: 72 },
-      { ml: 50, price: 108 },
-      { ml: 100, price: 155 },
+      { label: "30 ml", price: 72 },
+      { label: "50 ml", price: 108 },
+      { label: "100 ml", price: 155 },
     ],
   },
   {
@@ -3758,9 +3798,9 @@ export const products: Product[] = [
     season: ["Spring", "Summer"],
     gender: "Feminine",
     sizes: [
-      { ml: 25, price: 58 },
-      { ml: 50, price: 96 },
-      { ml: 75, price: 128 },
+      { label: "25 ml", price: 58 },
+      { label: "50 ml", price: 96 },
+      { label: "75 ml", price: 128 },
     ],
   },
 
@@ -3804,9 +3844,9 @@ export const products: Product[] = [
     season: ["Spring", "Summer", "Autumn"],
     gender: "Feminine",
     sizes: [
-      { ml: 30, price: 68 },
-      { ml: 50, price: 110 },
-      { ml: 100, price: 148 },
+      { label: "30 ml", price: 68 },
+      { label: "50 ml", price: 110 },
+      { label: "100 ml", price: 148 },
     ],
   },
 
@@ -3851,9 +3891,9 @@ export const products: Product[] = [
     season: ["Autumn", "Winter", "Spring"],
     gender: "Feminine",
     sizes: [
-      { ml: 30, price: 68 },
-      { ml: 50, price: 108 },
-      { ml: 100, price: 165 },
+      { label: "30 ml", price: 68 },
+      { label: "50 ml", price: 108 },
+      { label: "100 ml", price: 165 },
     ],
   },
 
@@ -3897,9 +3937,9 @@ export const products: Product[] = [
     season: ["Autumn", "Winter"],
     gender: "Feminine",
     sizes: [
-      { ml: 30, price: 72 },
-      { ml: 50, price: 108 },
-      { ml: 80, price: 145 },
+      { label: "30 ml", price: 72 },
+      { label: "50 ml", price: 108 },
+      { label: "80 ml", price: 145 },
     ],
   },
 
@@ -3943,9 +3983,9 @@ export const products: Product[] = [
     season: ["All Season", "Autumn", "Spring"],
     gender: "Feminine",
     sizes: [
-      { ml: 30, price: 68 },
-      { ml: 50, price: 110 },
-      { ml: 100, price: 158 },
+      { label: "30 ml", price: 68 },
+      { label: "50 ml", price: 110 },
+      { label: "100 ml", price: 158 },
     ],
   },
 
@@ -3988,9 +4028,9 @@ export const products: Product[] = [
     season: ["Spring", "Summer"],
     gender: "Feminine",
     sizes: [
-      { ml: 30, price: 65 },
-      { ml: 50, price: 96 },
-      { ml: 100, price: 140 },
+      { label: "30 ml", price: 65 },
+      { label: "50 ml", price: 96 },
+      { label: "100 ml", price: 140 },
     ],
   },
 
@@ -4034,9 +4074,9 @@ export const products: Product[] = [
     season: ["Spring", "Summer"],
     gender: "Unisex",
     sizes: [
-      { ml: 30, price: 68 },
-      { ml: 100, price: 108 },
-      { ml: 200, price: 165 },
+      { label: "30 ml", price: 68 },
+      { label: "100 ml", price: 108 },
+      { label: "200 ml", price: 165 },
     ],
   },
 
@@ -4080,9 +4120,9 @@ export const products: Product[] = [
     season: ["Autumn", "Winter"],
     gender: "Unisex",
     sizes: [
-      { ml: 30, price: 95 },
-      { ml: 50, price: 145 },
-      { ml: 100, price: 210 },
+      { label: "30 ml", price: 95 },
+      { label: "50 ml", price: 145 },
+      { label: "100 ml", price: 210 },
     ],
   },
 
