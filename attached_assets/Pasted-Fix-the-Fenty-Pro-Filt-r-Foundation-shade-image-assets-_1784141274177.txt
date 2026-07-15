@@ -1,0 +1,101 @@
+Fix the Fenty Pro Filt'r Foundation shade image assets.
+
+Current behavior:
+- Shade switching works correctly.
+- Clicking shade #185 updates the hero image.
+- However, the hero becomes a flat SVG illustration instead of a realistic Fenty foundation bottle.
+
+Do not change the shade switching logic.
+
+Only replace the shade-specific image assets.
+
+Requirements:
+
+1. Remove all generated SVG bottle illustrations from:
+   product.shadeImages
+
+Examples:
+- /images/fenty-fdn-bottle-100.svg
+- /images/fenty-fdn-bottle-185.svg
+- /images/fenty-fdn-bottle-490.svg
+
+2. Replace them with realistic, premium bottle packshots.
+
+Each shade should use the same exact Fenty bottle shape and packaging.
+Only the liquid color should change by shade.
+
+3. The bottle must match the correct Fenty Pro Filt'r Soft Matte packaging:
+- frosted rectangular glass bottle
+- black pump/cap
+- vertical “FENTY BEAUTY” branding
+- realistic studio lighting
+- white or light neutral background
+- no illustrated labels
+- no cartoon shapes
+- no large printed shade number on the bottle
+
+4. Use this file naming format:
+
+/images/fenty-foundation-shade-100.jpg
+/images/fenty-foundation-shade-110.jpg
+/images/fenty-foundation-shade-185.jpg
+/images/fenty-foundation-shade-315.jpg
+/images/fenty-foundation-shade-425.jpg
+/images/fenty-foundation-shade-490.jpg
+
+5. Update shadeImages like this:
+
+shadeImages: {
+  "#100": [
+    "/images/fenty-foundation-shade-100.jpg",
+    "/images/fenty-foundation-texture-100.jpg",
+  ],
+  "#185": [
+    "/images/fenty-foundation-shade-185.jpg",
+    "/images/fenty-foundation-texture-185.jpg",
+  ],
+  "#315": [
+    "/images/fenty-foundation-shade-315.jpg",
+    "/images/fenty-foundation-texture-315.jpg",
+  ],
+  "#425": [
+    "/images/fenty-foundation-shade-425.jpg",
+    "/images/fenty-foundation-texture-425.jpg",
+  ],
+  "#490": [
+    "/images/fenty-foundation-shade-490.jpg",
+    "/images/fenty-foundation-texture-490.jpg",
+  ],
+}
+
+6. Keep this behavior:
+- clicking a shade updates hero
+- selected shade ring moves
+- hero resets to image index 0
+- thumbnails and lightbox update
+- productImgs still remain after shade-specific images
+- no changes to product ID, price, stock, reviews, routes, cart, wishlist, or search
+
+7. Audit all 50 foundation shades.
+
+8. If 50 unique realistic packshots are unavailable:
+- use one realistic base bottle template
+- recolor only the liquid inside the bottle
+- preserve all packaging details exactly
+- do not use SVG illustrations
+
+9. Final QA:
+- test #100, #185, #315, #425, #490
+- verify visible liquid color changes
+- verify bottle shape remains identical
+- verify no SVG bottle appears
+- verify hero and thumbnails update
+- run tsc --noEmit
+- confirm console 0 errors
+
+Return:
+- SVG bottle count removed
+- realistic JPG/PNG count added
+- files changed
+- TypeScript result
+- console result
