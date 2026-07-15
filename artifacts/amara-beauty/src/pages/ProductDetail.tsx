@@ -801,6 +801,74 @@ import { useState, useEffect, useRef, useMemo } from "react";
                 </div>
               </div>
 
+              {/* ── Sunscreen info block ─────────────────────── */}
+              {(product.spfRating || product.paRating) && (
+                <div style={{
+                  padding: "16px 18px",
+                  background: "#f0f8f4",
+                  border: "1px solid #d4eae0",
+                  borderLeft: "3px solid #4caf80",
+                  marginBottom: "16px",
+                }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: "7px", marginBottom: "12px" }}>
+                    <span style={{ fontSize: "16px" }}>☀️</span>
+                    <span style={{ fontSize: "11px", fontWeight: 700, letterSpacing: "0.09em", color: "#1a1a1a", textTransform: "uppercase" }}>
+                      Sun Protection
+                    </span>
+                  </div>
+                  <div style={{ display: "flex", flexDirection: "column", gap: "7px" }}>
+                    {product.spfRating && (
+                      <div style={{ display: "flex", justifyContent: "space-between", fontSize: "12px" }}>
+                        <span style={{ color: "#666" }}>SPF Rating</span>
+                        <span style={{ color: "#1a1a1a", fontWeight: 600 }}>{product.spfRating}</span>
+                      </div>
+                    )}
+                    {product.paRating && (
+                      <div style={{ display: "flex", justifyContent: "space-between", fontSize: "12px" }}>
+                        <span style={{ color: "#666" }}>PA Rating (UVA)</span>
+                        <span style={{ color: "#1a1a1a", fontWeight: 600 }}>{product.paRating}</span>
+                      </div>
+                    )}
+                    {product.finish && (
+                      <div style={{ display: "flex", justifyContent: "space-between", fontSize: "12px" }}>
+                        <span style={{ color: "#666" }}>Finish</span>
+                        <span style={{ color: "#1a1a1a", fontWeight: 600 }}>{product.finish}</span>
+                      </div>
+                    )}
+                    {product.whitecast && (
+                      <div style={{ display: "flex", justifyContent: "space-between", fontSize: "12px" }}>
+                        <span style={{ color: "#666" }}>White Cast</span>
+                        <span style={{ color: "#1a1a1a", fontWeight: 600 }}>{product.whitecast}</span>
+                      </div>
+                    )}
+                    {product.skinType && product.skinType.length > 0 && (
+                      <div style={{ display: "flex", justifyContent: "space-between", fontSize: "12px" }}>
+                        <span style={{ color: "#666" }}>Skin Type</span>
+                        <span style={{ color: "#1a1a1a", fontWeight: 600, textAlign: "right", maxWidth: "55%" }}>{product.skinType.join(", ")}</span>
+                      </div>
+                    )}
+                    {product.waterResistance && (
+                      <div style={{ display: "flex", justifyContent: "space-between", fontSize: "12px" }}>
+                        <span style={{ color: "#666" }}>Water Resistance</span>
+                        <span style={{ color: "#1a1a1a", fontWeight: 600 }}>{product.waterResistance}</span>
+                      </div>
+                    )}
+                    {product.reapplicationInterval && (
+                      <div style={{ display: "flex", justifyContent: "space-between", fontSize: "12px" }}>
+                        <span style={{ color: "#666" }}>Reapply</span>
+                        <span style={{ color: "#1a1a1a", fontWeight: 600 }}>{product.reapplicationInterval}</span>
+                      </div>
+                    )}
+                    {product.dermatologistTested && (
+                      <div style={{ display: "flex", justifyContent: "space-between", fontSize: "12px" }}>
+                        <span style={{ color: "#666" }}>Tested</span>
+                        <span style={{ color: "#1a1a1a", fontWeight: 600 }}>Dermatologist Tested</span>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              )}
+
               {/* Delivery estimate */}
               <div style={{
                 padding: "16px 18px",

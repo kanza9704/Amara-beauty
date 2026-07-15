@@ -1,0 +1,580 @@
+FINAL AMARA BEAUTY PRODUCTION POLISH
+
+Complete every remaining issue in one coordinated production pass.
+
+Do not redesign the website.
+Do not change the established Amara Beauty identity.
+
+Do not change:
+- product IDs
+- routes
+- prices
+- ratings
+- review counts
+- cart logic
+- wishlist logic
+- checkout logic
+- search logic
+- authentication logic
+- shipping threshold
+- existing working gallery merge logic
+
+Current correct gallery logic must remain:
+
+const _gallSeen = new Set<string>();
+
+const gallery: string[] = [...productImgs, ...shadeImgs].filter(
+  (src): src is string => {
+    if (!src || typeof src !== "string" || !src.trim()) return false;
+    if (_gallSeen.has(src)) return false;
+    _gallSeen.add(src);
+    return true;
+  }
+);
+
+Do not change this order.
+Product images must remain before shade images.
+
+====================================================
+1. COMPLETE EVERY PRODUCT GALLERY
+====================================================
+
+Audit every product in products.ts.
+
+Every product should ideally have 6–8 product-specific gallery assets:
+
+1. Correct product packshot
+2. Alternate product angle
+3. Swatch or shade lineup
+4. Product texture
+5. Female model/application image
+6. Lifestyle/editorial image
+7. Packaging or ingredient image
+8. Optional video thumbnail
+
+The first image must always be the exact product packshot.
+
+Never use as the first image:
+- model face
+- lifestyle image
+- campaign image
+- swatch graphic
+- shade circle
+- color sphere
+- SVG color placeholder
+- generic black bottle
+- another product
+- another brand
+- broken URL
+- empty string
+
+If a trustworthy product-specific packshot does not exist:
+- use /images/product-placeholder.svg
+- do not substitute another product image
+- report the missing asset honestly
+
+====================================================
+2. PRODUCT-SPECIFIC GALLERY RULES
+====================================================
+
+FOUNDATION:
+- correct bottle/tube
+- alternate bottle angle
+- shade lineup
+- texture
+- arm swatches
+- female model before/after
+- female model application
+- lifestyle
+
+CONCEALER:
+- tube
+- applicator
+- texture
+- swatches
+- female model result
+- lifestyle
+
+LIPSTICK / LIQUID LIPSTICK:
+- product packshot
+- opened product
+- formula smear
+- close-up female lips
+- female model
+- shade lineup
+- lifestyle
+
+LIP LINER:
+- pencil packshot
+- pencil tip
+- line swatches
+- lip outline application
+- finished female lips
+- female model
+- lifestyle
+
+LIP GLOSS / LIP OIL:
+- gloss tube
+- applicator
+- gloss texture
+- close-up female lips
+- female model
+- shade lineup
+- lifestyle
+
+BLUSH / BRONZER / HIGHLIGHTER / POWDER / CONTOUR:
+- closed compact
+- open compact
+- arm swatches
+- texture
+- female model face application
+- shade guide for fair / medium / tan / deep skin
+- lifestyle
+
+EYESHADOW:
+- closed palette
+- open palette
+- palette close-up
+- arm swatches
+- female eye look
+- texture
+- lifestyle
+
+MASCARA:
+- tube
+- wand
+- brush detail
+- female eye before/after
+- female model application
+- texture
+- lifestyle
+
+EYELINER:
+- pen or pencil
+- tip detail
+- line swatches
+- female eye application
+- finished eye look
+- lifestyle
+
+BROWS:
+- packshot
+- applicator
+- brow before/after
+- female model result
+- texture
+- shade guide
+- lifestyle
+
+LASHES:
+- packaging
+- lash close-up
+- eye application
+- before/after
+- female model
+- lifestyle
+
+SKINCARE:
+- front packshot
+- alternate angle
+- back packaging
+- texture
+- application
+- ingredient image
+- female model
+- lifestyle
+
+SUNSCREEN:
+- product packshot
+- alternate angle
+- cream texture
+- spread on skin
+- female model application
+- outdoor lifestyle
+- ingredient/UV information
+- packaging
+
+PERFUME:
+- bottle front
+- bottle angle
+- bottle detail
+- packaging
+- female lifestyle/campaign image where relevant
+- ingredient/note image
+- editorial image
+
+====================================================
+3. REMOVE WRONG OR UNWANTED PEOPLE
+====================================================
+
+Remove all male models from customer-facing product galleries.
+
+Specifically remove:
+- male lips
+- mustaches
+- beards
+- male faces
+- male skincare or makeup models
+
+Amara Beauty visual direction is “Luxury Beauty for Every Queen.”
+
+Use only adult female models for:
+- makeup
+- lips
+- complexion
+- skincare
+- lifestyle
+- application photos
+
+Prioritize:
+- Somali / East African women
+- Black women
+- medium and deep skin tones
+- diverse adult women
+- modest, elegant beauty styling
+- hijab representation where appropriate
+
+Do not alter product packshots.
+
+Do not generate fake branded packaging.
+
+====================================================
+4. SOMALI SHADE DESCRIPTION RULE
+====================================================
+
+Only FOUNDATION products should display Somali shade descriptions.
+
+Keep:
+- official shade code
+- official shade name
+- Somali skin-tone and undertone description
+
+Example:
+
+Color: 100B
+Caddaan aad u khafiif ah
+Undertone dhexdhexaad ah
+
+Color: 315N
+Bunni tan ah
+Undertone dhexdhexaad ah
+
+Color: 490W
+Bunni aad u madow
+Undertone dahabi diirran ah
+
+Do not translate shade names or descriptions for:
+- lipstick
+- lip gloss
+- lip liner
+- lip oil
+- blush
+- bronzer
+- contour
+- highlighter
+- powder
+- eyeshadow
+- mascara
+
+Keep official names such as:
+- Fenty Glow
+- Trophy Wife
+- Bombshell
+- Trendy
+- Bajan Gyal
+- Crushcrush Clementine
+- Dolce Vita
+- Muse
+
+====================================================
+5. PRODUCT DETAIL PAGE
+====================================================
+
+Preserve the current premium PDP structure:
+
+- vertical thumbnail gallery
+- large hero image
+- previous/next arrows
+- zoom
+- fullscreen lightbox
+- active thumbnail border
+- keyboard navigation
+- shade selector
+- quantity
+- Add to Basket
+- Wishlist
+- delivery estimate
+- reviews
+- complete your routine
+- recently viewed
+
+Fix only genuine problems.
+
+Requirements:
+- all thumbnails remain visible
+- thumbnail click updates hero
+- lightbox uses the same active image
+- ArrowLeft and ArrowRight work
+- Escape closes lightbox
+- shade selection resets image index to 0
+- no blank hero image
+- no hidden thumbnails
+- no duplicated gallery images
+- no cropped packshots
+- use object-fit: contain
+- hero product must remain fully visible
+
+If only one image exists:
+- hide navigation arrows
+- hide unnecessary thumbnail strip
+
+====================================================
+6. PRODUCT CARDS
+====================================================
+
+Every Shop product card must use the exact packshot first.
+
+Card must show:
+- correct packshot
+- brand
+- product name
+- category
+- rating
+- review count
+- price
+- shade count if applicable
+- NEW or BESTSELLER badge
+- wishlist
+- Quick View
+- Add to Bag
+
+Desktop hover:
+- show the second valid product image
+- never show a swatch circle
+- never show another product
+- never show a model-only image unless it is intentionally the second product asset
+- soft shadow
+- slight lift
+- subtle zoom
+
+Fallback:
+- /images/product-placeholder.svg
+
+====================================================
+7. SHOP PAGE
+====================================================
+
+Preserve the current premium Shop layout.
+
+Verify:
+- 4 columns at 1440px
+- 3 columns at 1100px
+- 3 columns at 768px
+- 2 columns at 390px
+- no horizontal overflow
+- mobile filter drawer
+- desktop filter sidebar
+- brand search
+- filters
+- sorting
+- pagination
+- product count
+- removable filter chips
+- Quick View
+- Add to Bag
+- Wishlist
+
+Hide desktop-only controls on mobile.
+
+Do not allow inline display styles to override responsive classes.
+
+====================================================
+8. SEARCH
+====================================================
+
+Keep the current premium global search.
+
+Verify:
+- instant results
+- product image
+- brand
+- product name
+- category
+- price
+- brand suggestions
+- category suggestions
+- recent searches
+- View All Results
+- keyboard navigation
+- mobile layout
+
+Test:
+- Huda Beauty Foundation
+- Fenty Foundation
+- COSRX Toner
+- Rare Beauty Blush
+- Round Lab Sunscreen
+- Beauty of Joseon
+
+No valid query should return “No results found.”
+
+====================================================
+9. SUNSCREEN PRODUCT INFORMATION
+====================================================
+
+For sunscreen PDPs display, when available:
+
+- SPF rating
+- PA rating
+- skin type
+- finish
+- white cast
+- water resistance
+- dermatologist tested
+- how to apply
+- reapplication instructions
+
+Do not invent medical claims.
+
+Only display data that exists in product data or trusted source assets.
+
+====================================================
+10. MOBILE PDP
+====================================================
+
+Verify:
+- gallery above product information
+- horizontally scrollable thumbnails
+- swipe-friendly gallery
+- full-width Add to Basket
+- sticky purchase controls when appropriate
+- no horizontal overflow
+- WhatsApp button does not cover controls
+- shade selector remains usable
+- lightbox remains usable
+
+====================================================
+11. FOOTER AND GENERAL POLISH
+====================================================
+
+Verify footer includes:
+- About
+- Contact
+- Shipping
+- Returns
+- Privacy
+- Terms
+- FAQs
+- Newsletter
+- Instagram
+- TikTok
+- WhatsApp
+- locations
+- support information
+
+Verify all footer links work.
+
+====================================================
+12. IMAGE TRUTH AUDIT
+====================================================
+
+Classify every primary image as:
+
+1. AUTHENTIC_PRODUCT_PHOTO
+2. AUTHENTIC_BRAND_RENDER
+3. ILLUSTRATION_RASTERIZED_FROM_SVG
+4. PLACEHOLDER
+5. MISSING
+
+Do not claim a rasterized SVG is an official product photo.
+
+Do not download guessed URLs.
+
+Verify every downloaded file:
+- is a real image
+- is not HTML
+- is not an error response
+- belongs to the exact product
+
+Return a list of products still using:
+- rasterized illustrations
+- placeholders
+- missing authentic assets
+
+====================================================
+13. FINAL CATALOG AUDIT
+====================================================
+
+Verify:
+
+- no duplicate product IDs
+- no duplicate product names
+- no broken image paths
+- no empty gallery entries
+- no duplicate images inside one gallery
+- no cross-brand contamination
+- no cross-product contamination
+- no SVG color circles used as primary card images
+- no model-first galleries
+- no male models in product galleries
+- foundation descriptions Somali only
+- other shade names remain official English names
+
+====================================================
+14. FINAL QA
+====================================================
+
+Run:
+
+tsc --noEmit
+
+Verify exact exit code is 0.
+
+Check browser console:
+- 0 JavaScript errors
+- 0 React errors
+- 0 broken image 404s
+- 0 failed product requests
+
+Test:
+
+Home
+Shop
+Search
+Foundation PDP
+Lip product PDP
+Blush PDP
+Bronzer PDP
+Skincare PDP
+Sunscreen PDP
+Perfume PDP
+Cart
+Checkout
+Wishlist
+Authentication
+Mobile layout
+
+====================================================
+15. FINAL REPORT
+====================================================
+
+Return only:
+
+1. Files changed
+2. Total products audited
+3. Products whose gallery was corrected
+4. Products still missing authentic images
+5. Male model images removed
+6. Foundation Somali descriptions verified
+7. Non-foundation shade descriptions verified
+8. Broken image count
+9. Duplicate product count
+10. TypeScript exact exit code
+11. Console error count
+12. Remaining genuine issues
+
+Do not claim “Production Ready” unless all critical flows pass.
+
+If all critical checks pass, finish with:
+
+✅ Amara Beauty Production Ready

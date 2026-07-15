@@ -70,6 +70,8 @@ export default function Footer() {
               <Link href="/shipping" className="text-muted-foreground hover:text-primary transition-colors">{t("shippingPolicy")}</Link>
               <Link href="/returns" className="text-muted-foreground hover:text-primary transition-colors">{t("returnPolicy")}</Link>
               <Link href="/privacy" className="text-muted-foreground hover:text-primary transition-colors">{t("privacyPolicy")}</Link>
+              <Link href="/terms" className="text-muted-foreground hover:text-primary transition-colors">Terms of Service</Link>
+              <Link href="/faqs" className="text-muted-foreground hover:text-primary transition-colors">FAQs</Link>
             </nav>
           </div>
 
@@ -96,7 +98,33 @@ export default function Footer() {
 
         </div>
 
-        <div className="mt-16 pt-8 border-t border-border flex flex-col md:flex-row items-center justify-between gap-4">
+        {/* Newsletter */}
+        <div className="mt-12 pt-10 border-t border-border">
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div>
+              <h4 className="font-serif text-lg text-foreground font-semibold mb-1">Stay in the loop</h4>
+              <p className="text-muted-foreground text-sm">New arrivals, exclusive offers and beauty tips — straight to your inbox.</p>
+            </div>
+            <form
+              onSubmit={(e) => e.preventDefault()}
+              className="flex gap-2 w-full md:w-auto"
+            >
+              <input
+                type="email"
+                placeholder="Your email address"
+                className="flex-1 md:w-64 px-4 py-2 text-sm border border-border bg-background text-foreground rounded-none focus:outline-none focus:border-primary"
+              />
+              <button
+                type="submit"
+                className="px-6 py-2 text-xs font-semibold tracking-widest uppercase bg-primary text-primary-foreground hover:opacity-90 transition-opacity"
+              >
+                Subscribe
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <div className="mt-8 pt-8 border-t border-border flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-muted-foreground text-sm">
             &copy; {new Date().getFullYear()} Amara Beauty. {t("allRightsReserved")}
           </p>

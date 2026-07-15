@@ -42,6 +42,13 @@ export interface Product {
   season?: string[];
   gender?: "Feminine" | "Masculine" | "Unisex";
   sizes?: Array<{ ml: number; price: number }>;
+  // ── Sunscreen-specific fields ─────────────────────────────────────────────
+  spfRating?: string;
+  paRating?: string;
+  whitecast?: "None" | "Minimal" | "Moderate";
+  waterResistance?: string;
+  dermatologistTested?: boolean;
+  reapplicationInterval?: string;
 }
 
 const SHIPPING = "Free standard shipping on orders over $60. Express delivery available at checkout. All orders dispatched from our Nairobi fulfilment centre — estimated 2–4 business days within Kenya, 4–7 days for Uganda, Tanzania and Ethiopia. Tracking number provided by email once dispatched.";
@@ -1575,6 +1582,12 @@ export const products: Product[] = [
     crueltyFree: true,
     vegan: true,
     hasSPF: true,
+    spfRating: "SPF50+",
+    paRating: "PA+++",
+    finish: "Natural",
+    whitecast: "None",
+    dermatologistTested: true,
+    reapplicationInterval: "Every 2 hours",
     skinType: ["Sensitive","All Skin Types"],
     skinConcern: ["Redness","Hydration"],
     keyIngredients: ["Centella"],
@@ -1643,6 +1656,11 @@ export const products: Product[] = [
     crueltyFree: true,
     vegan: true,
     hasSPF: true,
+    spfRating: "SPF50+",
+    paRating: "PA++++",
+    finish: "Natural",
+    whitecast: "None",
+    reapplicationInterval: "Every 2 hours",
     skinType: ["All Skin Types","Sensitive"],
     skinConcern: ["Dark Spots","Hydration","Brightening"],
     keyIngredients: ["Niacinamide","Ceramides"],
@@ -4248,6 +4266,11 @@ export const products: Product[] = [
     isNew: true,
     isBestSeller: true,
     hasSPF: true,
+    spfRating: "SPF50+",
+    paRating: "PA++++",
+    finish: "Dewy",
+    whitecast: "None",
+    reapplicationInterval: "Every 2–3 hours",
     vegan: true,
     crueltyFree: true,
     image: "/images/roundlab-birch-juice-packshot.jpeg",
