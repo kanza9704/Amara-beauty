@@ -360,8 +360,10 @@ import { useState, useEffect, useRef, useMemo } from "react";
                     position: "absolute", inset: 0,
                     background: shadeOverlayColor,
                     mixBlendMode: "multiply",
-                    opacity: 0.62,
+                    opacity: 0.7,
                     pointerEvents: "none",
+                    WebkitMaskImage: "radial-gradient(ellipse 38% 48% at 50% 70%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.85) 45%, rgba(0,0,0,0) 100%)",
+                    maskImage: "radial-gradient(ellipse 38% 48% at 50% 70%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.85) 45%, rgba(0,0,0,0) 100%)",
                   }}
                 />
               )}
@@ -523,7 +525,7 @@ import { useState, useEffect, useRef, useMemo } from "react";
                     }}
                   />
 
-                  {/* Shade liquid color overlay — multiply-blends onto the master bottle packshot */}
+                  {/* Shade liquid color overlay — restricted to bottle body / liquid zone only */}
                   {shadeOverlayColor && (
                     <div
                       style={{
@@ -531,9 +533,11 @@ import { useState, useEffect, useRef, useMemo } from "react";
                         inset: 0,
                         background: shadeOverlayColor,
                         mixBlendMode: "multiply",
-                        opacity: 0.62,
+                        opacity: 0.7,
                         pointerEvents: "none",
-                        transition: "background 0.18s ease, opacity 0.18s ease",
+                        transition: "background 0.18s ease",
+                        WebkitMaskImage: "radial-gradient(ellipse 38% 48% at 50% 70%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.85) 45%, rgba(0,0,0,0) 100%)",
+                        maskImage: "radial-gradient(ellipse 38% 48% at 50% 70%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.85) 45%, rgba(0,0,0,0) 100%)",
                       }}
                     />
                   )}

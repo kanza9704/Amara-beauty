@@ -1,0 +1,115 @@
+Fix the Fenty Beauty Pro Filt'r Soft Matte Longwear Foundation hero image.
+
+Target product:
+- Brand: Fenty Beauty
+- Product: Pro Filt'r Soft Matte Longwear Foundation
+- Product ID: fenty-1
+
+Current problem:
+The active hero image shows an incorrect bottle with an exposed black pump and no white cap.
+This image does not match the official premium packaging shown in the approved reference.
+
+Required changes:
+
+1. Remove the current exposed-pump bottle asset from:
+   - product.image
+   - product.images[]
+   - shadeImages
+   - hero gallery
+   - thumbnails
+   - zoom
+   - lightbox
+   - Quick View
+   - Shop card hover image
+   - recently viewed and recommendations
+
+2. Replace it with the correct bottle presentation:
+   - frosted rectangular glass bottle
+   - sleek official white cap attached
+   - vertical FENTY BEAUTY branding
+   - clean neutral studio background
+   - realistic premium product photography
+   - no exposed pump
+   - no black cap
+   - no generic AI packaging
+   - no illustrated or SVG bottle
+
+3. Create or use one approved master asset:
+
+   /public/images/fenty-pro-filtr-white-cap-master.png
+
+4. Update the product data:
+
+   image: "/images/fenty-pro-filtr-white-cap-master.png"
+
+5. Ensure the first gallery entry is also:
+
+   "/images/fenty-pro-filtr-white-cap-master.png"
+
+6. Update every shadeImages entry so image index 0 uses the same white-cap master bottle.
+
+Example:
+
+   shadeImages: {
+     "#100": [
+       "/images/fenty-pro-filtr-white-cap-master.png",
+       ...
+     ],
+     "#185": [
+       "/images/fenty-pro-filtr-white-cap-master.png",
+       ...
+     ],
+     "#315": [
+       "/images/fenty-pro-filtr-white-cap-master.png",
+       ...
+     ],
+     "#490": [
+       "/images/fenty-pro-filtr-white-cap-master.png",
+       ...
+     ],
+   }
+
+7. Preserve the existing shade-color overlay behavior:
+   - same bottle shape for all shades
+   - only the liquid color changes
+   - white cap, logo, reflections, background, and shadows must not be tinted
+
+8. Restrict the color overlay to the internal liquid/glass area only.
+Do not apply a full-image multiply overlay that changes:
+   - the white cap
+   - the background
+   - branding
+   - shadows
+
+9. Update the first thumbnail in the vertical gallery to show the same white-cap bottle.
+
+10. Do not change:
+   - product ID
+   - product name
+   - price
+   - stock
+   - reviews
+   - routes
+   - shade selector logic
+   - cart
+   - wishlist
+   - checkout
+
+11. Remove all references to the old exposed-pump asset and confirm the reference count is 0.
+
+12. QA:
+   - verify hero bottle has the white cap
+   - verify thumbnail 1 matches the hero
+   - test shades #100, #185, #315, #425, and #490
+   - verify only the liquid color changes
+   - verify zoom and lightbox use the white-cap bottle
+   - run `tsc --noEmit`
+   - confirm browser console has 0 errors
+
+Return:
+- old asset path removed
+- new asset path added
+- number of shadeImages updated
+- files changed
+- TypeScript result
+- console result
