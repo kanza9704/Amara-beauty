@@ -1,0 +1,91 @@
+Fix the remaining YSL Mon Paris image mismatch.
+
+Target product:
+- Brand: Yves Saint Laurent
+- Product: Mon Paris Eau de Parfum
+- Product ID: perf-2
+- Current wrong asset: /images/perf-ysl-mon-paris.jpg
+
+Current problem:
+The current image shows an unrelated perfume bottle labeled “Hové Vetivert — New Orleans, LA”.
+This image must be removed completely.
+
+Tasks:
+
+1. Search the project for every reference to:
+   /images/perf-ysl-mon-paris.jpg
+
+2. Remove the wrong asset from:
+   - image
+   - images[]
+   - hover image logic
+   - quick view
+   - PDP gallery
+   - thumbnails
+   - lightbox
+   - recently viewed
+   - recommendations
+
+3. Download or use a verified official YSL Mon Paris Eau de Parfum packshot from:
+   - YSL Beauty official site
+   - Sephora
+   - another trusted authorized beauty retailer
+
+4. Verify visually that the correct bottle has:
+   - clear faceted glass
+   - pink fragrance liquid
+   - black ribbon/bow around the neck
+   - YSL Mon Paris branding
+   - no unrelated label or brand
+
+5. Save local assets as:
+
+   /public/images/ysl-mon-paris-packshot.jpg
+   /public/images/ysl-mon-paris-angle.jpg
+   /public/images/ysl-mon-paris-box.jpg
+   /public/images/ysl-mon-paris-lifestyle.jpg
+
+6. Update perf-2 in products.ts:
+
+image: "/images/ysl-mon-paris-packshot.jpg",
+
+images: [
+  "/images/ysl-mon-paris-packshot.jpg",
+  "/images/ysl-mon-paris-angle.jpg",
+  "/images/ysl-mon-paris-box.jpg",
+  "/images/ysl-mon-paris-lifestyle.jpg",
+],
+
+7. The first gallery image must remain the official packshot.
+
+8. Do not reuse:
+   - Black Opium images
+   - Miss Dior images
+   - Flowerbomb images
+   - unrelated perfume bottles
+   - SVG placeholders
+   - screenshots of another product
+
+9. Verify:
+   - Shop card
+   - Quick View
+   - Product Detail hero
+   - thumbnails
+   - zoom
+   - lightbox
+   - recently viewed
+
+10. Run:
+   tsc --noEmit
+
+11. Confirm:
+   - TypeScript exit code 0
+   - browser console 0 errors
+   - old wrong image path has 0 remaining references
+
+Return only:
+- old path removed
+- new image paths added
+- files changed
+- TypeScript result
+- console result

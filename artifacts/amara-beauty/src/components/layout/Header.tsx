@@ -220,6 +220,15 @@ const TRENDING = ["Fenty Beauty Foundation", "COSRX Snail Cream", "Glass skin ro
 
 const POPULAR_BRANDS = ["Fenty Beauty", "Huda Beauty", "Rare Beauty", "COSRX", "Beauty of Joseon", "Round Lab"];
 
+const AI_SUGGESTIONS = [
+  "Best foundation for dark skin",
+  "Long-lasting perfume for women",
+  "Glass skin routine for beginners",
+  "SPF 50 for Black skin",
+  "Korean skincare starter kit",
+  "Matte lipstick that doesn't dry out",
+];
+
 // ── Component ────────────────────────────────────────────────────────────────
 
 export default function Header() {
@@ -546,9 +555,11 @@ export default function Header() {
 
             {user ? (
               <div style={{ display: "flex", alignItems: "center", gap: "8px" }} className="hidden md:flex">
-                <div style={{ width: "26px", height: "26px", borderRadius: "50%", background: "#1a1a1a", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "11px", fontWeight: 700, flexShrink: 0 }}>
-                  {user.name.charAt(0).toUpperCase()}
-                </div>
+                <Link href="/account" style={{ textDecoration: "none", lineHeight: 0 }}>
+                  <div style={{ width: "28px", height: "28px", borderRadius: "50%", background: "linear-gradient(135deg, #C8A45D, #8B6914)", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "11px", fontWeight: 700, flexShrink: 0, cursor: "pointer" }}>
+                    {user.name.charAt(0).toUpperCase()}
+                  </div>
+                </Link>
                 <button onClick={logout}
                   style={{ fontSize: "11px", color: "#777", background: "none", border: "none", cursor: "pointer", letterSpacing: "0.05em", textTransform: "uppercase", whiteSpace: "nowrap" }}
                   data-testid="button-signout">
@@ -711,6 +722,7 @@ export default function Header() {
                 <div style={{ borderBottom: "1px solid #e8e8e8", padding: "0 24px" }}>
                   <div style={{ maxWidth: "1200px", margin: "0 auto", display: "flex", alignItems: "center", gap: "14px", height: "72px" }}>
                     <Search style={{ width: "22px", height: "22px", color: "#999", flexShrink: 0 }} />
+                    <span style={{ fontSize: "9px", fontWeight: 800, background: "#1a1a1a", color: "#C8A45D", padding: "2px 7px", letterSpacing: "0.1em", flexShrink: 0 }}>AI</span>
                     <input
                       ref={searchInputRef}
                       type="text"
@@ -738,6 +750,21 @@ export default function Header() {
                   {/* EMPTY STATE */}
                   {searchQuery.length < 2 && (
                     <div>
+                      {/* AI BEAUTY SUGGESTIONS */}
+                      <div style={{ marginBottom: "28px" }}>
+                        <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "14px" }}>
+                          <span style={{ fontSize: "9px", fontWeight: 800, background: "#1a1a1a", color: "#C8A45D", padding: "2px 7px", letterSpacing: "0.1em" }}>AI</span>
+                          <p style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.15em", textTransform: "uppercase", color: "#bbb", margin: 0 }}>Smart Beauty Suggestions</p>
+                        </div>
+                        <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
+                          {AI_SUGGESTIONS.map((s) => (
+                            <button key={s} onClick={() => setSearchQuery(s)}
+                              style={{ padding: "8px 14px", border: "1px solid #C8A45D30", background: "#fffbf0", fontSize: "13px", color: "#8B6914", cursor: "pointer", fontWeight: 500 }}>
+                              ✨ {s}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
                       {recentSearches.length > 0 && (
                         <div style={{ marginBottom: "28px" }}>
                           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "12px" }}>

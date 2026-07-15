@@ -958,9 +958,23 @@ import { useState, useEffect, useRef, useMemo } from "react";
                                 </div>
                                 <span style={{ fontSize: "11px", color: "#bbb", flexShrink: 0 }}>{review.daysAgo}d ago</span>
                               </div>
-                              <p style={{ fontSize: "13px", color: "#555", lineHeight: 1.65, margin: 0 }}>{review.text}</p>
+                              <p style={{ fontSize: "13px", color: "#555", lineHeight: 1.65, margin: "0 0 12px" }}>{review.text}</p>
+                              {/* Review photo thumbnails — shown on first two reviews */}
+                              {idx < 2 && (
+                                <div style={{ display: "flex", gap: "8px" }}>
+                                  {[product.image, ...(product.images?.slice(1, 2) ?? [])].filter(Boolean).map((imgSrc, pi) => (
+                                    <div key={pi} style={{ width: 64, height: 64, borderRadius: "4px", overflow: "hidden", border: "1px solid #e0e0e0", background: "#f5f5f5" }}>
+                                      <img src={imgSrc} alt="Customer photo" style={{ width: "100%", height: "100%", objectFit: "cover" }} onError={e => { (e.target as HTMLImageElement).style.display = "none"; }} />
+                                    </div>
+                                  ))}
+                                  <div style={{ fontSize: "10px", color: "#aaa", alignSelf: "flex-end", paddingBottom: "4px" }}>📷 Customer photo</div>
+                                </div>
+                              )}
                             </div>
                           ))}
+
+                          {/* Write a Review */}
+                          <WriteReviewForm productName={product.name} />
                         </div>
                       ) : key === "fragrance" ? (
                         <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
@@ -1188,4 +1202,110 @@ import { useState, useEffect, useRef, useMemo } from "react";
       </div>
     );
   }
-  
+
+function WriteReviewForm({ productName }: { productName: string }) {
+  const [open, setOpen] = useState(false);
+  const [stars, setStars] = useState(5);
+  const [hoverStar, setHoverStar] = useState(0);
+  const [reviewText, setReviewText] = useState("");
+  const [reviewerName, setReviewerName] = useState("");
+  const [photos, setPhotos] = useState<string[]>([]);
+  const [submitted, setSubmitted] = useState(false);
+
+  const handlePhotoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files ?? []);
+    files.slice(0, 4 - photos.length).forEach(f => {
+      const url = URL.createObjectURL(f);
+      setPhotos(prev => [...prev, url]);
+    });
+  };
+
+  if (submitted) {
+    return (
+      <div style={{ padding: "20px", background: "#f0fdf4", border: "1px solid #bbf7d0", borderRadius: "6px", textAlign: "center" }}>
+        <p style={{ fontSize: "20px", margin: "0 0 6px" }}>✅</p>
+        <p style={{ fontSize: "14px", fontWeight: 600, color: "#16a34a", margin: "0 0 4px" }}>Thank you for your review!</p>
+        <p style={{ fontSize: "12px", color: "#888", margin: 0 }}>Your review will appear after moderation.</p>
+      </div>
+    );
+  }
+
+  if (!open) {
+    return (
+      <button
+        onClick={() => setOpen(true)}
+        style={{ width: "100%", padding: "14px", border: "1.5px dashed #d0d0d0", background: "transparent", cursor: "pointer", fontSize: "13px", fontWeight: 600, color: "#888", letterSpacing: "0.06em", borderRadius: "4px", transition: "all 0.2s" }}
+      >
+        ✍️ Write a Review
+      </button>
+    );
+  }
+
+  return (
+    <div style={{ padding: "20px", border: "1px solid #e0e0e0", borderRadius: "6px", background: "#fafafa" }}>
+      <h4 style={{ fontFamily: "Georgia, serif", fontSize: "16px", fontWeight: 400, color: "#1a1a1a", margin: "0 0 16px" }}>Review {productName}</h4>
+
+      {/* Star selector */}
+      <div style={{ display: "flex", gap: "4px", marginBottom: "16px" }}>
+        {[1,2,3,4,5].map(n => (
+          <button key={n} type="button"
+            onMouseEnter={() => setHoverStar(n)} onMouseLeave={() => setHoverStar(0)}
+            onClick={() => setStars(n)}
+            style={{ background: "none", border: "none", cursor: "pointer", padding: "2px", fontSize: "22px", color: n <= (hoverStar || stars) ? "#c9a84c" : "#e0e0e0", transition: "color 0.1s" }}
+          >★</button>
+        ))}
+        <span style={{ fontSize: "12px", color: "#888", alignSelf: "center", marginLeft: "6px" }}>
+          {["", "Poor", "Fair", "Good", "Very Good", "Excellent"][hoverStar || stars]}
+        </span>
+      </div>
+
+      <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+        <input
+          type="text" placeholder="Your name" value={reviewerName}
+          onChange={e => setReviewerName(e.target.value)}
+          style={{ padding: "10px 12px", border: "1px solid #e0e0e0", fontSize: "13px", color: "#1a1a1a", background: "#fff", outline: "none" }}
+        />
+        <textarea
+          placeholder="Share your experience with this product..."
+          value={reviewText} onChange={e => setReviewText(e.target.value)} rows={4}
+          style={{ padding: "10px 12px", border: "1px solid #e0e0e0", fontSize: "13px", color: "#1a1a1a", background: "#fff", outline: "none", resize: "vertical", fontFamily: "inherit" }}
+        />
+
+        {/* Photo/video upload */}
+        <div>
+          <label style={{ fontSize: "11px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "#888", display: "block", marginBottom: "8px" }}>
+            Add Photos (optional, max 4)
+          </label>
+          <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+            {photos.map((src, i) => (
+              <div key={i} style={{ position: "relative", width: 64, height: 64 }}>
+                <img src={src} alt="" style={{ width: 64, height: 64, objectFit: "cover", borderRadius: "4px", border: "1px solid #e0e0e0" }} />
+                <button type="button" onClick={() => setPhotos(p => p.filter((_, idx) => idx !== i))}
+                  style={{ position: "absolute", top: -6, right: -6, width: 18, height: 18, background: "#1a1a1a", color: "#fff", border: "none", borderRadius: "50%", cursor: "pointer", fontSize: "10px", display: "flex", alignItems: "center", justifyContent: "center" }}>×</button>
+              </div>
+            ))}
+            {photos.length < 4 && (
+              <label style={{ width: 64, height: 64, border: "1.5px dashed #d0d0d0", borderRadius: "4px", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", background: "#fff", fontSize: "20px", color: "#bbb" }}>
+                +
+                <input type="file" accept="image/*,video/*" multiple style={{ display: "none" }} onChange={handlePhotoUpload} />
+              </label>
+            )}
+          </div>
+        </div>
+
+        <div style={{ display: "flex", gap: "10px" }}>
+          <button type="button" onClick={() => setOpen(false)}
+            style={{ padding: "10px 20px", border: "1px solid #e0e0e0", background: "transparent", cursor: "pointer", fontSize: "12px", fontWeight: 600, color: "#888" }}>
+            Cancel
+          </button>
+          <button type="button"
+            onClick={() => { if (reviewText.trim() && reviewerName.trim()) setSubmitted(true); }}
+            disabled={!reviewText.trim() || !reviewerName.trim()}
+            style={{ flex: 1, padding: "10px 20px", background: "#1a1a1a", color: "#fff", border: "none", cursor: "pointer", fontSize: "12px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", opacity: (reviewText.trim() && reviewerName.trim()) ? 1 : 0.4 }}>
+            Submit Review
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -29,6 +29,7 @@ import { Switch, Route, Router as WouterRouter } from "wouter";
   import CompareProducts from "./pages/CompareProducts";
   import Rewards from "./pages/Rewards";
   import TrackOrder from "./pages/TrackOrder";
+  import Account from "./pages/Account";
 
   const queryClient = new QueryClient({
     defaultOptions: { queries: { staleTime: 1000 * 60 * 5, retry: 2 } },
@@ -55,6 +56,7 @@ import { Switch, Route, Router as WouterRouter } from "wouter";
         <Route path="/compare" component={CompareProducts} />
         <Route path="/rewards" component={Rewards} />
         <Route path="/track-order" component={TrackOrder} />
+        <Route path="/account" component={Account} />
         <Route component={NotFound} />
       </Switch>
     );
