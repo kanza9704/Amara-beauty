@@ -278,6 +278,11 @@ import { useState, useEffect, useRef, useMemo } from "react";
     const shadeCount = product.shades?.length ?? 0;
     const hasFragranceData = !!(product.topNotes || product.heartNotes || product.baseNotes);
 
+    const shadeOverlayColor: string | null =
+      selectedImageIndex === 0 && variantImgs.length > 0 && selectedShade
+        ? (product.shadeColors?.[selectedShade] ?? null)
+        : null;
+
     const tabs: { key: Tab; label: string; content?: string; listContent?: string[] }[] = [
       { key: "description", label: t("details"),      content: product.description },
       { key: "howToUse",    label: t("howToUse"),     content: product.howToUse },
@@ -341,13 +346,26 @@ import { useState, useEffect, useRef, useMemo } from "react";
               </button>
             )}
 
-            <img
-              src={selectedImage}
-              alt={`${product.brand} ${product.name}`}
-              onClick={(e) => e.stopPropagation()}
-              style={{ maxWidth: "90vw", maxHeight: "90vh", objectFit: "contain", cursor: "default" }}
-              onError={(e) => { const img = e.currentTarget; img.onerror = null; img.src = "/images/product-placeholder.svg"; }}
-            />
+            <div style={{ position: "relative", display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <img
+                src={selectedImage}
+                alt={`${product.brand} ${product.name}`}
+                onClick={(e) => e.stopPropagation()}
+                style={{ maxWidth: "90vw", maxHeight: "90vh", objectFit: "contain", cursor: "default" }}
+                onError={(e) => { const img = e.currentTarget; img.onerror = null; img.src = "/images/product-placeholder.svg"; }}
+              />
+              {shadeOverlayColor && (
+                <div
+                  style={{
+                    position: "absolute", inset: 0,
+                    background: shadeOverlayColor,
+                    mixBlendMode: "multiply",
+                    opacity: 0.62,
+                    pointerEvents: "none",
+                  }}
+                />
+              )}
+            </div>
 
             {gallery.length > 1 && (
               <button
@@ -504,6 +522,21 @@ import { useState, useEffect, useRef, useMemo } from "react";
                       img.src = "/images/product-placeholder.svg";
                     }}
                   />
+
+                  {/* Shade liquid color overlay — multiply-blends onto the master bottle packshot */}
+                  {shadeOverlayColor && (
+                    <div
+                      style={{
+                        position: "absolute",
+                        inset: 0,
+                        background: shadeOverlayColor,
+                        mixBlendMode: "multiply",
+                        opacity: 0.62,
+                        pointerEvents: "none",
+                        transition: "background 0.18s ease, opacity 0.18s ease",
+                      }}
+                    />
+                  )}
 
                   {/* Zoom icon */}
                   <div style={{
