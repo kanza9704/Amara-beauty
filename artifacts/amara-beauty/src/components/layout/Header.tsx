@@ -459,7 +459,7 @@ export default function Header() {
             onClick={() => setMobileOpen(true)}
             aria-label="Open menu"
             style={{ background: "none", border: "none", cursor: "pointer", padding: "4px", color: "#1a1a1a", display: "flex" }}
-            className="md:hidden"
+            className="mobile-hamburger"
           >
             <Menu style={{ width: "22px", height: "22px" }} />
           </button>
@@ -481,7 +481,7 @@ export default function Header() {
           {/* Desktop nav */}
           <nav
             style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center" }}
-            className="hidden md:flex"
+            className="hidden md:flex desktop-nav"
           >
             {NAV_ITEMS.map((item) => (
               <div
@@ -525,7 +525,7 @@ export default function Header() {
             </button>
 
             {/* Language Switcher */}
-            <div className="hidden md:flex" style={{ display: "flex", alignItems: "center", gap: "2px", fontSize: "11px", fontWeight: 700, letterSpacing: "0.06em" }}>
+            <div className="hidden md:flex desktop-only" style={{ display: "flex", alignItems: "center", gap: "2px", fontSize: "11px", fontWeight: 700, letterSpacing: "0.06em" }}>
               <button
                 onClick={() => setLanguage("en")}
                 style={{
@@ -554,7 +554,7 @@ export default function Header() {
             </div>
 
             {user ? (
-              <div style={{ display: "flex", alignItems: "center", gap: "8px" }} className="hidden md:flex">
+              <div style={{ display: "flex", alignItems: "center", gap: "8px" }} className="hidden md:flex desktop-only">
                 <Link href="/account" style={{ textDecoration: "none", lineHeight: 0 }}>
                   <div style={{ width: "28px", height: "28px", borderRadius: "50%", background: "linear-gradient(135deg, #C8A45D, #8B6914)", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "11px", fontWeight: 700, flexShrink: 0, cursor: "pointer" }}>
                     {user.name.charAt(0).toUpperCase()}
@@ -569,7 +569,7 @@ export default function Header() {
             ) : (
               <button onClick={() => openAuthModal("login")}
                 style={{ display: "flex", alignItems: "center", gap: "5px", background: "none", border: "none", cursor: "pointer", color: "#444", padding: 0 }}
-                className="hidden md:flex"
+                className="hidden md:flex desktop-only"
                 data-testid="button-signin-nav">
                 <UserIcon style={{ width: "19px", height: "19px" }} />
                 <span style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.05em", textTransform: "uppercase" }}>{t("signIn")}</span>

@@ -175,6 +175,47 @@
     }
   }
 
+  /* ── Mobile responsiveness ─────────────────────────────────────────────── */
+
+  /* Header: hamburger visible on mobile, hidden on desktop */
+  .mobile-hamburger { display: flex !important; }
+  @media (min-width: 768px) {
+    .mobile-hamburger { display: none !important; }
+  }
+
+  /* Header: desktop nav + desktop-only items hidden on mobile */
+  @media (max-width: 767px) {
+    .desktop-nav   { display: none !important; }
+    .desktop-only  { display: none !important; }
+  }
+  @media (min-width: 768px) {
+    .desktop-nav   { display: flex !important; }
+    .desktop-only  { display: flex !important; }
+  }
+
+  /* Hero: hide prev/next arrows on phones */
+  @media (max-width: 639px) {
+    .hero-nav-arrow { display: none !important; }
+    .hero-text-box  { padding: 0 5% 24% !important; max-width: 100% !important; }
+  }
+
+  /* Checkout: stack left+right panels vertically */
+  @media (max-width: 767px) {
+    .checkout-layout           { flex-direction: column !important; }
+    .checkout-sidebar          { width: 100% !important; }
+    .checkout-step-connector   { width: 24px !important; }
+  }
+
+  /* WhatsApp button: slightly smaller on mobile */
+  @media (max-width: 639px) {
+    .wa-float-btn {
+      width: 48px !important;
+      height: 48px !important;
+      bottom: 16px !important;
+      right: 16px !important;
+    }
+  }
+
   /* Shop product grid — responsive 4/3/2 columns */
   .shop-product-grid {
     display: grid;

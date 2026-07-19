@@ -227,14 +227,14 @@ export default function Checkout() {
                 </span>
               </button>
               {idx < STEPS.length - 1 && (
-                <div style={{ width: "48px", height: 2, background: step > s.id ? "#C8A45D" : "#f0f0f0", margin: "0 0 20px", transition: "background 0.3s" }} />
+                <div className="checkout-step-connector" style={{ width: "48px", height: 2, background: step > s.id ? "#C8A45D" : "#f0f0f0", margin: "0 0 20px", transition: "background 0.3s" }} />
               )}
             </div>
           );
         })}
       </div>
 
-      <div style={{ display: "flex", gap: "48px", alignItems: "flex-start" }}>
+      <div className="checkout-layout" style={{ display: "flex", gap: "48px", alignItems: "flex-start" }}>
         {/* Left: Step Content */}
         <div style={{ flex: 1 }}>
           <AnimatePresence mode="wait">
@@ -518,7 +518,7 @@ export default function Checkout() {
         </div>
 
         {/* Right: Order Summary (sticky) */}
-        <div style={{ width: "320px", flexShrink: 0 }}>
+        <div className="checkout-sidebar" style={{ width: "320px", flexShrink: 0 }}>
           <div style={{ background: "#fff", border: "1px solid #f0f0f0", borderRadius: "8px", padding: "24px", position: "sticky", top: "100px" }}>
             <h3 style={{ fontFamily: "Georgia, serif", fontSize: "18px", fontWeight: 400, color: "#1a1a1a", margin: "0 0 20px", paddingBottom: "16px", borderBottom: "1px solid #f0f0f0" }}>Order Summary</h3>
 

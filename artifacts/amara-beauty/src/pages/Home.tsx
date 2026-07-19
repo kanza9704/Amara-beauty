@@ -331,7 +331,9 @@ export default function Home() {
             }} />
 
             {/* Text — left aligned */}
-            <div style={{
+            <div
+              className="hero-text-box"
+              style={{
               position: "absolute", bottom: 0, left: 0, right: 0,
               padding: "0 6% 10%",
               display: "flex", flexDirection: "column", gap: "14px", maxWidth: "640px",
@@ -382,6 +384,7 @@ export default function Home() {
         <button
           onClick={() => goTo(currentSlide - 1)}
           aria-label="Previous slide"
+          className="hero-nav-arrow"
           style={{
             position: "absolute", left: "24px", top: "50%", transform: "translateY(-50%)",
             zIndex: 20, width: "44px", height: "44px",
@@ -401,6 +404,7 @@ export default function Home() {
         <button
           onClick={() => goTo(currentSlide + 1)}
           aria-label="Next slide"
+          className="hero-nav-arrow"
           style={{
             position: "absolute", right: "24px", top: "50%", transform: "translateY(-50%)",
             zIndex: 20, width: "44px", height: "44px",

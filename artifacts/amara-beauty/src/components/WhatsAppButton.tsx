@@ -14,6 +14,7 @@ export default function WhatsAppButton() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat on WhatsApp"
+      className="wa-float-btn"
       style={{
         position: "fixed",
         bottom: "24px",
