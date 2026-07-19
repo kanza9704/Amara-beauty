@@ -436,7 +436,7 @@ import { useState, useEffect, useRef, useMemo } from "react";
         )}
 
         {/* ── Page wrapper ─────────────────────────────────────────── */}
-        <div style={{ maxWidth: "1280px", margin: "0 auto", padding: "100px 28px 80px" }}>
+        <div className="pdp-page-wrapper" style={{ maxWidth: "1280px", margin: "0 auto", padding: "100px 28px 80px" }}>
 
           {/* Breadcrumb */}
           <nav style={{ fontSize: "12px", color: "#aaa", marginBottom: "28px", display: "flex", gap: "6px", alignItems: "center" }}>
@@ -486,6 +486,7 @@ import { useState, useEffect, useRef, useMemo } from "react";
 
                 {/* Hero image */}
                 <div
+                  className="pdp-gallery-hero"
                   style={{
                     flex: 1,
                     aspectRatio: "2/3",
@@ -563,6 +564,7 @@ import { useState, useEffect, useRef, useMemo } from "react";
                     <>
                       <button
                         onClick={(e) => { e.stopPropagation(); setSelectedImageIndex(i => i === 0 ? gallery.length - 1 : i - 1); }}
+                        className="pdp-gallery-arrow"
                         style={{
                           position: "absolute", left: "10px", top: "50%", transform: "translateY(-50%)",
                           width: "36px", height: "36px",
@@ -575,6 +577,7 @@ import { useState, useEffect, useRef, useMemo } from "react";
                       </button>
                       <button
                         onClick={(e) => { e.stopPropagation(); setSelectedImageIndex(i => i === gallery.length - 1 ? 0 : i + 1); }}
+                        className="pdp-gallery-arrow"
                         style={{
                           position: "absolute", right: "10px", top: "50%", transform: "translateY(-50%)",
                           width: "36px", height: "36px",

@@ -474,7 +474,7 @@ export default function Home() {
               View All <ChevronRight style={{ width: "13px", height: "13px" }} />
             </Link>
           </div>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "12px" }}>
+          <div className="home-category-grid" style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "12px" }}>
             {CATEGORIES.map((cat) => (
               <Link
                 key={cat.label}

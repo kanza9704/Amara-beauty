@@ -447,7 +447,9 @@ export default function Header() {
         }}
       >
         {/* Nav row */}
-        <div style={{
+        <div
+          className="header-inner"
+          style={{
           maxWidth: "1400px", margin: "0 auto",
           padding: "0 24px",
           display: "flex", alignItems: "center",
@@ -469,7 +471,9 @@ export default function Header() {
             <div style={{ width: "32px", height: "32px", borderRadius: "50%", overflow: "hidden", border: "1px solid rgba(193,161,96,0.5)" }}>
               <img src="/amara-logo.jpeg" alt="Amara Beauty" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
             </div>
-            <span style={{
+            <span
+              className="header-logo-text"
+              style={{
               fontFamily: "Georgia, serif", fontSize: "15px",
               letterSpacing: "0.12em", textTransform: "uppercase",
               color: "#1a1a1a", fontWeight: 600,

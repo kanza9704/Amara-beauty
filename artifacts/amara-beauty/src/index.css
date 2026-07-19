@@ -3,6 +3,12 @@
 @import "tw-animate-css";
 @plugin "@tailwindcss/typography";
 
+/* ── Global mobile baseline ──────────────────────────────────────────────
+   Must come before all other rules so they can override if needed.      */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: hidden; max-width: 100%; }
+img, video, canvas { max-width: 100%; height: auto; }
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
@@ -193,10 +199,24 @@
     .desktop-only  { display: flex !important; }
   }
 
+  /* Header inner row: tighter padding on small phones */
+  @media (max-width: 479px) {
+    .header-inner { padding: 0 14px !important; gap: 14px !important; }
+  }
+  @media (max-width: 359px) {
+    .header-inner      { padding: 0 10px !important; gap: 8px !important; }
+    .header-logo-text  { display: none !important; }
+  }
+
   /* Hero: hide prev/next arrows on phones */
   @media (max-width: 639px) {
     .hero-nav-arrow { display: none !important; }
     .hero-text-box  { padding: 0 5% 24% !important; max-width: 100% !important; }
+  }
+
+  /* Home: category grid — 2 cols on mobile, 4 on desktop */
+  @media (max-width: 639px) {
+    .home-category-grid { grid-template-columns: repeat(2, 1fr) !important; }
   }
 
   /* Checkout: stack left+right panels vertically */
