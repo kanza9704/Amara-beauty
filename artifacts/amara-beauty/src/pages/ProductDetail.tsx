@@ -8,6 +8,7 @@ import { useState, useEffect, useRef, useMemo } from "react";
   import { useToast } from "@/hooks/use-toast";
   import { useTrackAndGetRecentlyViewed } from "../hooks/useRecentlyViewed";
   import { useLanguage } from "../contexts/LanguageContext";
+  import { useGetReviews, useSubmitReview } from "@workspace/api-client-react";
   import "./ProductDetail.css";
 
   type Tab = "description" | "howToUse" | "ingredients" | "benefits" | "fragrance" | "shipping" | "reviews";
@@ -223,6 +224,10 @@ import { useState, useEffect, useRef, useMemo } from "react";
         daysAgo: [3, 14, 31][i] + (idCharSum % 7),
       };
     });
+
+    // eslint-disable-next-line react-hooks/rules-of-hooks
+    const { data: reviewsData, isLoading: reviewsLoading, refetch: refetchReviews } = useGetReviews(product?.id ?? "");
+    const liveReviews = reviewsData?.reviews ?? [];
 
     if (!product) {
       return (
@@ -983,44 +988,78 @@ import { useState, useEffect, useRef, useMemo } from "react";
                             <span style={{ fontSize: "15px", fontWeight: 700, color: "#1a1a1a" }}>{product.rating} / 5</span>
                             <span style={{ fontSize: "13px", color: "#888" }}>Based on {product.reviews?.toLocaleString()} reviews</span>
                           </div>
-                          {sampleReviews.map((review, idx) => (
-                            <div key={idx} style={{ padding: "16px", border: "1px solid #f0f0f0", borderRadius: "6px", background: "#fafafa" }}>
-                              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "8px" }}>
-                                <div>
-                                  <div style={{ display: "flex", gap: "2px", marginBottom: "4px" }}>
-                                    {[...Array(5)].map((_, i) => (
-                                      <Star key={i} style={{
-                                        width: "12px", height: "12px",
-                                        fill: i < review.stars ? "#c9a84c" : "#e0e0e0",
-                                        color: i < review.stars ? "#c9a84c" : "#e0e0e0",
-                                      }} />
-                                    ))}
-                                  </div>
-                                  <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                                    <span style={{ fontSize: "13px", fontWeight: 600, color: "#1a1a1a" }}>{review.reviewer.name}</span>
-                                    <span style={{ fontSize: "11px", color: "#888", padding: "2px 7px", background: "#f0f0f0", borderRadius: "10px" }}>{review.reviewer.country}</span>
-                                    <span style={{ fontSize: "11px", color: "#aaa", padding: "2px 7px", background: "#f5f5f5", borderRadius: "10px" }}>✓ Verified</span>
-                                  </div>
-                                </div>
-                                <span style={{ fontSize: "11px", color: "#bbb", flexShrink: 0 }}>{review.daysAgo}d ago</span>
-                              </div>
-                              <p style={{ fontSize: "13px", color: "#555", lineHeight: 1.65, margin: "0 0 12px" }}>{review.text}</p>
-                              {/* Review photo thumbnails — shown on first two reviews */}
-                              {idx < 2 && (
-                                <div style={{ display: "flex", gap: "8px" }}>
-                                  {[product.image, ...(product.images?.slice(1, 2) ?? [])].filter(Boolean).map((imgSrc, pi) => (
-                                    <div key={pi} style={{ width: 64, height: 64, borderRadius: "4px", overflow: "hidden", border: "1px solid #e0e0e0", background: "#f5f5f5" }}>
-                                      <img src={imgSrc} alt="Customer photo" style={{ width: "100%", height: "100%", objectFit: "cover" }} onError={e => { (e.target as HTMLImageElement).style.display = "none"; }} />
+                          {reviewsLoading ? (
+                            <div style={{ textAlign: "center", padding: "24px 0", color: "#aaa", fontSize: "13px" }}>Loading reviews…</div>
+                          ) : liveReviews.length > 0 ? (
+                            liveReviews.map((review) => (
+                              <div key={review.id} style={{ padding: "16px", border: "1px solid #f0f0f0", borderRadius: "6px", background: "#fafafa" }}>
+                                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "8px" }}>
+                                  <div>
+                                    <div style={{ display: "flex", gap: "2px", marginBottom: "4px" }}>
+                                      {[...Array(5)].map((_, i) => (
+                                        <Star key={i} style={{
+                                          width: "12px", height: "12px",
+                                          fill: i < review.rating ? "#c9a84c" : "#e0e0e0",
+                                          color: i < review.rating ? "#c9a84c" : "#e0e0e0",
+                                        }} />
+                                      ))}
                                     </div>
-                                  ))}
-                                  <div style={{ fontSize: "10px", color: "#aaa", alignSelf: "flex-end", paddingBottom: "4px" }}>📷 Customer photo</div>
+                                    <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                                      <span style={{ fontSize: "13px", fontWeight: 600, color: "#1a1a1a" }}>{review.authorName ?? "Anonymous"}</span>
+                                      {review.verified && (
+                                        <span style={{ fontSize: "11px", color: "#aaa", padding: "2px 7px", background: "#f5f5f5", borderRadius: "10px" }}>✓ Verified</span>
+                                      )}
+                                    </div>
+                                  </div>
+                                  <span style={{ fontSize: "11px", color: "#bbb", flexShrink: 0 }}>
+                                    {Math.max(1, Math.round((Date.now() - new Date(review.createdAt).getTime()) / 86400000))}d ago
+                                  </span>
                                 </div>
-                              )}
-                            </div>
-                          ))}
+                                {review.title && (
+                                  <p style={{ fontSize: "13px", fontWeight: 600, color: "#1a1a1a", margin: "0 0 4px" }}>{review.title}</p>
+                                )}
+                                <p style={{ fontSize: "13px", color: "#555", lineHeight: 1.65, margin: 0 }}>{review.body}</p>
+                              </div>
+                            ))
+                          ) : (
+                            sampleReviews.map((review, idx) => (
+                              <div key={idx} style={{ padding: "16px", border: "1px solid #f0f0f0", borderRadius: "6px", background: "#fafafa" }}>
+                                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "8px" }}>
+                                  <div>
+                                    <div style={{ display: "flex", gap: "2px", marginBottom: "4px" }}>
+                                      {[...Array(5)].map((_, i) => (
+                                        <Star key={i} style={{
+                                          width: "12px", height: "12px",
+                                          fill: i < review.stars ? "#c9a84c" : "#e0e0e0",
+                                          color: i < review.stars ? "#c9a84c" : "#e0e0e0",
+                                        }} />
+                                      ))}
+                                    </div>
+                                    <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                                      <span style={{ fontSize: "13px", fontWeight: 600, color: "#1a1a1a" }}>{review.reviewer.name}</span>
+                                      <span style={{ fontSize: "11px", color: "#888", padding: "2px 7px", background: "#f0f0f0", borderRadius: "10px" }}>{review.reviewer.country}</span>
+                                      <span style={{ fontSize: "11px", color: "#aaa", padding: "2px 7px", background: "#f5f5f5", borderRadius: "10px" }}>✓ Verified</span>
+                                    </div>
+                                  </div>
+                                  <span style={{ fontSize: "11px", color: "#bbb", flexShrink: 0 }}>{review.daysAgo}d ago</span>
+                                </div>
+                                <p style={{ fontSize: "13px", color: "#555", lineHeight: 1.65, margin: "0 0 12px" }}>{review.text}</p>
+                                {idx < 2 && (
+                                  <div style={{ display: "flex", gap: "8px" }}>
+                                    {[product.image, ...(product.images?.slice(1, 2) ?? [])].filter(Boolean).map((imgSrc, pi) => (
+                                      <div key={pi} style={{ width: 64, height: 64, borderRadius: "4px", overflow: "hidden", border: "1px solid #e0e0e0", background: "#f5f5f5" }}>
+                                        <img src={imgSrc} alt="Customer photo" style={{ width: "100%", height: "100%", objectFit: "cover" }} onError={e => { (e.target as HTMLImageElement).style.display = "none"; }} />
+                                      </div>
+                                    ))}
+                                    <div style={{ fontSize: "10px", color: "#aaa", alignSelf: "flex-end", paddingBottom: "4px" }}>📷 Customer photo</div>
+                                  </div>
+                                )}
+                              </div>
+                            ))
+                          )}
 
                           {/* Write a Review */}
-                          <WriteReviewForm productName={product.name} />
+                          <WriteReviewForm productName={product.name} productSlug={product.id} onSubmitted={() => refetchReviews()} />
                         </div>
                       ) : key === "fragrance" ? (
                         <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
@@ -1249,14 +1288,28 @@ import { useState, useEffect, useRef, useMemo } from "react";
     );
   }
 
-function WriteReviewForm({ productName }: { productName: string }) {
+function WriteReviewForm({ productName, productSlug, onSubmitted }: { productName: string; productSlug: string; onSubmitted?: () => void }) {
   const [open, setOpen] = useState(false);
   const [stars, setStars] = useState(5);
   const [hoverStar, setHoverStar] = useState(0);
   const [reviewText, setReviewText] = useState("");
   const [reviewerName, setReviewerName] = useState("");
+  const [reviewTitle, setReviewTitle] = useState("");
   const [photos, setPhotos] = useState<string[]>([]);
   const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState(false);
+
+  const { mutate, isPending } = useSubmitReview({
+    mutation: {
+      onSuccess: () => {
+        setSubmitted(true);
+        onSubmitted?.();
+      },
+      onError: () => {
+        setSubmitError(true);
+      },
+    },
+  });
 
   const handlePhotoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(e.target.files ?? []);
@@ -1311,6 +1364,11 @@ function WriteReviewForm({ productName }: { productName: string }) {
           onChange={e => setReviewerName(e.target.value)}
           style={{ padding: "10px 12px", border: "1px solid #e0e0e0", fontSize: "13px", color: "#1a1a1a", background: "#fff", outline: "none" }}
         />
+        <input
+          type="text" placeholder="Review title (optional)" value={reviewTitle}
+          onChange={e => setReviewTitle(e.target.value)}
+          style={{ padding: "10px 12px", border: "1px solid #e0e0e0", fontSize: "13px", color: "#1a1a1a", background: "#fff", outline: "none" }}
+        />
         <textarea
           placeholder="Share your experience with this product..."
           value={reviewText} onChange={e => setReviewText(e.target.value)} rows={4}
@@ -1339,16 +1397,29 @@ function WriteReviewForm({ productName }: { productName: string }) {
           </div>
         </div>
 
+        {submitError && (
+          <p style={{ fontSize: "12px", color: "#dc2626", margin: 0 }}>Something went wrong. Please try again.</p>
+        )}
         <div style={{ display: "flex", gap: "10px" }}>
-          <button type="button" onClick={() => setOpen(false)}
+          <button type="button" onClick={() => { setOpen(false); setSubmitError(false); }}
             style={{ padding: "10px 20px", border: "1px solid #e0e0e0", background: "transparent", cursor: "pointer", fontSize: "12px", fontWeight: 600, color: "#888" }}>
             Cancel
           </button>
           <button type="button"
-            onClick={() => { if (reviewText.trim() && reviewerName.trim()) setSubmitted(true); }}
-            disabled={!reviewText.trim() || !reviewerName.trim()}
-            style={{ flex: 1, padding: "10px 20px", background: "#1a1a1a", color: "#fff", border: "none", cursor: "pointer", fontSize: "12px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", opacity: (reviewText.trim() && reviewerName.trim()) ? 1 : 0.4 }}>
-            Submit Review
+            onClick={() => {
+              if (!reviewText.trim() || !reviewerName.trim()) return;
+              setSubmitError(false);
+              mutate({ data: {
+                productSlug,
+                rating: stars,
+                body: reviewText.trim(),
+                authorName: reviewerName.trim(),
+                ...(reviewTitle.trim() ? { title: reviewTitle.trim() } : {}),
+              }});
+            }}
+            disabled={!reviewText.trim() || !reviewerName.trim() || isPending}
+            style={{ flex: 1, padding: "10px 20px", background: "#1a1a1a", color: "#fff", border: "none", cursor: "pointer", fontSize: "12px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", opacity: (reviewText.trim() && reviewerName.trim() && !isPending) ? 1 : 0.4 }}>
+            {isPending ? "Submitting…" : "Submit Review"}
           </button>
         </div>
       </div>

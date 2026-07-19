@@ -24,6 +24,7 @@ import { Router } from "express";
         productSlug, clerkId: clerkId || null,
         authorName: authorName || "Anonymous",
         rating: parseInt(rating), title, body,
+        approved: true,
       }).returning();
       res.status(201).json({ review });
     } catch { res.status(500).json({ error: "Failed" }); }

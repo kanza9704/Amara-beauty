@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: reviews
+    description: Product reviews
 paths:
   /healthz:
     get:
@@ -24,6 +26,61 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /reviews/{slug}:
+    get:
+      operationId: getReviews
+      tags: [reviews]
+      summary: Get approved reviews for a product
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of approved reviews
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  reviews:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Review"
+                required: [reviews]
+        "500":
+          description: Server error
+
+  /reviews:
+    post:
+      operationId: submitReview
+      tags: [reviews]
+      summary: Submit a product review
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SubmitReviewBody"
+      responses:
+        "201":
+          description: Review submitted successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  review:
+                    $ref: "#/components/schemas/Review"
+                required: [review]
+        "400":
+          description: Missing required fields
+        "500":
+          description: Server error
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +91,45 @@ components:
       required:
         - status
 
+    Review:
+      type: object
+      properties:
+        id:
+          type: integer
+        productSlug:
+          type: string
+        authorName:
+          type: string
+          nullable: true
+        rating:
+          type: integer
+        title:
+          type: string
+          nullable: true
+        body:
+          type: string
+        verified:
+          type: boolean
+        approved:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+      required: [id, productSlug, rating, body, verified, approved, createdAt]
+
+    SubmitReviewBody:
+      type: object
+      properties:
+        productSlug:
+          type: string
+        rating:
+          type: integer
+          minimum: 1
+          maximum: 5
+        title:
+          type: string
+        body:
+          type: string
+        authorName:
+          type: string
+      required: [productSlug, rating, body]
