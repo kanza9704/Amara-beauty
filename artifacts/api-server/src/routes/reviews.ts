@@ -1,6 +1,6 @@
 import { Router } from "express";
   import { db, reviewsTable } from "@workspace/db";
-  import { eq, desc } from "drizzle-orm";
+  import { eq, desc, and } from "drizzle-orm";
   import { getClerkId } from "../lib/auth";
 
   const router = Router();
@@ -8,8 +8,7 @@ import { Router } from "express";
   router.get("/:slug", async (req, res) => {
     try {
       const reviews = await db.select().from(reviewsTable)
-        .where(eq(reviewsTable.productSlug, req.params.slug))
-        .where(eq(reviewsTable.approved, true))
+        .where(and(eq(reviewsTable.productSlug, req.params.slug), eq(reviewsTable.approved, true)))
         .orderBy(desc(reviewsTable.createdAt));
       res.json({ reviews });
     } catch { res.status(500).json({ error: "Failed" }); }
