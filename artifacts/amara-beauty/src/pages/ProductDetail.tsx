@@ -449,7 +449,7 @@ import { useState, useEffect, useRef, useMemo } from "react";
         )}
 
         {/* ── Page wrapper ─────────────────────────────────────────── */}
-        <div className="pdp-page-wrapper" style={{ maxWidth: "1280px", margin: "0 auto", padding: "100px 28px 80px" }}>
+        <div className="pdp-page-wrapper" style={{ maxWidth: "1280px", margin: "0 auto", padding: "40px 40px 100px" }}>
 
           {/* Breadcrumb */}
           <nav style={{ fontSize: "12px", color: "#aaa", marginBottom: "28px", display: "flex", gap: "6px", alignItems: "center" }}>
@@ -602,16 +602,16 @@ import { useState, useEffect, useRef, useMemo } from "react";
                     </>
                   )}
 
-                  {/* Label + counter */}
+                  {/* Image counter */}
                   {gallery.length > 1 && (
                     <span style={{
-                      position: "absolute", bottom: "12px", left: "12px",
-                      fontSize: "10px", fontWeight: 600, letterSpacing: "0.07em",
-                      textTransform: "uppercase", color: "#888",
-                      background: "rgba(255,255,255,0.92)", padding: "3px 9px",
+                      position: "absolute", bottom: "14px", right: "14px",
+                      fontSize: "11px", fontWeight: 400, letterSpacing: "0.05em",
+                      color: "#999",
+                      background: "rgba(255,255,255,0.88)", padding: "3px 10px",
                       pointerEvents: "none",
                     }}>
-                      {GALLERY_LABELS[selectedImageIndex] ?? `${selectedImageIndex + 1}`} · {selectedImageIndex + 1}/{gallery.length}
+                      {selectedImageIndex + 1} / {gallery.length}
                     </span>
                   )}
                 </div>
@@ -954,11 +954,11 @@ import { useState, useEffect, useRef, useMemo } from "react";
               <div style={{
                 padding: "16px 18px",
                 background: "#fafaf9",
-                border: "1px solid #f0ece8",
-                borderLeft: "3px solid #c9a84c",
+                border: "1px solid #ebe8e4",
+                borderLeft: "2px solid #1a1a1a",
               }}>
                 <div style={{ display: "flex", alignItems: "center", gap: "7px", marginBottom: "12px" }}>
-                  <Truck style={{ width: "13px", height: "13px", color: "#c9a84c", flexShrink: 0 }} />
+                  <Truck style={{ width: "13px", height: "13px", color: "#666", flexShrink: 0 }} />
                   <span style={{ fontSize: "11px", fontWeight: 700, letterSpacing: "0.09em", color: "#1a1a1a", textTransform: "uppercase" }}>
                     Delivery Estimate
                   </span>
@@ -1170,7 +1170,7 @@ import { useState, useEffect, useRef, useMemo } from "react";
 
           {/* Related Products */}
           {relatedProducts.length > 0 && (
-            <div style={{ marginTop: "88px", paddingTop: "60px", borderTop: "1px solid #ebe8e4" }}>
+            <div style={{ marginTop: "64px", paddingTop: "56px", borderTop: "1px solid #ebe8e4" }}>
               <p style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.18em", color: "#aaa", textAlign: "center", margin: "0 0 10px", textTransform: "uppercase" }}>Curated For You</p>
               <h2 style={{ fontFamily: "Georgia, serif", fontSize: "26px", fontWeight: 400, color: "#1a1a1a", marginBottom: "36px", textAlign: "center", letterSpacing: "0.01em" }}>
                 You May Also Like

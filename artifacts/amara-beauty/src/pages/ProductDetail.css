@@ -6,7 +6,7 @@
 .pdp-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
-  gap: 88px;
+  gap: 64px;
   align-items: start;
 }
 
@@ -106,17 +106,8 @@
 .pdp-shade-grid {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  max-height: 260px;
-  overflow-y: auto;
-  padding-right: 4px;
-  scrollbar-width: thin;
-  scrollbar-color: #e0e0e0 transparent;
+  gap: 8px;
 }
-
-.pdp-shade-grid::-webkit-scrollbar { width: 4px; }
-.pdp-shade-grid::-webkit-scrollbar-track { background: transparent; }
-.pdp-shade-grid::-webkit-scrollbar-thumb { background-color: #e0e0e0; border-radius: 2px; }
 
 .pdp-shade-swatch {
   position: relative;
@@ -244,7 +235,7 @@
    HORIZONTAL TABS
 ═══════════════════════════════════════════════════════════════ */
 .pdp-tabs {
-  margin-top: 72px;
+  margin-top: 56px;
 }
 
 .pdp-tabs-nav {
@@ -342,7 +333,7 @@
 
 @media (max-width: 767px) {
   .pdp-page-wrapper {
-    padding: 88px 16px 60px !important;
+    padding: 20px 16px 60px !important;
   }
   .pdp-gallery-hero {
     height: clamp(300px, 60vh, 500px) !important;
@@ -358,7 +349,7 @@
 
 @media (max-width: 479px) {
   .pdp-page-wrapper {
-    padding: 84px 14px 60px !important;
+    padding: 16px 14px 60px !important;
   }
   .pdp-gallery-hero {
     height: 55vh !important;
